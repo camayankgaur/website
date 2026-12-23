@@ -38,7 +38,7 @@ def gnews(q, gl):
 REG_FEEDS = [
     ("DFSA", False, gnews('DFSA OR "Dubai Financial Services Authority"', "AE"), r"dfsa|dubai financial services authority|\bdifc\b"),
     ("VARA", False, gnews('"Virtual Assets Regulatory Authority" OR "VARA Dubai"', "AE"), r"\bvara\b|virtual asset"),
-    ("CBUAE", False, gnews('CBUAE OR "Central Bank of the UAE"', "AE"), r"cbuae|central bank"),
+    ("CBUAE", False, gnews('CBUAE OR "Central Bank of the UAE"', "AE"), r"cbuae|(?:uae|emirates).*central bank|central bank.*(?:uae|emirates)"),
     ("UAE Tax", False, gnews('"Federal Tax Authority" UAE OR "UAE corporate tax" OR "UAE e-invoicing"', "AE"), r"\btax\b|\bvat\b|invoic|\bfta\b"),
     ("SEBI", True, "https://www.sebi.gov.in/sebirss.xml", r"."),
     ("RBI", True, "https://www.rbi.org.in/notifications_rss.xml", r"."),
@@ -52,6 +52,30 @@ SCORE = [
     (2, r"earnings|profit|stocks?|sensex|nifty|real estate|property|insur|invest|market"),
     (-6, r"cricket|football|recipe|horoscope|movie|celebrit|gift guide|stocks to buy|buy or sell|share price today|live updates"),
 ]
+
+
+def polite(url):
+    """Leave a gap between Google News requests, and retry when it says 'too many requests'."""
+    for wait in (0, 45, 90):
+        time.sleep(wait or (8 if "news.google" in url else 0))
+        try:
+            return read_feed(url)
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            last = e
+    raise last
+
+
+# SEBI's feed mixes rule changes with orders, appeals and recovery notices against named people,
+# some with PAN numbers. Those are never stored here.
+PRIVATE = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b|\bPAN\b|\bdefaulter\b|^appeal no|remittance|recovery (?:certificate|proceeding)|adjudication order|settlement order", re.I)
+
+
+def publishable(reg, title, link):
+    if PRIVATE.search(title) or re.search(r"pakistan", title, re.I):
+        return False
+    return not (reg == "SEBI" and "sebi.gov.in" in link and "/enforcement/" in link)
 
 
 def fetch(url, timeout=25, limit=3_000_000):
@@ -131,18 +155,20 @@ def regulatory():
     items, status = {}, {}
     cutoff = (NOW - timedelta(days=120)).date().isoformat()
     for it in old:
-        if it.get("date", "") >= cutoff:
+        if it.get("date", "") >= cutoff and publishable(it["reg"], it["title"], it["link"]):
             items[key_of(it["title"])] = it
     for reg, official, url, must in REG_FEEDS:
         label = reg + (" official" if official else " news") + (" (press)" if "pressrel" in url else "")
         try:
             n = 0
-            for x in read_feed(url):
+            for x in polite(url):
                 t, src = x["title"], x["source"]
                 if not official and " - " in t:
                     t, tail = t.rsplit(" - ", 1)
                     src = src or tail
                 if not re.search(must, t, re.I) or not x["date"] or x["date"].date().isoformat() < cutoff:
+                    continue
+                if not publishable(reg, t, x["link"]):
                     continue
                 items.setdefault(key_of(t), {"reg": reg, "title": t[:260], "link": x["link"], "date": x["date"].date().isoformat(),
                                              "source": reg if official else (src or "News"), "official": official})
