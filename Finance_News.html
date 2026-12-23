@@ -794,7 +794,7 @@
 
     textarea#postEditor {
       width: 100%;
-      min-height: 295px;
+      min-height: 430px;
       resize: vertical;
       line-height: 1.58;
       font-size: 0.86rem;
@@ -922,6 +922,25 @@
       .kpi-value {
         font-size: 1.02rem;
       }
+    }
+    .angle-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    #briefExtra { display: flex; flex-direction: column; gap: 10px; }
+    .money-row { font-size: 0.84rem; color: var(--text-muted); margin-top: 3px; }
+    .money-row strong { color: var(--text); margin-right: 6px; }
+    .ai-brief { border: 1px solid var(--primary); border-radius: 8px; padding: 12px 14px; background: var(--surface-tint); }
+    .ai-brief .ai-h { margin-top: 9px; }
+    .ai-brief[hidden], #aiExplainBtn[hidden], #relatedPanel[hidden] { display: none; }
+    .related-list { padding: 6px 10px 10px; display: flex; flex-direction: column; }
+    .related-item { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 10px 6px; color: var(--text); font-weight: 400; }
+    .related-item:last-child { border-bottom: 0; }
+    .related-item:hover .related-title { color: var(--primary); text-decoration: underline; }
+    .related-title { display: block; font-size: 0.86rem; font-weight: 600; }
+    .related-meta { font-size: 0.74rem; color: var(--text-soft); }
+    @media (min-width: 1041px) {
+      /* The story list takes its height from the analysis column, so neither side runs out early */
+      .workspace { align-items: stretch; }
+      .workspace > .panel:first-child { display: flex; flex-direction: column; height: 0; min-height: 100%; }
+      .workspace .feed-list { flex: 1; min-height: 0; max-height: none; }
     }
     .section-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
     .section-tab { font-size: 0.86rem; padding: 9px 18px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
@@ -1211,6 +1230,12 @@
               </div>
             </div>
 
+            <div class="btn-row">
+              <button class="btn-primary" id="aiExplainBtn" onclick="explainStory()" hidden>Explain With Gemini</button>
+              <button class="btn-secondary" onclick="if(selectedArticle) copyText(explainPrompt(selectedArticle), 'Prompt copied. Paste it into Gemini, Claude or ChatGPT.')">Copy Prompt to Explain This</button>
+            </div>
+            <div class="ai-brief" id="aiBrief" hidden></div>
+
             <div class="analysis-grid">
               <div class="analysis-block">
                 <div class="analysis-block-title" id="lblBlock1">Institutional Thesis &amp; Macro Context</div>
@@ -1233,7 +1258,9 @@
               </div>
             </div>
 
-            <div class="concepts-box">
+            <div id="briefExtra"></div>
+
+            <div class="concepts-box" id="conceptsBox">
               <div class="concepts-header">
                 <span>Core Concepts &amp; Terminology Decoded</span>
                 <button class="btn-secondary" style="font-size: 0.71rem; padding: 3px 8px;" onclick="fetchEncyclopediaContext()" id="wikiBtn">Load Reference Primer</button>
@@ -1244,6 +1271,15 @@
           </div>
         </div>
 
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title" id="chartTitle">Market to Watch</span></div>
+          <div id="storyChart" style="min-height:220px;"></div>
+        </div>
+
+        <div class="panel" id="relatedPanel" hidden>
+          <div class="panel-header"><span class="panel-title">Related Stories</span></div>
+          <div class="related-list" id="relatedList"></div>
+        </div>
       </div>
     </section>
     </div>
@@ -1297,9 +1333,9 @@
     <div class="view" id="view-write" hidden>
       <div class="two-col" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);">
         <div class="panel">
-          <div class="panel-header"><span class="panel-title">What You Want to Say</span></div>
+          <div class="panel-header"><span class="panel-title">1. Personal Draft</span></div>
           <div class="pad">
-            <div><label for="deskStory">Story</label><select id="deskStory" onchange="deskPickStory()"></select></div>
+            <div><label for="deskStory">Story</label><select id="deskStory" onchange="deskPickStory(); autoPickAngle(); generateDraft();"></select></div>
             <div><label for="deskFacts">Facts to use (edit freely, or paste the article text)</label><textarea id="deskFacts" rows="5"></textarea></div>
             <div><label for="deskTake">Your view, in your own words</label><textarea id="deskTake" rows="3" placeholder="Rough notes are fine. What do you agree or disagree with? What will change?"></textarea></div>
             <div><label for="deskSeen">Something you have seen first-hand (optional)</label><textarea id="deskSeen" rows="2" placeholder="Only real examples, with no confidential details"></textarea></div>
@@ -1312,23 +1348,56 @@
               <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
                 <div><label for="deskVoice">Paste two or three things you wrote yourself</label><textarea id="deskVoice" rows="4" onchange="safeStorage.set('desk_voice', this.value)"></textarea></div>
                 <div><label for="deskKey">Gemini API key (optional)</label><input type="password" id="deskKey" autocomplete="off" onchange="saveDeskKey(this.value)" /></div>
-                <p class="fine" style="margin:0;">Both stay in this browser. The key is sent only to Google. Without a key, use Copy Prompt with any AI chat.</p>
+                <p class="fine" style="margin:0;">Both stay in this browser. The key is sent only to Google. It also turns on "Explain With Gemini" for news stories. Without a key, use Copy Prompt with any AI chat.</p>
               </div>
             </details>
             <div class="btn-row">
               <button class="btn-primary" id="deskWriteBtn" onclick="deskWrite()">Write Draft</button>
               <button class="btn-secondary" onclick="deskCopyPrompt()">Copy Prompt</button>
             </div>
+            <div><label for="deskOwn">Personal draft</label><textarea id="deskOwn" rows="8" placeholder="Your personal draft appears here, or paste one from another AI chat."></textarea></div>
+            <div class="btn-row"><button class="btn-secondary" onclick="useAsFinal('deskOwn')">Use as Final</button></div>
           </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="panel">
-            <div class="panel-header"><div class="panel-title-row"><span class="panel-title">Draft</span><span class="fine" id="deskCount" style="margin:0;">0 words</span></div></div>
+            <div class="panel-header"><div class="panel-title-row"><span class="panel-title">2. Auto Draft</span><button class="btn-secondary" style="font-size:0.73rem; padding:4px 10px;" onclick="generateDraft(); showToast('Auto draft rebuilt')">Regenerate Draft</button></div></div>
             <div class="pad">
-              <textarea id="deskDraft" aria-label="Draft" oninput="deskCheck()" placeholder="Your draft appears here. You can also paste a draft from elsewhere to check it."></textarea>
+              <div>
+                <span class="mini-label">Select post architecture</span>
+                <div class="angle-grid" id="angleGrid">
+                  <button class="angle-btn" data-angle="institutional" onclick="selectAngle('institutional')">Institutional / Buy-Side Lens</button>
+                  <button class="angle-btn" data-angle="research" onclick="selectAngle('research')">Journal / Paper Breakdown</button>
+                  <button class="angle-btn active" data-angle="explainer" onclick="selectAngle('explainer')">Deep-Dive Mechanism Explainer</button>
+                  <button class="angle-btn" data-angle="debate" onclick="selectAngle('debate')">Balanced Debate / Catalyst Lens</button>
+                </div>
+              </div>
+              <div><label for="personalNoteInput">Optional: add one sentence of your own practical perspective</label><input type="text" id="personalNoteInput" oninput="generateDraft()" /></div>
+              <div>
+                <textarea id="postEditor" aria-label="Auto draft" oninput="updateEditorMetrics()"></textarea>
+                <div class="editor-meta">
+                  <span id="charCountLabel">0 characters</span>
+                  <div class="editor-toggles">
+                    <button class="btn-secondary" style="font-size:0.71rem; padding:3px 8px;" onclick="toggleClosingStyle()" id="closingToggleBtn">Closing: Strategic Takeaway</button>
+                    <button class="btn-secondary" style="font-size:0.71rem; padding:3px 8px;" onclick="toggleHashtags()">+ Toggle Hashtags</button>
+                  </div>
+                </div>
+              </div>
+              <div class="fold-preview"><span class="fold-label">Mobile "See More" preview (first 210 characters)</span><div id="hookPreviewText">Your opening lines appear here...</div></div>
+              <div class="btn-row"><button class="btn-secondary" onclick="useAsFinal('postEditor')">Use as Final</button><button class="btn-secondary" onclick="if($id('postEditor').value.trim()) copyText($id('postEditor').value.trim(), 'Auto draft copied')">Copy</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:14px; align-items:stretch;">
+          <div class="panel" id="finalPanel">
+            <div class="panel-header"><div class="panel-title-row"><span class="panel-title">3. Final Version</span><span class="fine" id="deskCount" style="margin:0;">0 words</span></div></div>
+            <div class="pad">
+              <textarea id="deskDraft" aria-label="Final version" oninput="deskCheck()" placeholder="Send either draft here with Use as Final, combine both, or paste your own."></textarea>
               <div><span class="mini-label">Style check</span><ul class="check-list" id="deskChecks"></ul></div>
               <div class="btn-row">
-                <button class="btn-primary" onclick="deskCopy()">Copy Draft</button>
+                <button class="btn-primary" onclick="deskCopy()">Copy Final</button>
+                <button class="btn-secondary" id="combineBtn" onclick="combineDrafts()">Combine Both</button>
                 <button class="btn-secondary" onclick="deskTidy()">Tidy Wording</button>
                 <button class="btn-secondary" onclick="deskSave()">Save</button>
               </div>
@@ -1338,7 +1407,6 @@
             <div class="panel-header"><span class="panel-title">Saved Drafts (<span id="savedCount">0</span>)</span></div>
             <div class="pad"><div class="journal-list" id="journalList" style="margin:0;"></div></div>
           </div>
-        </div>
       </div>
     </div>
   </main>
@@ -2137,98 +2205,353 @@
     ];
 
     // Domain Profiles for Auto-Analyzing Any Live RSS Article or Pasted Excerpt
-    const DOMAIN_PROFILES = [
-      {
-        pillar: "Macro & Central Banks",
-        keywords: ["rate", "fed", "ecb", "rbi", "central bank", "inflation", "cpi", "yield", "bond", "treasury", "monetary", "gdp", "imf", "credit", "collateral", "fred", "tips"],
-        wikiTopic: "Monetary policy",
-        mechanism: "Central bank rate guidance, inflation prints, and sovereign bond yields govern the 'risk-free' cost of money across the economy. When policy expectations shift, bond yields reprice first—altering corporate borrowing rates, collateral values, currency exchange rates, and the discount rate applied to future business cash flows.",
-        impacts: [
-          "Cost of Capital & Refinancing: Higher benchmark yields increase interest expenses for leveraged corporates and tighten credit conditions.",
-          "Valuation Discount Rate: A higher risk-free yield reduces the present value of future earnings, pressuring high-multiple assets.",
-          "Currency & Reserve Dynamics: Interest-rate differentials across the US, Europe, Gulf pegged currencies, and India steer cross-border capital flows."
-        ],
-        whyImportant: "Interest rates and sovereign yields act as financial gravity. Understanding how inflation and central bank policy flow through the yield curve helps finance leaders anticipate credit tightening and valuation shifts before they hit company P&Ls.",
-        concepts: [
-          { term: "Discount Rate", def: "The interest rate used to convert future cash flows into present value; when yields rise, present value falls." },
-          { term: "Yield Curve", def: "Plots interest rates of bonds with equal credit quality across maturities from short-term bills to 30-year debt." },
-          { term: "Basis Point (bps)", def: "One hundredth of one percentage point (0.01%); 50 bps equals 0.50%." }
-        ],
-        hashtags: "#MonetaryPolicy #InterestRates #Macroeconomics"
-      },
-      {
-        pillar: "Commodities & Energy",
-        keywords: ["oil", "crude", "brent", "opec", "energy", "gas", "gold", "silver", "commodity", "shipping", "freight", "bullion", "grid", "power"],
-        wikiTopic: "Supply shock",
-        mechanism: "Energy and commodity prices transmit directly into corporate input costs, freight rates, and national trade balances. Higher oil strengthens fiscal surpluses for GCC exporters while widening trade deficits and imported inflation for energy importers like India and Europe; meanwhile, gold responds inversely to real interest rates and US dollar strength.",
-        impacts: [
-          "Corporate Gross Margins: Sustained energy and shipping cost swings directly impact operating margins in manufacturing, aviation, and logistics.",
-          "Divergent Regional Trade Balances: Higher crude boosts Gulf sovereign revenues, whereas softer oil eases currency and inflation pressure for importers.",
-          "Real-Yield Sensitivity: Precious metals and commodities reprice rapidly when central bank rate expectations shift the US dollar."
-        ],
-        whyImportant: "Commodities sit at the foundation of physical trade and inflation. Tracking energy, freight, and bullion trends explains why input costs and currency balances shift across global corridors.",
-        concepts: [
-          { term: "Supply Shock", def: "An unexpected disruption or surge in commodity supply that forces rapid price and margin adjustment across industries." },
-          { term: "Terms of Trade", def: "The ratio of export prices to import prices; higher oil improves terms of trade for energy exporters and weakens them for importers." },
-          { term: "Real Yield", def: "Nominal bond yield minus expected inflation—the primary opportunity-cost driver for non-yielding gold." }
-        ],
-        hashtags: "#Commodities #EnergyMarkets #GlobalTrade"
-      },
-      {
-        pillar: "Regulation & Governance",
-        keywords: ["sebi", "regulation", "tax", "compliance", "audit", "ifrs", "dfsa", "law", "policy", "fpi", "fema", "governance", "cbuae", "cfo", "board"],
-        wikiTopic: "Financial regulation",
-        mechanism: "Regulatory, tax, and governance frameworks define how capital enters markets, how assets are valued, and how organizations manage accountability. Transparent governance lowers the cost of equity and attracts institutional capital, while clear ERP and reporting controls turn compliance into operational resilience.",
-        impacts: [
-          "System & Process Readiness: Finance teams must align ERP workflows, valuation schedules, and statutory filings ahead of regulatory deadlines.",
-          "Institutional Capital Access: Proportionate, transparent rules reduce information asymmetry and lower a firm's cost of capital.",
-          "Audit & Board Accountability: Clearer reporting standards directly strengthen investor confidence and covenant compliance."
-        ],
-        whyImportant: "Governance and regulatory shifts quietly reshape where capital flows and how enterprise value is priced.",
-        concepts: [
-          { term: "Fiduciary Governance", def: "The duty of corporate officers and fund managers to maintain transparent controls and protect stakeholder capital." },
-          { term: "Information Asymmetry", def: "When insiders hold more risk data than outside investors, prompting investors to demand higher risk premia." },
-          { term: "Fair-Value Measurement", def: "Accounting framework requiring assets to reflect current market exit prices as of the balance-sheet date." }
-        ],
-        hashtags: "#FinancialRegulation #CorporateGovernance #CFOLeadership"
-      },
-      {
-        pillar: "Capital Flows & Deals",
-        keywords: ["ipo", "deal", "merger", "acquisition", "m&a", "fund", "private equity", "sovereign", "investment", "inflow", "outflow", "trade", "cepa", "private credit", "swf", "kkr", "mubadala"],
-        wikiTopic: "Foreign direct investment",
-        mechanism: "Institutional capital flows, sovereign co-investments, and cross-border M&A reflect where allocators see durable risk-adjusted returns. When trade pacts, local-currency settlement rails, and deep capital markets align, both strategic corporates and private funds accelerate deployment into high-growth corridors.",
-        impacts: [
-          "Liquidity & Price Discovery: Strong institutional inflows and IPO activity deepen local capital markets and lower equity cost of capital.",
-          "Cross-Border Expansion: Trade agreements and streamlined registration accelerate hub-and-spoke corporate structures across the UAE and India.",
-          "Selective Deal Discipline: Elevated interest rates mean acquirers and LPs scrutinize cash conversion and unit economics far more closely."
-        ],
-        whyImportant: "Tracking where institutional and sovereign money actually moves reveals which regions and sectors are building long-term compounding momentum.",
-        concepts: [
-          { term: "Capital Rotation", def: "The reallocation of institutional portfolios across geographies or asset classes in response to valuation and macro shifts." },
-          { term: "Cost of Equity", def: "The return shareholders require to compensate for risk; deeper institutional liquidity lowers a market's cost of equity." },
-          { term: "Cross-Border Corridor", def: "Integrated trade, banking, and regulatory links connecting two economies (such as the UAE-India CEPA corridor)." }
-        ],
-        hashtags: "#CapitalFlows #SovereignWealth #GlobalInvesting"
-      },
-      {
-        pillar: "Markets & Valuations",
-        keywords: ["stock", "equity", "market", "sensex", "nifty", "nasdaq", "s&p", "nikkei", "earnings", "profit", "valuation", "ai", "tech", "fintech", "banking", "asset pricing", "portfolio", "damodaran", "erp"],
-        wikiTopic: "Valuation (finance)",
-        mechanism: "Asset prices and corporate valuations reflect the market's collective discounting of future free cash flows. When earnings growth beats expectations or valuations are reasonable, multiples expand; when heavy capital expenditure outpaces near-term monetization or discount rates rise, high-multiple assets undergo rapid repricing.",
-        impacts: [
-          "Earnings vs. Multiple Expansion: Sustainable market gains require genuine cash-flow growth rather than reliance on rising P/E multiples.",
-          "Capex Payback Scrutiny: Investors increasingly test whether massive technology and infrastructure spending converts into high-margin revenue.",
-          "Portfolio Diversification: Managing index concentration and real-rate sensitivity protects long-term risk-adjusted returns."
-        ],
-        whyImportant: "Separating daily market volatility from underlying free-cash-flow fundamentals is the core discipline of sound financial judgment.",
-        concepts: [
-          { term: "Free Cash Flow (FCF)", def: "Operating cash flow minus capital expenditures—the actual cash available to pay down debt, fund dividends, or reinvest." },
-          { term: "Valuation Multiple (P/E)", def: "Price paid per dollar of earnings; sensitive to both expected earnings growth and benchmark interest rates." },
-          { term: "Operating Leverage", def: "How incremental revenue growth translates into disproportionately higher operating profit when fixed costs are controlled." }
-        ],
-        hashtags: "#EquityMarkets #Valuation #AssetPricing"
-      }
+    /* ---------- Topic library: background that fits the type of story ---------- */
+    const TOPICS = [
+      { id: "fraud", name: "Enforcement and misconduct", pillar: "Regulation & Governance", sym: "FOREXCOM:SPXUSD", wiki: "White-collar crime", re: /fraud|convicted|insider|enforcement|penalt|\bfined\b|scam|launder|misconduct|allegation/i,
+        explain: "Enforcement cases show where regulators are looking and which controls failed. The facts usually come down to three things: who had information or access, who was meant to check, and why the warning signs were missed.",
+        gain: "Firms with working controls and a clear record of challenge.", press: "Firms that rely on trust, manual approvals or one key person.",
+        why: "Other firms often have the same gap, so a case is a free control test.",
+        uae: "UAE regulators publish decisions against firms and individuals, including Authorised Individuals in the DIFC.", india: "Auditors and independent directors face growing scrutiny when problems surface.",
+        team: ["Test whether the same scheme would work in your firm", "Review who can both start and approve payments", "Check that reports to the whistleblowing line are followed up"], watch: ["The published decision or judgment", "Related action against advisers or auditors"],
+        terms: [["Segregation of duties", "Splitting tasks so that no one person controls a whole process."], ["Material information", "Facts that would change an investor's decision."], ["Maker-checker", "One person enters a transaction and another approves it."]], tags: "#Governance #InternalControls" },
+      { id: "indiareg", name: "Indian market regulation", pillar: "Regulation & Governance", sym: "BSE:SENSEX", wiki: "Securities and Exchange Board of India", re: /\bsebi\b|\brbi\b.*(rule|norm|draft|circular|direct)|related party|promoter/i,
+        explain: "When SEBI or the RBI changes a rule, it usually shifts who must disclose, who must check, and who is liable if something is missed. The headline shows the intent. The effect comes from the thresholds, dates and exemptions in the circular.",
+        gain: "Firms with clean records and automated reporting, which can adapt cheaply.", press: "Groups with complex holdings or heavy dealings between related parties.",
+        why: "A relaxed rule for one party often means a new duty for another.",
+        uae: "UAE entities that invest in or are linked to Indian listed groups may be asked for ownership and transaction details.", india: "Listed companies, promoters and intermediaries should read the circular itself, since press reports often miss the exemptions.",
+        team: ["Read the circular and note the effective date", "List which entities and people are caught", "Update the compliance calendar and board paper"], watch: ["The final text after consultation", "Frequently asked questions issued by the regulator"],
+        terms: [["Circular", "A binding instruction issued by a regulator under its existing powers."], ["Promoter", "In India, the founder or controlling shareholder group of a company."], ["Beneficial owner", "The person who ultimately owns or controls an entity."]], tags: "#SEBI #Compliance #CorporateGovernance" },
+      { id: "tokenised", name: "Tokenised money and digital assets", pillar: "Regulation & Governance", sym: "BITSTAMP:BTCUSD", wiki: "Stablecoin", re: /stablecoin|tokeni[sz]|crypto|bitcoin|virtual asset|digital asset|\bvara\b|blockchain|digital currency|polymarket|prediction market/i,
+        explain: "Tokenised money puts a claim on cash or bank deposits onto a shared digital ledger so it can move at any hour and settle at once. The key question is who stands behind the token. A stablecoin is only as good as the reserves its issuer holds, while a tokenised deposit is still a claim on a regulated bank.",
+        gain: "Payment firms, brokers and treasuries that lose time and money to slow cross-border settlement.", press: "Card networks, correspondent banks and issuers with weak or unclear reserves.",
+        why: "Finance teams need to know what a token legally is before they can book it, value it or count it as liquid.",
+        uae: "Dubai's VARA regulates virtual assets on the mainland and in free zones outside the DIFC. The DFSA covers the DIFC and the FSRA covers ADGM, so the licence needed depends on where the firm sits.", india: "Gains on virtual digital assets are taxed under a separate regime, and tax is deducted on transfers.",
+        team: ["Classify each token held: cash equivalent, financial asset or intangible", "Check who holds the reserves and how often they are attested", "Confirm which regulator covers the activity before launching"], watch: ["Reserve and redemption rules for issuers", "Whether banks launch their own tokenised deposits"],
+        terms: [["Stablecoin", "A token designed to hold a fixed value, usually one US dollar, backed by reserves."], ["Tokenised deposit", "A bank deposit recorded on a digital ledger. It remains a claim on the bank."], ["Redemption risk", "The risk that holders cannot swap the token back for cash at full value."]], tags: "#DigitalAssets #Payments #Regulation" },
+      { id: "fpi", name: "Foreign investor flows", pillar: "Capital Flows & Deals", sym: "BSE:SENSEX", wiki: "Foreign portfolio investment", re: /\bfpis?\b|\bfiis?\b|foreign (portfolio|investor|inflow|outflow)|\bsip\b|inflows?\b.*(market|street|equit)/i,
+        explain: "Foreign portfolio investors buy listed shares and bonds and can leave quickly. Their buying lifts share prices and the rupee, and their selling does the reverse. Monthly savings plans by local investors now absorb much of that selling, which makes the market less dependent on foreign money.",
+        gain: "Large, liquid companies that global funds buy first, and the rupee when money comes in.", press: "Importers and companies with dollar debt when money leaves.",
+        why: "Flows explain many market moves that have nothing to do with company results.",
+        uae: "Gulf funds and non-resident Indians based in the UAE invest through these same routes, so rule changes affect their paperwork as well as their returns.", india: "Flows feed directly into the rupee, bond yields and the cost of raising equity.",
+        team: ["Check unhedged dollar borrowing if the rupee weakens", "Review the timing of planned share or bond issues", "Update beneficial ownership records if disclosure rules change"], watch: ["Weekly flow data", "The gap between US and Indian bond yields"],
+        terms: [["FPI", "Foreign portfolio investor: an overseas investor in listed shares or bonds, without control."], ["SIP", "Systematic investment plan: a fixed monthly investment into a mutual fund."], ["Hot money", "Capital that moves quickly in search of short-term return."]], tags: "#IndiaMarkets #CapitalFlows #FPI" },
+      { id: "currency", name: "Currency moves", pillar: "Macro & Central Banks", sym: "FX_IDC:USDINR", wiki: "Exchange rate", re: /rupee|dirham|\bforex\b|currency|dollar (index|strength|weak|slide|rall)|\bpeg\b|exchange rate/i,
+        explain: "A currency weakens when more money is leaving than arriving, or when its interest rates look less attractive. Oil matters a great deal for the rupee because India imports most of its crude and pays in dollars. A central bank can slow a fall by selling reserves, but it rarely changes the direction on its own.",
+        gain: "Exporters, IT services firms and anyone earning in dollars or dirhams and spending in rupees.", press: "Importers, airlines and companies repaying foreign currency loans.",
+        why: "Exchange rates change reported profit even when the business has not changed.",
+        uae: "The dirham is pegged to the US dollar, so a weaker rupee means each dirham buys more rupees. That helps remittances but makes Indian earnings worth less in dirhams.", india: "A weaker rupee raises the cost of oil, electronics and overseas education, and feeds into inflation.",
+        team: ["Refresh the exchange rates used in forecasts", "Split transaction effects from translation effects under IAS 21", "Check hedge cover on payables due in the next 90 days"], watch: ["Oil prices", "RBI intervention and reserve data", "US interest rate decisions"],
+        terms: [["Translation difference", "The gain or loss from converting a foreign unit's accounts into the group currency."], ["Currency peg", "A fixed exchange rate that the central bank commits to defend."], ["Forward cover", "A contract that fixes the exchange rate for a future payment."]], tags: "#Currency #Treasury #FXRisk" },
+      { id: "companylaw", name: "UAE company and free zone rules", pillar: "Regulation & Governance", sym: "NASDAQ:UAE", wiki: "Free-trade zone", re: /(uae|dubai|abu dhabi|difc|adgm|free zone|mainland).*(compan|reincorporat|licen[cs]|free zone|mainland|law|regulat)|commercial companies law|\bdfsa\b|\bfsra\b|\bcbuae\b.*rule/i,
+        explain: "UAE businesses sit under different systems: mainland, ordinary free zones, and the two financial centres, DIFC and ADGM, which have their own company and civil law. Rules that let a company move between them without closing and starting again preserve its contracts, history and bank relationships.",
+        gain: "Groups that want to simplify their structure or move closer to investors and lenders.", press: "Entities whose licences, tax status or loan terms are tied to one zone.",
+        why: "A legal move is easy to announce, but licences, tax status and bank mandates decide whether it works.",
+        uae: "Check the effect on the 0% free zone tax rate, regulated licences and existing loan covenants before moving.", india: "Indian parents should check overseas investment reporting when a UAE subsidiary changes its form or location.",
+        team: ["Map which contracts need consent for a move", "Confirm the corporate tax position before and after", "Check regulator and bank approvals and their order"], watch: ["Implementing regulations and fees", "Which registrars start accepting applications"],
+        terms: [["Redomiciliation", "Moving a company's place of registration without ending its legal existence."], ["Financial free zone", "DIFC or ADGM: zones with their own civil and commercial law and regulator."], ["Qualifying Free Zone Person", "A free zone entity that meets the conditions for 0% corporate tax on qualifying income."]], tags: "#UAE #DIFC #CompanyLaw" },
+      { id: "tax", name: "Tax and e-invoicing", pillar: "Regulation & Governance", sym: "NASDAQ:UAE", wiki: "Corporate tax", re: /\btax(es|ation)?\b|e-?invoic|\bvat\b|\bgst\b|transfer pricing|pillar two/i,
+        explain: "A tax change affects cash, systems and evidence. The rate gets the headline, but most of the work lies in proving the position: which entity earned the income, at what price it dealt with related parties, and whether the records support it.",
+        gain: "Companies with clean ledgers and documented transfer prices.", press: "Groups that rely on manual invoicing or informal charges between entities.",
+        why: "Penalties and lost reliefs usually come from weak records, not from the rate itself.",
+        uae: "Corporate tax is 9% above AED 375,000 of taxable profit, with a 0% rate for qualifying free zone income. Audited accounts and arm's length pricing support that position.", india: "India taxes residents on global income and has strict transfer pricing rules for dealings with overseas group companies.",
+        team: ["Confirm who owns each filing and its due date", "Test invoice data fields before e-invoicing starts", "Update transfer pricing files for new intercompany charges"], watch: ["Official guides and clarifications", "Go-live dates by company size"],
+        terms: [["Arm's length", "The price that unrelated parties would have agreed."], ["Taxable person", "An individual or entity that must register and file under the tax law."], ["Deferred tax", "Tax effects recognised now for amounts that will be taxed or deducted later."]], tags: "#CorporateTax #UAE #TransferPricing" },
+      { id: "deal", name: "Mergers and acquisitions", pillar: "Capital Flows & Deals", sym: "FOREXCOM:SPXUSD", wiki: "Mergers and acquisitions", re: /\bto buy\b|acqui(re|sition|res)|merger|takeover|scoop up|buyout|\bbuys\b|\bdeal\b(?!.*trade)/i,
+        explain: "A buyer pays more than the current value because it expects to earn more from the business than the present owner can. That gap has to come from higher sales, lower costs or access to something it could not build quickly. Many deals disappoint because the price already assumes that everything goes right.",
+        gain: "The seller's shareholders, who receive the premium up front.", press: "The buyer's shareholders if integration is slow or debt was used to pay.",
+        why: "Price, funding and integration decide whether a deal creates value. The headline figure alone does not.",
+        uae: "UAE deals may need merger clearance, and changes of control can trigger consent clauses in leases, licences and loans.", india: "Listed targets can trigger an open offer, and large deals need competition clearance.",
+        team: ["Compare the price with revenue, EBITDA and cash flow", "Ask how it is funded and what that does to leverage", "Plan the purchase price allocation under IFRS 3"], watch: ["Shareholder and regulator approvals", "Any change in the buyer's credit rating", "Goodwill impairment in later years"],
+        terms: [["Control premium", "The extra paid above market value to gain control."], ["Goodwill", "The part of the price that cannot be assigned to identifiable assets."], ["Synergy", "Extra profit expected from combining two businesses."]], tags: "#MergersAndAcquisitions #CorporateFinance" },
+      { id: "sovereign", name: "Sovereign and private fund investing", pillar: "Capital Flows & Deals", sym: "NASDAQ:UAE", wiki: "Sovereign wealth fund", re: /\badia\b|mubadala|\badq\b|\bpif\b|\bqia\b|sovereign (fund|wealth)|lead investor|anchor|continuation|private equity|private credit|venture|\bfund (i|ii|iii|iv|v)\b|abu dhabi expands|\bfund\b/i,
+        explain: "A lead or anchor investor commits early and in size, which helps set the terms and gives other investors confidence to follow. In a continuation fund, a manager moves assets it already owns into a new vehicle. Existing investors can cash out or roll over, and new money comes in at an agreed price.",
+        gain: "The fund manager, who gains time and fresh capital, and investors who want cash now.", press: "Smaller investors, who must judge whether the price is fair when the manager is on both sides.",
+        why: "Where large long-term funds commit money tells you which assets they still trust at today's prices.",
+        uae: "Abu Dhabi's funds are among the largest pools of capital in the world. Their choices influence which managers open offices in ADGM and DIFC.", india: "Gulf funds are significant investors in Indian infrastructure, technology and financial services, directly and through managers.",
+        team: ["Look for an independent fairness opinion on the price", "Check fees and carry in the new vehicle", "Review how the NAV was set and who validated it"], watch: ["Final fund size and co-investors", "The first valuations after closing"],
+        terms: [["Anchor investor", "An early, large investor whose commitment attracts others."], ["Continuation fund", "A new vehicle that buys assets from a manager's older fund."], ["NAV", "Net asset value: a fund's assets minus its liabilities."]], tags: "#SovereignWealth #PrivateEquity #Funds" },
+      { id: "ipo", name: "Share listings", pillar: "Capital Flows & Deals", sym: "FOREXCOM:SPXUSD", wiki: "Initial public offering", re: /\bipos?\b|listing|goes public|share sale|per share value/i,
+        explain: "A listing turns private ownership into shares that anyone can price each day. The offer price depends on what similar companies trade at and how much demand there is that week. The number of shares counts as much as the total value, because options and new shares reduce what each existing share is worth.",
+        gain: "Early investors and staff who can finally sell, and the company if it raises new money.", press: "Buyers at the offer price if growth was already priced in.",
+        why: "Listing brings quarterly scrutiny, so weak controls become visible quickly.",
+        uae: "Dubai and Abu Dhabi have used listings of state-linked companies to deepen their markets, and dividend policy is often a main attraction.", india: "India has one of the busiest listing markets, with a large retail share in each offer.",
+        team: ["Separate money raised for the company from shares sold by owners", "Use the fully diluted share count", "Check when lock-up periods end"], watch: ["Pricing against the range", "First results after listing"],
+        terms: [["Dilution", "The fall in each holder's share when new shares are issued."], ["Lock-up", "A period when insiders cannot sell their shares."], ["Offer for sale", "Existing owners selling shares. The company receives nothing."]], tags: "#IPO #CapitalMarkets" },
+      { id: "oil", name: "Oil and energy", pillar: "Commodities & Energy", sym: "TVC:UKOIL", wiki: "Price of oil", re: /\boil\b|crude|brent|opec|\blng\b|natural gas|energy (price|market|supply)|petrol|power grid|electricity/i,
+        explain: "Oil prices respond to small gaps between supply and demand, because neither can change quickly. The effect then spreads through fuel, freight, plastics and food. Exporters collect more revenue when prices rise, while importers pay more and see inflation pick up.",
+        gain: "Producers and Gulf government budgets when prices rise.", press: "Airlines, shipping, paint, tyre and chemical companies, and importing countries.",
+        why: "Energy costs reach almost every company, often with a delay of one or two quarters.",
+        uae: "Higher oil supports government spending and bank deposits, even though most of the economy is now outside oil.", india: "India imports most of its crude, so a rise widens the trade gap and puts pressure on the rupee.",
+        team: ["Test budgets against a higher and a lower oil price", "Check fuel and freight clauses in contracts", "Review whether price rises can be passed on"], watch: ["OPEC+ decisions", "US stock levels", "Shipping routes through the Gulf and Red Sea"],
+        terms: [["Brent", "The North Sea price used as the main international benchmark."], ["OPEC+", "The group of oil exporters that agrees production levels."], ["Fiscal breakeven", "The oil price a government needs to balance its budget."]], tags: "#Oil #Energy #Commodities" },
+      { id: "gold", name: "Gold and precious metals", pillar: "Commodities & Energy", sym: "OANDA:XAUUSD", wiki: "Gold as an investment", re: /\bgold\b|bullion|silver|precious metal/i,
+        explain: "Gold pays no interest, so it looks more attractive when inflation-adjusted interest rates fall and less so when they rise. Central bank buying and nervous investors can outweigh that link for long periods. Local prices also include currency moves, duty and making charges.",
+        gain: "Holders of gold, refiners and lenders against gold.", press: "Jewellery demand when prices jump.",
+        why: "Gold is a useful sign of how worried investors are about inflation, currencies and politics.",
+        uae: "Dubai is a major gold trading centre, so price moves affect trade finance and inventory values.", india: "Indian households hold large amounts of gold, and imports weigh on the trade balance.",
+        team: ["Check inventory valuation and margin calls", "Separate the price effect from the currency effect"], watch: ["US real yields", "Central bank purchases"],
+        terms: [["Real yield", "The interest rate after expected inflation."], ["Spot price", "The price for immediate delivery."], ["Troy ounce", "31.1 grams: the unit used for precious metals."]], tags: "#Gold #Commodities" },
+      { id: "tariff", name: "Trade and tariffs", pillar: "Capital Flows & Deals", sym: "BSE:SENSEX", wiki: "Tariff", re: /tariff|trade (deal|pact|war|agreement)|\bcepa\b|customs|export ban|sanction/i,
+        explain: "A tariff is a tax paid by the importer when goods cross the border. The cost is then shared between the importer, the exporter and the customer, depending on who has the stronger hand. A lower rate than expected can be good news even when it is higher than before.",
+        gain: "Exporters whose rate ends up below that of competing countries.", press: "Exporters with thin margins and importers with no other supplier.",
+        why: "What counts is the rate compared with rivals, more than the rate itself.",
+        uae: "The UAE has signed a series of trade agreements and earns from re-exports, so rules of origin are important.", india: "Textiles, gems, engineering goods and pharmaceuticals are the sectors most exposed to US rates.",
+        team: ["Check product codes and origin rules", "See who bears duty under each contract's delivery terms", "Test margins at the new rate"], watch: ["The published product list", "Start dates and exemptions"],
+        terms: [["Rules of origin", "Tests that decide which country a product comes from."], ["Pass-through", "How much of a cost increase reaches the customer."], ["CEPA", "Comprehensive Economic Partnership Agreement: the UAE's main form of trade deal."]], tags: "#Trade #Tariffs #IndiaUAE" },
+      { id: "insurance", name: "Insurance and climate risk", pillar: "Markets & Valuations", sym: "FOREXCOM:SPXUSD", wiki: "Reinsurance", re: /insur|reinsur|hurricane|flood|catastrophe|el ni/i,
+        explain: "Insurers price next year's cover using recent losses and the cost of their own protection, called reinsurance. After several bad years, prices rise and terms tighten. When capital is plentiful, competition pushes prices down even though the risk has not fallen.",
+        gain: "Corporate buyers when rates soften, and well-capitalised insurers when rates harden.", press: "Property owners in exposed areas and lenders who rely on insured collateral.",
+        why: "If cover becomes too expensive, the risk returns to owners and banks.",
+        uae: "The April 2024 floods led many UAE firms to look again at flood limits and business interruption cover.", india: "Cover for natural disasters is still low, so losses often fall on companies and the state.",
+        team: ["Compare insured values with current rebuilding costs", "Check flood limits, deductibles and waiting periods", "Start renewals early for exposed sites"], watch: ["January reinsurance renewals", "Large loss announcements"],
+        terms: [["Reinsurance", "Insurance bought by insurers."], ["Hard market", "A period of rising premiums and tighter terms."], ["Business interruption", "Cover for lost income after damage."]], tags: "#Insurance #RiskManagement" },
+      { id: "ai", name: "AI and technology spending", pillar: "Markets & Valuations", sym: "FOREXCOM:NSXUSD", wiki: "Artificial intelligence industry", re: /\bai\b|artificial intelligence|nvidia|anthropic|openai|data cent(er|re)|semiconductor|\bchips?\b/i,
+        explain: "Companies are spending heavily on chips and data centres before the related income has arrived. That raises depreciation and debt now, in return for sales that may come later. Suppliers earn first, while those building on top have to prove that customers will pay.",
+        gain: "Chip makers, power suppliers and firms that cut costs with proven tools.", press: "Heavy spenders if demand grows more slowly than capacity.",
+        why: "The test is cash earned for each dollar invested, not the size of the announcement.",
+        uae: "The UAE is investing in data centres and AI through state-linked groups, supported by energy and land.", india: "India's IT services firms face pricing pressure on routine work and new demand for implementation.",
+        team: ["Ask for payback in cash, with the assumptions listed", "Check useful lives used for servers and software", "Track licence costs against hours saved"], watch: ["Capital spending guidance", "Debt raised to fund data centres", "Customer renewal rates"],
+        terms: [["Capex", "Capital expenditure: money spent on assets that last several years."], ["Useful life", "The period over which an asset is written off."], ["Cost of capital", "The return that lenders and shareholders require."]], tags: "#AI #Technology #Investment" },
+      { id: "realestate", name: "Property and construction", pillar: "Markets & Valuations", sym: "NASDAQ:UAE", wiki: "Real estate investing", re: /real estate|property|housing|mortgage|smart cit|construction|\breit\b|developer/i,
+        explain: "Property values rest on two things: the rent a building can earn and the return investors demand. When interest rates rise, that required return goes up and values fall unless rents rise too. Off-plan sales add another risk, because buyers pay before the building exists.",
+        gain: "Owners with low debt and leases that allow rent increases.", press: "Developers with unsold stock and buyers on floating-rate loans.",
+        why: "Small changes in the yield used can move a valuation more than a year of rent growth.",
+        uae: "Watch new supply, service charges and escrow rules for off-plan projects in Dubai.", india: "Project delays and approvals still decide returns, though buyer protection has improved under RERA.",
+        team: ["Check the yield and rent assumptions in valuations", "Compare lease terms with loan maturities", "Record fair value evidence under IAS 40 and IFRS 13"], watch: ["New handovers and vacancy", "Mortgage rates"],
+        terms: [["Capitalisation rate", "Annual net rent divided by value."], ["Off-plan", "Bought before construction is complete."], ["Escrow account", "A protected account that holds buyers' payments."]], tags: "#RealEstate #Dubai #Valuation" },
+      { id: "rates", name: "Interest rates and central banks", pillar: "Macro & Central Banks", sym: "OANDA:XAUUSD", wiki: "Monetary policy", re: /interest rate|rate (cut|hike|decision|rise)|federal reserve|\bfed\b|\becb\b|\brbi\b|\bcbuae\b|central bank|treasury yield|bond yield|yields?\b|monetary policy|term premium/i,
+        explain: "Central banks set short-term rates, while investors set long-term rates based on expected inflation, growth and government borrowing. The two can move in opposite directions. Loans, valuations and currencies react to what people expect next, often before any decision is made.",
+        gain: "Savers and banks with cheap deposits when rates rise. Borrowers when they fall.", press: "Companies that must refinance soon, and assets valued on distant cash flows.",
+        why: "The path of rates affects interest cost, impairment tests and the discount rate in every valuation.",
+        uae: "Because the dirham is pegged to the dollar, UAE rates broadly follow the US Federal Reserve.", india: "The RBI balances growth, inflation and the rupee, so it does not always follow the US.",
+        team: ["List loans that reprice or mature within 12 months", "Update discount rates used in valuations", "Check covenant headroom at rates one point higher"], watch: ["The next policy meeting", "Inflation and jobs data", "The gap between two-year and ten-year yields"],
+        terms: [["Basis point", "One hundredth of one percent."], ["Yield curve", "Interest rates plotted from short to long maturities."], ["Covenant headroom", "How far a borrower is from breaching a loan condition."]], tags: "#InterestRates #CentralBanks #Treasury" },
+      { id: "banks", name: "Banks and lending", pillar: "Markets & Valuations", sym: "BSE:HDFCBANK", wiki: "Bank", re: /\bbanks?\b|lender|\bloans?\b|credit (growth|risk|card)|deposit|capital one|banking/i,
+        explain: "Banks earn the gap between what they pay on deposits and what they charge on loans, minus the loans that go bad. Profit can look strong while early warning signs build up, because losses usually follow loan growth by a year or more.",
+        gain: "Banks with stable, low-cost deposits.", press: "Banks that grew quickly in one sector or depend on short-term funding.",
+        why: "Bank appetite decides whether other companies can borrow, and on what terms.",
+        uae: "UAE banks benefit from strong deposits but have exposure to property and large local groups.", india: "Watch unsecured lending and the race for deposits.",
+        team: ["Keep committed facilities with more than one bank", "Check exposure limits for cash deposits", "Ask lenders early about renewals"], watch: ["Net interest margin", "Bad loan ratios and provisions"],
+        terms: [["Net interest margin", "Interest earned minus interest paid, as a share of assets."], ["Provision", "Money set aside for expected loan losses."], ["Capital ratio", "A bank's own funds compared with its risk-weighted assets."]], tags: "#Banking #Credit" },
+      { id: "earnings", name: "Company results", pillar: "Markets & Valuations", sym: "FOREXCOM:SPXUSD", wiki: "Earnings", re: /earnings|quarterly|net profit|revenue|results|\bprofit\b|ebitda|guidance/i,
+        explain: "Share prices react to results compared with expectations, so a record profit can still disappoint. The quality of profit matters as well: growth from selling more is worth more than growth from one-off gains, lower tax or accounting changes.",
+        gain: "Companies that turn profit into cash.", press: "Companies whose receivables grow faster than sales.",
+        why: "Cash flow shows whether the reported profit is real.",
+        uae: "Compare UAE companies on profit after the 9% corporate tax, since older figures were untaxed.", india: "Look at volume growth separately from price increases.",
+        team: ["Compare operating cash flow with net profit", "Remove one-off items", "Read the change in guidance before the headline"], watch: ["Management guidance", "Working capital movement"],
+        terms: [["Guidance", "Management's own forecast."], ["One-off item", "Income or cost not expected to repeat."], ["Cash conversion", "The share of profit that turns into cash."]], tags: "#Earnings #FinancialAnalysis" },
+      { id: "consumer", name: "Consumer spending", pillar: "Macro & Central Banks", sym: "FOREXCOM:SPXUSD", wiki: "Consumer spending", re: /consumer|retail|spending|shopper|holiday|christmas|wage|labou?r market|jobs|unemployment/i,
+        explain: "Household spending drives most large economies. When people feel less secure they delay big purchases first, trade down to cheaper brands next, and cut essentials last. Small signals such as seasonal sales can show the change before official data does.",
+        gain: "Discount retailers and essential goods.", press: "Travel, luxury and big-ticket sellers.",
+        why: "Demand shifts reach revenue forecasts and stock levels quickly.",
+        uae: "Tourism and population growth support UAE retail, but visitors' spending follows their home currencies.", india: "Rural demand, food prices and festival timing explain much of the variation.",
+        team: ["Check stock levels against sales trends", "Update expected credit losses on consumer balances", "Test sales forecasts with a softer quarter"], watch: ["Retail sales and confidence surveys", "Card spending data"],
+        terms: [["Trading down", "Switching to a cheaper version of the same product."], ["Discretionary", "Spending people can postpone."], ["Expected credit loss", "The IFRS 9 estimate of amounts that will not be collected."]], tags: "#Consumer #Economy" },
+      { id: "markets", name: "Stock market moves", pillar: "Markets & Valuations", sym: "FOREXCOM:SPXUSD", wiki: "Stock market", re: /stocks?\b|sensex|nifty|\bshares\b|equit(y|ies)|wall street|dalal|market (today|wrap)|index|valuation|cost of capital/i,
+        explain: "Markets move daily on interest rates, currencies, politics and positioning, and most of those moves say little about company value. A move is more meaningful when it is broad, lasts several days and is confirmed by bonds and currencies.",
+        gain: "Long-term buyers when prices fall without a change in earnings.", press: "Investors using borrowed money, who may be forced to sell.",
+        why: "Market levels feed into pension assets, impairment tests and the timing of fundraising.",
+        uae: "UAE shares respond to oil, regional politics and bank and property earnings.", india: "Look at foreign flows and local fund buying together to understand index moves.",
+        team: ["Check fair values at the reporting date", "Note events after year end under IAS 10", "Avoid explaining a one-day move with one cause"], watch: ["Market breadth", "Bond yields and the dollar"],
+        terms: [["Breadth", "How many shares are rising compared with falling."], ["Equity risk premium", "The extra return investors want for holding shares over safe bonds."], ["Volatility", "How much prices move around."]], tags: "#Markets #Investing" }
     ];
+
+    function matchTopic(title, body) {
+      return TOPICS.find(function(t) { return t.re.test(title || ""); }) || TOPICS.find(function(t) { return t.re.test((body || "").slice(0, 400)); }) || null;
+    }
+
+    function topicOf(a) {
+      if (a._topic === undefined || a._topicFor !== a.title) {
+        const t = matchTopic(a.title, a.isCurated || a.whatHappened === HEADLINE_ONLY ? "" : a.whatHappened);
+        Object.defineProperty(a, "_topic", { value: t, enumerable: false, configurable: true, writable: true });
+        Object.defineProperty(a, "_topicFor", { value: a.title, enumerable: false, configurable: true, writable: true });
+      }
+      return a._topic;
+    }
+
+    // Live stories take their background from the topic library. Prepared briefs keep their own text.
+    function applyTopic(a) {
+      if (a.isCurated) return a;
+      const t = topicOf(a);
+      a.pillar = t ? t.pillar : "General News";
+      a.wikiTopic = t ? t.wiki : "";
+      a.mechanism = t ? t.explain : "";
+      a.impacts = t ? ["Likely to benefit: " + t.gain, "Likely to feel pressure: " + t.press] : [];
+      a.whyImportant = t ? t.why : "";
+      a.concepts = t ? t.terms.map(function(x) { return { term: x[0], def: x[1] }; }) : [];
+      a.hashtags = t ? t.tags : "#Finance";
+      return a;
+    }
+
+    function storyRank(a) { return (topicOf(a) ? 2 : 0) + (a.region === "UAE & GCC" ? 1 : 0); }
+    function byDateThenRelevance(a, b) {
+      return (b.capturedDate || "").localeCompare(a.capturedDate || "") || storyRank(b) - storyRank(a);
+    }
+
+    /* ---------- Extra analysis under each story ---------- */
+    function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+    const UNIT = { trillion: 1e12, tn: 1e12, t: 1e12, billion: 1e9, bn: 1e9, b: 1e9, million: 1e6, mn: 1e6, m: 1e6, crore: 1e7, cr: 1e7, lakh: 1e5 };
+    function bigMoney(v, cur) {
+      if (cur === "INR") {
+        const cr = v / 1e7;
+        return cr >= 1e5 ? "₹" + (cr / 1e5).toFixed(2) + " lakh crore" : "₹" + cr.toLocaleString("en-IN", { maximumFractionDigits: cr < 100 ? 1 : 0 }) + " crore";
+      }
+      const u = v >= 1e12 ? [1e12, " trillion"] : v >= 1e9 ? [1e9, " billion"] : [1e6, " million"];
+      return cur + " " + (v / u[0]).toFixed(2).replace(/\.?0+$/, "") + u[1];
+    }
+
+    function moneyInStory(a) {
+      if (!fxRates) return [];
+      const text = a.title + ". " + (a.whatHappened === HEADLINE_ONLY ? "" : a.whatHappened || "");
+      const re = /(US\$|\$|AED|Dhs?|₹|Rs\.?|INR|€|£)\s?(\d[\d,]*(?:\.\d+)?)\s?(trillion|tn|billion|bn|million|mn|crore|cr|lakh|[tbm])\b/gi;
+      const seen = {}, out = [];
+      let m;
+      while ((m = re.exec(text)) && out.length < 3) {
+        const c = m[1].toUpperCase();
+        const cur = /\$/.test(c) ? "USD" : /AED|DH/.test(c) ? "AED" : c === "€" ? "EUR" : c === "£" ? "GBP" : "INR";
+        const v = Number(m[2].replace(/,/g, "")) * UNIT[m[3].toLowerCase()];
+        const usd = v / fxRates[cur];
+        const k = Math.round(usd / 1e5);
+        if (!v || seen[k]) continue;
+        seen[k] = true;
+        out.push([m[0].trim(), ["USD", "AED", "INR"].filter(function(x) { return x !== cur; }).map(function(x) { return bigMoney(usd * fxRates[x], x); }).join("  or  ")]);
+      }
+      return out;
+    }
+
+    const COMMON = new Set("the and for with from that this into over after about their will what have has been more than your says amid under out its are was how why who new top key may could would billion million crore percent fund funds first today market markets global india uae abu dhabi dubai".split(" "));
+    function keyWords(s) { return new Set((s.toLowerCase().match(/[a-z][a-z'&-]{2,}/g) || []).map(function(w) { return w.replace(/'s$/, ""); }).filter(function(w) { return !COMMON.has(w); })); }
+
+    function relatedStories(a) {
+      const mine = keyWords(a.title), t = topicOf(a);
+      return allArticles.filter(function(b) { return b.id !== a.id && b.title !== a.title; }).map(function(b) {
+        let n = 0;
+        keyWords(b.title).forEach(function(w) { if (mine.has(w)) n++; });
+        const tb = topicOf(b);
+        return { a: b, words: n, score: n * 2 + (t && tb && t.id === tb.id ? 2 : 0) + (b.region === a.region ? 0.5 : 0) };
+      }).filter(function(x) { return x.score >= 2; }).sort(function(x, y) { return y.score - x.score || byDateThenRelevance(x.a, y.a); }).slice(0, 5);
+    }
+
+    let chartTimer = null, chartShown = "";
+    function renderExtra(a) {
+      const t = topicOf(a);
+      const box = document.getElementById("briefExtra");
+      box.innerHTML = "";
+      const add = function(title, body, cls) { const b = el("div", "analysis-block " + (cls || "")); b.append(el("div", "analysis-block-title", title), body); box.appendChild(b); return b; };
+      const listOf = function(items) { const u = el("ul", "impact-list"); items.forEach(function(i) { u.appendChild(el("li", "", i)); }); return u; };
+
+      const money = moneyInStory(a);
+      if (money.length) {
+        const w = el("div", "money-rows");
+        money.forEach(function(m) { const r = el("div", "money-row"); r.append(el("strong", "", m[0]), el("span", "", "is about " + m[1])); w.appendChild(r); });
+        add("The Money in Context", w);
+      }
+      if (t) {
+        const two = el("div", "angle-two");
+        [["What It Means for the UAE", t.uae], ["What It Means for India", t.india]].forEach(function(p) { const c = el("div", "analysis-block"); c.append(el("div", "analysis-block-title", p[0]), el("div", "analysis-text", p[1])); two.appendChild(c); });
+        box.appendChild(two);
+        add("What a Finance Team Should Check", listOf(t.team), "impact");
+        add("What to Watch Next", listOf(t.watch), "why");
+      }
+      const rel = relatedStories(a);
+      const relBox = document.getElementById("relatedPanel");
+      const list = document.getElementById("relatedList");
+      list.innerHTML = "";
+      relBox.hidden = !rel.length;
+      rel.forEach(function(x) {
+        const b = el("button", "related-item");
+        b.append(el("span", "related-title", x.a.title), el("span", "related-meta", x.a.source + ", " + (x.a.capturedDate || "")));
+        b.onclick = function() { selectArticleById(x.a.id); document.getElementById("analysisColumn").scrollIntoView({ behavior: "smooth" }); };
+        list.appendChild(b);
+      });
+      const same = rel.filter(function(x) { return x.words >= 3; }).map(function(x) { return x.a.source; }).filter(function(s, i, arr) { return s !== a.source && arr.indexOf(s) === i; });
+      const wh = document.getElementById("briefWhatHappened");
+      wh.textContent = (a.whatHappened === HEADLINE_ONLY ? "Only the headline is available from the feed: \"" + a.title + "\". Open the source for the full report." : a.whatHappened) + (same.length ? " Also reported by " + same.slice(0, 3).join(", ") + "." : "");
+
+      const sym = a.region === "India" && (!t || t.sym.indexOf("FOREXCOM") === 0) ? "BSE:SENSEX" : t ? t.sym : a.region === "UAE & GCC" ? "NASDAQ:UAE" : "FOREXCOM:SPXUSD";
+      document.getElementById("chartTitle").textContent = "Market to Watch With This Story: " + tickerLabel(sym);
+      clearTimeout(chartTimer);
+      chartTimer = setTimeout(function() {
+        if (currentView !== "news" || chartShown === sym + tvTheme()) return;
+        chartShown = sym + tvTheme();
+        tvWidget("storyChart", "embed-widget-mini-symbol-overview.js", { symbol: sym, width: "100%", height: 220, locale: "en", dateRange: "3M", colorTheme: tvTheme(), isTransparent: false, autosize: false });
+      }, 350);
+
+      showAiBrief(a);
+    }
+
+    /* ---------- Optional explanation written by Gemini ---------- */
+    let aiBriefs = {};
+    try { aiBriefs = JSON.parse(safeStorage.get("ai_briefs", "{}")) || {}; } catch (e) { aiBriefs = {}; }
+
+    function explainPrompt(a) {
+      return ["Explain this finance news story to a busy finance professional in the UAE who also follows India.",
+        "Headline: " + a.title, "Publisher: " + a.source, "Date: " + (a.capturedDate || ""), a.whatHappened !== HEADLINE_ONLY ? "Summary from the feed: " + a.whatHappened : "", a.link && a.link !== "#" ? "Link: " + a.link : "", "",
+        "Look up the story if you can. If you cannot confirm a detail, say so. Never guess names, figures or quotes.",
+        "Use exactly these headings, each on its own line starting with ##:",
+        "## What happened", "## Why it happened", "## Who is affected and how", "## What it means for the UAE and India", "## What to watch next", "",
+        "Under each heading write two to four short, plain sentences. Explain any technical term the first time you use it. Separate confirmed facts from your own reading. No bold text and no introduction."].filter(function(x, i, arr) { return x || arr[i - 1]; }).join("\n");
+    }
+
+    async function geminiText(prompt, search) {
+      const key = (safeStorage.get("desk_key", "") || "").trim();
+      const call = async function(useSearch) {
+        const body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+        if (useSearch) body.tools = [{ google_search: {} }];
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body) });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || "Error " + res.status);
+        const c = (data.candidates || [])[0] || {};
+        const text = ((c.content || {}).parts || []).filter(function(p) { return !p.thought; }).map(function(p) { return p.text || ""; }).join("").trim();
+        if (!text) throw new Error("Gemini returned an empty reply");
+        const g = c.groundingMetadata || {};
+        return { text: text, searched: useSearch && !!(g.groundingChunks || []).length,
+          sources: (g.groundingChunks || []).map(function(x) { return x.web ? { t: noMarkup(x.web.title || "Source"), u: safeLink(x.web.uri) } : null; }).filter(Boolean).slice(0, 6),
+          chips: (g.searchEntryPoint || {}).renderedContent || "" };
+      };
+      if (!search) return call(false);
+      try { return await call(true); } catch (e) { return call(false); }
+    }
+
+    function showAiBrief(a) {
+      const hasKey = !!(safeStorage.get("desk_key", "") || "").trim();
+      document.getElementById("aiExplainBtn").hidden = !hasKey;
+      const box = document.getElementById("aiBrief");
+      box.innerHTML = "";
+      const r = aiBriefs[a.id];
+      box.hidden = !r;
+      if (!r) return;
+      box.appendChild(el("div", "fine", r.searched ? "Written by Gemini using web search. Check the sources before relying on it." : "Written by Gemini from the headline and feed summary only, without a web search. Check it before relying on it."));
+      r.text.split(/\n+/).forEach(function(line) {
+        const s = line.replace(/\*\*/g, "").trim();
+        if (!s) return;
+        if (/^#+\s*/.test(s)) box.appendChild(el("div", "analysis-block-title ai-h", s.replace(/^#+\s*/, "")));
+        else box.appendChild(el("p", "analysis-text", s.replace(/^[-*•]\s+/, "")));
+      });
+      if (r.sources.length) {
+        const p = el("p", "fine", "Sources: ");
+        r.sources.forEach(function(x, i) { const l = el("a", "", x.t); l.href = x.u; l.target = "_blank"; l.rel = "noopener noreferrer"; if (i) p.append(", "); p.append(l); });
+        box.appendChild(p);
+      }
+      if (r.chips) { const f = document.createElement("iframe"); f.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox"); f.title = "Google Search suggestions"; f.style.cssText = "width:100%;height:60px;border:0;"; f.srcdoc = r.chips; box.appendChild(f); }
+    }
+
+    async function explainStory() {
+      const a = selectedArticle;
+      if (!a) return;
+      const btn = document.getElementById("aiExplainBtn");
+      btn.disabled = true; btn.textContent = "Reading...";
+      try {
+        aiBriefs[a.id] = await geminiText(explainPrompt(a), true);
+        const ids = Object.keys(aiBriefs);
+        if (ids.length > 40) delete aiBriefs[ids[0]];
+        safeStorage.set("ai_briefs", JSON.stringify(aiBriefs));
+        if (selectedArticle && selectedArticle.id === a.id) showAiBrief(a);
+      } catch (e) { showToast("Gemini could not explain this: " + String(e.message).slice(0, 110)); }
+      finally { btn.disabled = false; btn.textContent = "Explain With Gemini"; }
+    }
+
 
     let allArticles = [...CURATED_BRIEFINGS];
     let currentStream = "ALL";
@@ -2258,12 +2581,13 @@
     const HEADLINE_ONLY = "Headline only. The feed did not include a summary, so please open the source for the full story.";
 
     function newestFirst(list) {
-      return list.slice().sort(function(a, b) { return (b.capturedDate || "").localeCompare(a.capturedDate || ""); });
+      return list.slice().sort(byDateThenRelevance);
     }
 
     // Replace generic filler text saved by earlier versions of this page
     function cleanStoredBriefs() {
       historicalVault.forEach(function(item) {
+        if (!item.isCurated) applyTopic(item);
         item.title = noMarkup(item.title); item.source = noMarkup(item.source); item.link = safeLink(item.link);
         ["summary", "whatHappened"].forEach(function(k) {
           if (!item.isCurated) item[k] = noMarkup(item[k]);
@@ -2559,38 +2883,18 @@
       return noMarkup(sentences.join(" ").trim());
     }
 
-    function detectDomainProfile(title, body) {
-      const blob = (title + " " + body).toLowerCase();
-      let bestMatch = DOMAIN_PROFILES[4];
-      let bestScore = 0;
-
-      DOMAIN_PROFILES.forEach(function(prof) {
-        let score = 0;
-        prof.keywords.forEach(function(kw) {
-          if (blob.indexOf(kw) !== -1) score += 1;
-        });
-        if (score > bestScore) {
-          bestScore = score;
-          bestMatch = prof;
-        }
-      });
-
-      return bestMatch;
-    }
-
     function noMarkup(t) { return String(t || "").replace(/[<>]/g, ""); }
     function safeLink(u) { return /^https?:\/\//i.test(u || "") ? String(u).replace(/["'<>\s]/g, encodeURIComponent) : "#"; }
 
     function buildSelfExplanatoryArticle(params) {
       const cleanTitle = noMarkup(sanitizeNewsText(params.title, "") || params.title);
       const cleanBody = sanitizeNewsText(params.rawSummary, cleanTitle);
-      const profile = detectDomainProfile(cleanTitle, cleanBody);
 
       const factualContext = cleanBody && cleanBody.length >= 45
         ? cleanBody
         : HEADLINE_ONLY;
 
-      return {
+      return applyTopic({
         id: params.id,
         isCurated: false,
         stream: params.stream || "Daily Must-Know",
@@ -2598,17 +2902,10 @@
         summary: factualContext.slice(0, 240) + (factualContext.length > 240 ? "..." : ""),
         source: noMarkup(params.source),
         region: params.region,
-        pillar: profile.pillar,
         link: safeLink(params.link),
         pubDate: params.pubDate || "Live Feed",
-        wikiTopic: profile.wikiTopic,
-        whatHappened: factualContext,
-        mechanism: profile.mechanism,
-        impacts: profile.impacts,
-        whyImportant: profile.whyImportant,
-        concepts: profile.concepts,
-        hashtags: profile.hashtags
-      };
+        whatHappened: factualContext
+      });
     }
 
     function addDaysIso(isoDate, deltaDays) {
@@ -2998,7 +3295,7 @@
           if (hay.indexOf(query) === -1) return false;
         }
         return true;
-      }).sort(function(a, b) { return (b.capturedDate || "").localeCompare(a.capturedDate || ""); });
+      }).sort(byDateThenRelevance);
 
       document.getElementById("kpiStories").textContent = filtered.length;
 
@@ -3089,9 +3386,9 @@
       applyAdaptiveBlockLabels(article.stream);
       if (!article.isCurated) {
         document.getElementById("lblBlock1").textContent = "From the Source";
-        document.getElementById("lblBlock2").textContent = "Topic Background: How It Works";
-        document.getElementById("lblBlock3").textContent = "Topic Background: Typical Effects";
-        document.getElementById("lblBlock4").textContent = "Topic Background: Why It Matters";
+        document.getElementById("lblBlock2").textContent = "What This Kind of News Means";
+        document.getElementById("lblBlock3").textContent = "Who Gains and Who Feels Pressure";
+        document.getElementById("lblBlock4").textContent = "Why It Matters";
       }
 
       document.getElementById("briefDomainBadge").textContent = article.stream;
@@ -3120,6 +3417,13 @@
       }).join("");
 
       document.getElementById("briefWhyImportant").textContent = article.whyImportant;
+
+      ["briefMechanism", "briefImpacts", "briefWhyImportant"].forEach(function(id) {
+        const n = document.getElementById(id);
+        n.parentElement.style.display = n.textContent.trim() ? "" : "none";
+      });
+      document.getElementById("conceptsBox").style.display = (article.concepts || []).length ? "" : "none";
+      renderExtra(article);
 
       const conceptsDiv = document.getElementById("briefConcepts");
       conceptsDiv.innerHTML = (article.concepts || []).map(function(c) {
@@ -3183,7 +3487,8 @@
         renderWatchlist();
         tvWidget("calWidget", "embed-widget-events.js", { width: "100%", height: 460, colorTheme: tvTheme(), isTransparent: false, locale: "en", importanceFilter: "0,1", countryFilter: "ae,in,us,eu" });
       }
-      if (name === "write") deskStories();
+      if (name === "write") { deskStories(); generateDraft(); }
+      if (name === "news" && selectedArticle) renderExtra(selectedArticle);
     }
 
     /* ---------- Market widgets (TradingView, free embed) ---------- */
@@ -3361,6 +3666,7 @@
           sel.value = keep;
         });
         convertFx();
+        if (selectedArticle) renderExtra(selectedArticle);
       }
     }
 
@@ -3404,6 +3710,8 @@
       showView("write");
       deskStories(selectedArticle.id);
       deskPickStory();
+      autoPickAngle();
+      generateDraft();
       window.scrollTo({ top: 0, behavior: "smooth" });
       $id("deskTake").focus();
     }
@@ -3446,7 +3754,7 @@
       ].filter(function(l, i, a) { return !(l === "" && a[i - 1] === ""); }).join("\n");
     }
 
-    function saveDeskKey(v) { safeStorage.set("desk_key", v.trim()); showToast(v.trim() ? "Key saved in this browser" : "Key removed"); }
+    function saveDeskKey(v) { safeStorage.set("desk_key", v.trim()); showToast(v.trim() ? "Key saved in this browser" : "Key removed"); if (selectedArticle) showAiBrief(selectedArticle); }
 
     function plainDraft() {
       const lines = $id("deskFacts").value.trim().split(/\n+/).filter(Boolean);
@@ -3466,8 +3774,7 @@
       if (!$id("deskFacts").value.trim() && !$id("deskTake").value.trim()) { showToast("Pick a story or add some notes first"); return; }
       const key = $id("deskKey").value.trim();
       if (!key) {
-        $id("deskDraft").value = plainDraft();
-        deskCheck();
+        $id("deskOwn").value = plainDraft();
         showToast("Outline built from your notes. Add a Gemini key or use Copy Prompt for a full draft.");
         return;
       }
@@ -3475,18 +3782,7 @@
       btn.disabled = true;
       btn.textContent = "Writing...";
       try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: deskPrompt() }] }] })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error((data.error && data.error.message) || "Error " + res.status);
-        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
-        const text = parts.filter(function(p) { return !p.thought; }).map(function(p) { return p.text || ""; }).join("").trim();
-        if (!text) throw new Error("Gemini returned an empty reply");
-        $id("deskDraft").value = text;
-        deskCheck();
+        $id("deskOwn").value = (await geminiText(deskPrompt(), false)).text;
       } catch (e) {
         showToast("Gemini could not write this: " + String(e.message).slice(0, 110));
       } finally {
@@ -3609,6 +3905,141 @@
         row.append(h, open, del);
         list.appendChild(row);
       });
+    }
+
+    /* ---------- Auto draft: the original v11 post builder ---------- */
+    let currentAngle = "explainer";
+    let useQuestionClosing = false;
+
+    function deskArticle() { return allArticles.find(function(x) { return x.id === $id("deskStory").value; }) || null; }
+
+    function autoPickAngle() {
+      const a = deskArticle();
+      if (!a) return;
+      currentAngle = a.stream === "Institutional & Sovereign" ? "institutional" : a.stream === "Research & Journals" ? "research" : (a.stream === "Big Questions" || a.stream === "Upcoming Catalysts") ? "debate" : "explainer";
+    }
+
+    function selectAngle(angle) { currentAngle = angle; generateDraft(); }
+
+    function toggleClosingStyle() {
+      useQuestionClosing = !useQuestionClosing;
+      $id("closingToggleBtn").textContent = useQuestionClosing ? "Closing: Focused Peer Question" : "Closing: Strategic Takeaway";
+      generateDraft();
+    }
+
+    function autoPoints(art) {
+      const t = topicOf(art), pts = (art.impacts || []).slice();
+      if (!art.isCurated && t) pts.push("For the UAE: " + t.uae);
+      return pts.slice(0, 3);
+    }
+
+    function generateDraft() {
+      const art = deskArticle();
+      document.querySelectorAll(".angle-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.angle === currentAngle); });
+      if (!art || !art.mechanism) {
+        document.getElementById("postEditor").value = "";
+        document.getElementById("postEditor").placeholder = art ? "This story has no matching topic, so there is no auto draft. Use the personal draft." : "Pick a story to build the auto draft.";
+        updateEditorMetrics();
+        return;
+      }
+      const personalNote = document.getElementById("personalNoteInput").value.trim();
+      const personalLine = personalNote ? "\n\nPractical observation: " + personalNote : "";
+
+      const closingLine = useQuestionClosing
+        ? "\n\nFor finance leaders and allocators watching this shift—which portfolio or balance-sheet implication is highest on your radar right now?"
+        : "\n\nWhy this matters: " + art.whyImportant;
+
+      let draft = "";
+
+      if (currentAngle === "institutional") {
+        draft = "Institutional perspective from " + art.source + ":\n" +
+          art.title + ".\n\n" +
+          "The capital-allocation signal:\n" +
+          art.mechanism + "\n\n" +
+          "Three implications for portfolios, treasuries & corporate strategy:\n" +
+          autoPoints(art).map(function(item) { return "• " + item; }).join("\n") +
+          personalLine +
+          closingLine;
+      } else if (currentAngle === "research") {
+        draft = "Key insight from " + art.source + ":\n" +
+          art.title + ".\n\n" +
+          "The core mechanism:\n" +
+          art.mechanism + "\n\n" +
+          "Three practical implications for finance & investment leaders:\n" +
+          autoPoints(art).map(function(item) { return "• " + item; }).join("\n") +
+          personalLine +
+          closingLine;
+      } else if (currentAngle === "debate") {
+        draft = art.title + ".\n\n" +
+          "What is driving this:\n" +
+          art.whatHappened + "\n\n" +
+          "The underlying tension:\n" +
+          art.mechanism + "\n\n" +
+          "Key scenarios & signals to watch:\n" +
+          autoPoints(art).map(function(item) { return "• " + item; }).join("\n") +
+          personalLine +
+          closingLine;
+      } else {
+        draft = art.title + ".\n\n" +
+          "Most headlines stop at the surface number. Here is the financial mechanism underneath it:\n\n" +
+          art.mechanism + "\n\n" +
+          "Three second-order ripples worth watching:\n" +
+          autoPoints(art).map(function(item) { return "• " + item; }).join("\n") +
+          personalLine +
+          closingLine;
+      }
+
+      document.getElementById("postEditor").value = draft;
+      updateEditorMetrics();
+    }
+
+    function updateEditorMetrics() {
+      const text = document.getElementById("postEditor").value;
+      const len = text.length;
+      const label = document.getElementById("charCountLabel");
+
+      if (len >= 750 && len <= 1650) {
+        label.innerHTML = '<span class="char-good">' + len + ' characters</span> (Substantive, high-retention length)';
+      } else if (len > 1650) {
+        label.innerHTML = '<span class="char-warn">' + len + ' characters</span> (Rich deep-dive; trim ~150 chars if tightening for mobile)';
+      } else {
+        label.textContent = len + " characters (Target: 850 - 1,550)";
+      }
+
+      const preview = text.trim().slice(0, 210);
+      document.getElementById("hookPreviewText").textContent =
+        preview ? preview + (text.trim().length > 210 ? "... see more" : "") : "Your opening lines appear here...";
+    }
+
+    function toggleHashtags() {
+      const editor = $id("postEditor"), art = deskArticle();
+      const tags = "\n\n" + ((art && art.hashtags) || "#Finance");
+      editor.value = editor.value.indexOf(tags.trim()) !== -1 ? editor.value.replace(tags, "") : editor.value.trim() + tags;
+      updateEditorMetrics();
+    }
+
+    /* ---------- Final version ---------- */
+    function useAsFinal(id) {
+      const t = $id(id).value.trim();
+      if (!t) return showToast("That draft is empty");
+      $id("deskDraft").value = t;
+      deskCheck();
+      $id("finalPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function combinePrompt() {
+      return deskPrompt() + "\n\nTWO DRAFTS TO MERGE:\n\nDRAFT A, his own (this one leads, so keep its opinion and voice):\n" + ($id("deskOwn").value.trim() || "(none)") +
+        "\n\nDRAFT B, automatic background (take only the one or two points that strengthen Draft A, and rewrite them in his voice):\n" + ($id("postEditor").value.trim() || "(none)") + "\n\nReturn one finished post.";
+    }
+
+    async function combineDrafts() {
+      if (!$id("deskOwn").value.trim() || !$id("postEditor").value.trim()) return showToast("You need both a personal draft and an auto draft first");
+      if (!(safeStorage.get("desk_key", "") || "").trim()) return copyText(combinePrompt(), "Merge prompt copied. Paste it into Gemini, Claude or ChatGPT.");
+      const btn = $id("combineBtn");
+      btn.disabled = true; btn.textContent = "Combining...";
+      try { $id("deskDraft").value = (await geminiText(combinePrompt(), false)).text; deskCheck(); }
+      catch (e) { showToast("Gemini could not combine these: " + String(e.message).slice(0, 110)); }
+      finally { btn.disabled = false; btn.textContent = "Combine Both"; }
     }
 
     function initMarketsAndDesk() {
