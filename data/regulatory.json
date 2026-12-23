@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T04:13+00:00",
+ "updated": "2026-12-23T04:14+00:00",
  "feeds": {
-  "DFSA news": "failed: HTTPError HTTP Error 429: Too Many Requests",
-  "VARA news": 15,
-  "CBUAE news": 38,
-  "UAE Tax news": "failed: HTTPError HTTP Error 429: Too Many Requests",
-  "SEBI official": 30,
+  "DFSA news": 40,
+  "VARA news": 14,
+  "CBUAE news": 36,
+  "UAE Tax news": 36,
+  "SEBI official": 3,
   "RBI official": 10,
   "RBI official (press)": 1
  },
@@ -36,48 +36,8 @@
   },
   {
    "reg": "SEBI",
-   "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
-   "date": "2026-12-22",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
-   "date": "2026-12-22",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
-   "date": "2026-12-22",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
    "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
    "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
-   "date": "2026-12-22",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
-   "date": "2026-12-22",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
    "date": "2026-12-22",
    "source": "SEBI",
    "official": true
@@ -180,51 +140,43 @@
   },
   {
    "reg": "SEBI",
-   "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
-   "date": "2026-12-21",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
-   "date": "2026-12-21",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
-   "date": "2026-12-21",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
-   "date": "2026-12-21",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
-   "date": "2026-12-21",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
    "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
    "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
    "date": "2026-12-21",
    "source": "SEBI",
    "official": true
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai regulator DFSA impersonated in an advance fee scam",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWDdUa1FVUS05eTlVLWhKRV9NdWsxamlXeFpqc19NRHFONGlmaTFONHBJRzYwWFBYMm9lT2FxU3lBb1lIYWNhcEhEbGtmRUl6TU4zYkRVOW0tcEZZRTlXb1VrcTh3bC1pNzdfRF9YMkV2REFvNTVjUUhsS25DcG5yQUxRRHpGQmJpYzhwX3dDVWU2U3hUaG9pR1lrVmR5aXpTbFBVVDJ3?oc=5",
+   "date": "2026-12-21",
+   "source": "FX News Group",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai’s DFSA tightens stablecoin eligibility fo...",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQzY1R1N0VTlpRzJ0c2pQYTdwRi1VYTd6RUNuTjZuQnE4dkxEQTFJRDZrTTdrbFBlbnBrUk1mVmZJa0xMT0NvMFlyUkJnU0lYejdUQzZZYWMxRW1VU01nT1ZNTkZLbHFXRGx4YTNJbkJqLXFwYWY4SG1lT2dKenZjalhaOVJqcFRfWWkzMlNBU0I?oc=5",
+   "date": "2026-12-21",
+   "source": "Pluang",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Why RLUSD meets Dubai’s new DIFC rule and USDT’s September reserves would fall short",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS29kRThxZTYyaHNiVVp0Nm1RUHhEWlZrVV93UGN2UWJmb0JyTkVuUnhSWElvOGgtNnpXMUhockQyOVlfWVlNRW5xek9pVGdITzNkRlpYQ0F3M2x1ai01U2dOckRLbWZSd3Rsdk9ZZklodDJaV1VLaTMyZ3hjOVFWbi1JVE00MzFTdy1VZy10NUJkVEdsN1NmOVY2WU1FZUw0WHJUMFJya2N1T2M?oc=5",
+   "date": "2026-12-20",
+   "source": "CryptoSlate",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai Financial Services Authority to introduce new rules for investment firms",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZDNQbm9MQkJDMXpZbjVLVlRBVlh3RHhhVXhUMkFmWXhnV1FsZjVldVFJelZ3ekloWWdTSkVkRmdfZDY5cTB1QlQ4MmZaWEdVZjFtdldNUlRBbVFzNllLQVg0Rm1ZczNWVzFkYXo5M2o4TnhtOE9DYmdxRS02c2NSbGlBdWZ1VUhhYnI1cEVHcUcwN0ZJRzdocl9HQ3FfalFtXzQ1QVN2RzhQMTZMVTRhV2VjSHE0eXA0bHc?oc=5",
+   "date": "2026-12-19",
+   "source": "Arabian Business",
+   "official": false
   },
   {
    "reg": "VARA",
@@ -292,94 +244,6 @@
   },
   {
    "reg": "SEBI",
-   "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-35-of-2015-sebi-v-prakash-fotran-softech-ltd-and-anr-_106403.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 58 of 2016 - SEBI v. Prakash Ceramics Limited & Anr.",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-58-of-2016-sebi-v-prakash-ceramics-limited-and-anr-_106390.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Settlement order in the matter of Suumaya Industries Limited",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-suumaya-industries-limited_106376.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7202 of 2026 filed by V KAMATCHISUNDARAM",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7202-of-2026-filed-by-v-kamatchisundaram_106374.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7200 & 7201 of 2026 filed by Haribhajan Meena",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7200-and-7201-of-2026-filed-by-haribhajan-meena_106373.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7199 of 2026 filed by MANOJ JAIN",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7199-of-2026-filed-by-manoj-jain_106372.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7198 of 2026 filed by Sanjaykumar Laxmanbhai Prajapati",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7198-of-2026-filed-by-sanjaykumar-laxmanbhai-prajapati_106371.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7197 of 2026 filed by Sanjaykumar Laxmanbhai Prajapati",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7197-of-2026-filed-by-sanjaykumar-laxmanbhai-prajapati_106369.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7196 of 2026 filed by Pulkit Prashant",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7196-of-2026-filed-by-pulkit-prashant_106367.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7190 of 2026 filed by Praveen Kumar Jain",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7190-of-2026-filed-by-praveen-kumar-jain_106363.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
    "title": "Common Advertisement Code for Specified SEBI Regulated Entities",
    "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
    "date": "2026-12-18",
@@ -387,36 +251,20 @@
    "official": true
   },
   {
-   "reg": "SEBI",
-   "title": "Appeal No. 7193 of 2026 filed by Navnii Shenoy",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7193-of-2026-filed-by-navnii-shenoy_106197.html",
+   "reg": "DFSA",
+   "title": "The Dubai Financial Services Authority has revised its stablecoin regulations, requiring reserves to be denominated in the pegged currency.",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQnF6bGM0T19iRHhWU1FPNkVFZkFpUU5aWXdHT3VSRmR2b3p6c0trRi10WGt0WGUyV1UtTHBxdExqdGJnQkZOOTAxZXN1bWVaRFZKOGYydk11ZGlaUjV1SlRWSW9sMHhPcDFlQXNyczFMRWZCdy04UE1XaE44UWF1VlM3NVZoTG5na0lETGR1QWROeGxrM0N6Zll4WUZjMmh5Y3k2SXJkc0NScmFxVmNPOUtuaUpjZXhyRnFkNw?oc=5",
    "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
+   "source": "富途牛牛",
+   "official": false
   },
   {
-   "reg": "SEBI",
-   "title": "Appeal No. 7192 of 2026 filed by Krishna Kumar Singh",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7192-of-2026-filed-by-krishna-kumar-singh_106195.html",
+   "reg": "DFSA",
+   "title": "DFSA Proposes Cutting Base Capital for DIFC Trading Firms From $2M to $500K",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcXF3U3c3Tk11eUZDVHdPRkxqUFBWaUN4bVR2dUFaTlhTbl85SGRGSnR6ZGhtSEsxYVJFWV9GdHhVOFdjVTlvYXFmZ2NWVmdualRiVEVPQno4Y0Y1ejBwVHhza2FhS0NIVmlZMWNRWkMtTDM4al9qRFlreWFCYUtJV2pSc3FvSF85VmdKZnRXdmdWZVZsSGEtdS1IcG8ya0hTa2c?oc=5",
    "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7191 of 2026 filed by Sawai Ram",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7191-of-2026-filed-by-sawai-ram_106194.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
-  },
-  {
-   "reg": "SEBI",
-   "title": "Appeal No. 7194 & 7195 of 2026 filed by Vinod Kumar Jain",
-   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7194-and-7195-of-2026-filed-by-vinod-kumar-jain_106192.html",
-   "date": "2026-12-18",
-   "source": "SEBI",
-   "official": true
+   "source": "Arageek",
+   "official": false
   },
   {
    "reg": "CBUAE",
@@ -459,27 +307,35 @@
    "official": false
   },
   {
-   "reg": "SEBI",
-   "title": "Order in respect of Vijay Chemical Industries India P Ltd issued under RC-3747 of 2021 drawn against Chromatic India Ltd",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/order-in-respect-of-vijay-chemical-industries-india-p-ltd-issued-under-rc-3747-of-2021-drawn-against-chromatic-india-ltd_106357.html",
+   "reg": "DFSA",
+   "title": "Dubai’s DFSA Plans 75% Cut to Dealers’ Base Capital, but Some Brokers Face 60% Fee Hike",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOdGtyWlI4ZFQzUno1cDFTTEdmWHRZWnJaaVRidXBjVXk3SDRXcExhaWZrMkx3bzk2bDkydmxXdnlhSG5lRDZ5WnJOU2xLelBYTzJka2psTXNmVTBkbVd1OTNKRHc3WVNoenprWHdXRFdCMFMyQm5tdlluZDhGZUxJWmR3U3g2S2EzTVhFOEZILTlGdXlJTExVVWE5X3NRTkN1LXNqSjc3SVdTb2FDalBiMmZyMGY0Y01jbm5ZekpJY1JHN0ltV0RRSlFVTmZ1d0prbE9ZUGhhRFJqYk1WRkIw?oc=5",
    "date": "2026-12-17",
-   "source": "SEBI",
-   "official": true
+   "source": "Finance Magnates",
+   "official": false
   },
   {
-   "reg": "SEBI",
-   "title": "Order in respect of Gharda Chemicals Ltd issued under RC-3747 of 2021 drawn against Chromatic India Ltd",
-   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/order-in-respect-of-gharda-chemicals-ltd-issued-under-rc-3747-of-2021-drawn-against-chromatic-india-ltd_106356.html",
+   "reg": "DFSA",
+   "title": "DFSA Sets Stablecoin Reserve Test for Dubai Financial Centre",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbWlRWnhEWTRGSXFReFVtXzJFYWhvRWpuREJic3c2bHlLM3oySUsyaE9PSHQ3dFR6VFFsejh6M21mQnRxVTdDNHNudXp5UjNrQ19Xa3JWZEZBVmlUYWNpMVVESi12aDZGbWR6bjc0dUFKd1F0Y090VmVPQm9xT0ZZTVg2VEZneHpaVlNXM1FvcUhycjhVcUtrV0pnYjZxdlNBQko0UQ?oc=5",
    "date": "2026-12-17",
-   "source": "SEBI",
-   "official": true
+   "source": "The Defiant",
+   "official": false
   },
   {
-   "reg": "VARA",
-   "title": "Sajjad Rehman appointed MD of Pakistan Virtual Assets Regulatory Authority",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQM3pUNVRGTjNIZDkzbC11d3Y3TEJVZlhYTDhDMzUxbmxBcy1wT3hCQ2dRT3B4dVl5TVEtcHFEa2NJakppR2ZtTTVjLWNwajVTMkdjZ3hkeDNXN1llZHJpUFdLTE4tUTBVeVNhVk5GMmE5aDZoZV8zZDYycHQ4Skk2eWFNMzNQM2tkQS1yZUtXZ0RWRFN1R3pObFNfTmZSVDVUTHE5VnZaYU9Gd0U5SEJ2c2pHVzVQemxub1FyQ1VlQQ?oc=5",
-   "date": "2026-12-16",
-   "source": "Geo News",
+   "reg": "DFSA",
+   "title": "DFSA proposes lower capital floor for DIFC trading firms",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSGlGbXl2WFkyanhJMWlTRGVMMl9LNWp2djFicTJFRm5xUjUxUTRWdExwWWpPeFp3V25naU9UMjlDeEpBMjZzbV9MRndJX1VnSGY4VXo5X2JZMkxhZWNGdzlpRk94WXVDN2U1ekxBTno3ck1meS1RR1oxMGhrRFdpVzhKR3hMdS1SQmxiek1sTEJfVmx2emQtOW5EWElHdw?oc=5",
+   "date": "2026-12-17",
+   "source": "EnterpriseAM",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA Sets DIFC Stablecoin Reserve Test for Jan. 1, 2027",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBxc0g3ZUo1bWJ4MUllNWxUd0xrbW5DcnZkWU9SVkpTSjFiY011UmZCbXFpcWtWbEVYSTFtVkZ0R3EtbTM5cGlIQUl3emMyeFVrNmVsLUFmLU5FSW8?oc=5",
+   "date": "2026-12-17",
+   "source": "TOKENPOST",
    "official": false
   },
   {
@@ -488,6 +344,38 @@
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONTNnZmhCLWwtYTZwb1dsUHIyZFFmS0tqZnhXRGoyM0NSdWNDSmtMQVJEbUNSOEhwS2wwc0xBZ3R4RnlmRmFUb1p1dG8zQWp3WHpVZ21XZ2hLZEREN2NsNHRKRVRia3U2eF9QM0x5SHMzSldLMENkMGVXZEJJRHRGVFRVcllJT0dqZ1UyM1oybHFlV2k5SWNlN3BXMlFOX1ctR1NfUkQxRjM5NlpkdTVVSTAwRDhlcmhtZE5CQnhSQdIB2gFBVV95cUxPTUlPVXZ4N1dldkhzV09RLU1ReWRjZEJxT0IwdGpGWjcxT2wxREJlRXJyNDJGQjNxZWU2V2l4QVhZNjJham1wTm9HRGRIT0N4eDl3UEoxYlVveWFzYkc3NFo3OE56LTlUTVZHenZQN1ViUDNMZG02SVJpblVwTWNmQ01TTXUxaE9yNkZYalBVN1VOSXU1a0I2QnFaWWxlNnBWQlNSc2p6UllnTU85SmluTURpdy0xbHY1TVY5UjZKbzltQm9nVVlwVzZYb0hlMnNFZFFhSG1VV0E5UQ?oc=5",
    "date": "2026-12-16",
    "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA lifts its ban on privacy coins in DIFC",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNS3RiYUdwQ2Z4Q3hTR1dobkV1UTh2azBCYzZNNGtPUUpEZ2o2T3VWbFQ2bmxTWXd0OFgyMER4N1NNaUlsajZPdjNDbWgzR05PS0RlSXZhR2xSSFk1LTdkS2tqc3lWUlM0NnV2Nk8yb1ZJYUhfT2Q4VTlreVl1QklnTzZlbldEc1ZPYjhZNw?oc=5",
+   "date": "2026-12-15",
+   "source": "EnterpriseAM",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE tax 2027: What UAE businesses need to prepare for",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQT1ZPLVJ3dmxFTkxlSU5rUi1iWDNnbkpua05GaVYzMFNoUzZwU2JoOTVldGUtdi1uOEpIa3gwZXNkbXhjSmJJd0FfY0RxRVBQcGc3Wkt6MFVGRk9jUUN0RGxmeHNldFRHODJmS2M4ZUZFRkgyYVVDd2NhSEFpaU40aGVsYy1zS0YwZUdIWmpwaTdVWVdNY1R0NFd4YzQwU1laRXFsUVdB0gG4AUFVX3lxTFA5RnJZQTNOSFVBVlNtWGxBemljWWEyb1JMWHlzTlpueTRfSGtzaTNWXzkxcmRFWXh1UzZJUzFkdFY3Z0pHWDN5eU9xWWxzUVJ5MTBWQnFLeFVocTRvS21iVkhzaTVTZ1ljYlJPZ0hFYWZLaVd1d1ZzMVdRbUJiZ0JyM2s1Rk1GLXdBWmpvZUVFNUhMMzBjNFNKaW1wT3FLbmxkUUZqMDBZTjZnYVliUldvcjRHX1A4NjI?oc=5",
+   "date": "2026-12-15",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE’s FTA joins OECD Forum on Tax Administration as Associate member",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMUlKMmtXX053dGlfcTJaRkxBVkJmRTRKZ3VnY2c4S29XNFI2YnRIN1FZN2pKTVZ4WWNvUW9GWUVnVlE2bUhHYmF0MWhyWWprNzBTd0Vlb09lWTRMcWxudmJ0MjdZSmFuR1poajdveDdKcXFLS2ZGV0xwb0RXXzZWZ0g5TWZiYmJZZVBnVjdmem5CUFR5X2N6aG1LM2w1WjFuQXJOeDA1UXVoMkFOMDhxYWhOa25lVkdES29hTw?oc=5",
+   "date": "2026-12-14",
+   "source": "Magzter",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE joins the OECD Forum on Tax Administration",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOaGZ3T21fZ3pQWUFTeElQWjFzS3R3ejhpSDNoY0JIaE0zelBzM25XVzdUYUNyOWRiYjlJanZqWXoyVW9CNEJ3eWRab2VkSUpyUUZiSWpPNVBhN3hrVFZpNERTNzVfQW1uMkt4bUpzWVgxM2FoTmJYeXU1SlFLS2MyMThTNnAyakU5TWVQSjFoQy1wYTNfeTU4eTlGbHhXZ0NJM2pBb2IwekUwZjZmQkE?oc=5",
+   "date": "2026-12-13",
+   "source": "Zawya",
    "official": false
   },
   {
@@ -523,11 +411,99 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "DFSA advances AI-enabled regulation with deployment of Agentic AI across regulatory functions",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPYVVobThHV0FtQVZaU05vTTZzSWxUbWtGc0xPOTZNS2poaWU1d1NLcUs4Y1FxcXAwR1dMcVVjSTlZSmtoYU1DUUM0eVd0cjVFR1pPdFZ2N0huUk03UW1sakgwX0dvaGZuVllNOGNWYWFCZmo0VFdUSC1TOHZ2M3gta0dWb3M?oc=5",
+   "date": "2026-12-11",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE amends tax procedures law to speed up audits and allow penalty settlements",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNWG92Zm9fMldwaGJaTTI0bFhqR01xQmRXdVJYOC15cWs3YkdNclJqa0xocVBQdjBlTEhWU1oyczJZcll1eVZpM29jUTFYaEF5NDRKQ21SbWJ2N3l0QmhrM0RMVmc5bWppaGc1aXNvVWJaeW0wWHh3RUlSS1A5QmVxTnp5azRYM1lPY0p4TTdNWXFSaXhKcXRWeVVCUTQ1cVlZWXpibFpkMjN0Z0xCUkt6UkxsbEFvWkptSlBXSkxOR0hIWXdfb1hpWUxRSlQtWmxIZUdwZGtn?oc=5",
+   "date": "2026-12-11",
+   "source": "The National",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE Government issues Federal Decree-Law amending certain provisions of Federal Decree-Law on Tax Procedures",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRlRoV0dybjZtbHNkSE9UN3BGVzR1M2NzbGpQTmo2bnJuVDhLQkhtcFZMRU9HVFVROG81Vk52d01XaW9kRFJmbkE5cHh4YTM0SnFkUEZ2TnJoLTBLUFBkSU1GZDhOTE1vbk9Hd0lVY2d0M0RhTWJ0SU5CcndzcWFjNmFPcjhsTDlUU3pZWVk3UUI?oc=5",
+   "date": "2026-12-11",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE announces major tax law changes",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNU3pkZXJCSFFDNDNJQy1NZHl0Vl9mMTRwQ0UzVl9oS3hVUkRCZmtNOTJlRTF4Z0xRRjlGU003ZXdUZkdHaEZXOUdLbHV3cWdKMTgtLWhmZ052TTNOM044cEdGNnJ6UjNDM2V5QzcxaEpoRGp5TU1yd3N4ZGw5ZFRNMQ?oc=5",
+   "date": "2026-12-11",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "New UAE tax rules give defaulters five business days to pay",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVDliQVZrRExHWXNMVnJnQkN1eHltcU1DTlZtbDk1SUR1dVctMVdCZXVybDVhdE9KT2V3eUl5b3o5TWtBMUsxVm5lNEVHbERuZ0lZYjdTWG5CcG1aUUxWUEtMRTFNbWZxMnlMZl96a25Na2o4VVpQakpISFcxT2NjcThuLWhaSDNrOUlWbUd5QUZxVUxVWjNPWFdSc3lubTdtd1lF0gGzAUFVX3lxTE45YjdtV2FDdUtQOWYwTEdqdmlaNFVUQ1pZSzdQTFc0QnprZmo4c0xxSDBBdTRZVzl1ejFFT2FvaHVSZTZHalFsek9XNEc2UUpSOGVVS0ZjVTBWblBLakNaYXJ4ZzFNYzdoSVBOa2todXFSOVlETjRSUmdlNjJGMm93ZTd1VnNweWZDTDJkemhZN0d2XzlsX3A1SEJMLWdSYmlGX3k4TVFwTXFIOVVTcHJsMzFB?oc=5",
+   "date": "2026-12-11",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE amends law on tax procedures",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHpfX2VneVhVQ2JSWXEyNTN3dm55bWZGUjktV3hGNnZkYjg2c2JEN1FZZUhQelU2ZElRYTJiWHFaLUVPVVViSWFBbU9pcU1TNW1JcnFhelJCb1FJWEMzcE1lV0NSbGtxVlQyTURBdVhYRlppMVZwT1VoclpsTWNZUEJR?oc=5",
+   "date": "2026-12-11",
+   "source": "Dubai Eye 103.8",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE amends tax procedures law to benefit taxpayer, expand scope of authority",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWkhMT1ljVE04T3hVT25tN0ljMURmckxfbDFSNldocjB5LWpfM1BQY2FKVGU0cXdGbTNYUko0SFlEQkl2RU1rUG1KaTBtSmpVTC1Yam10OVc0SjhzRlpVdi1IU0lKdE1KN0ZCV0VrVmQ1V2NyR0hRUWpraTZiZGkyRXp5Nk1sd2s0MUtuZHNVX2E2UU92VmUza1J2Z3AtSTEzZjJPTTFWMloxM19YZHJYakxTQdIBuwFBVV95cUxNLW1FLVJpc0V4UTl2ZF9jblZGZE1sLVk0QzgxM014eDlKbDN4VXdtSEpsNzNITkVZSlNqei1FQXhiakVLa3g0NUNTQWp1Qkp0ZGhRRDVsWGtfNjlrZEszcWVrSmE2YWFNUmVsNmNQangyemVJODRIQmZ4S0diWUFEMFNra2ZUdmJCeGtaWVNtNnA5LWhRZU1LbUYxVDltYVlkN3JUcGU5U2IzWUVTcjd6eHFKNmJOUUt6aElz?oc=5",
+   "date": "2026-12-11",
+   "source": "Khaleej Times",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE participates in 49th Meeting of Islamic Financial Services Board Council in Bahrain",
    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZlpRZGFZbmo2cGRfeU5JNXgyTldVMFh6RjB6WlpfdnZ5dDlpMzhYTDluZm5Yb1YzNllWVk1oWVN1eDhVb3kzSFpaaDNrQjE0XzZvd2s3RTgycUpkQWxTelhqNkRKTEQyRUtua1ZkeXo0MEloMXk0eDFEOGdQWjliQ21MUDB5Wm1pbzFNWmFSS2ZDRUc1U0JFTlU2UFBNODJKM0tPenJ4eE5lRnVWWG1Sbk5rZ0tqUGJUbzU0SDhlTnl0TXVtanc?oc=5",
    "date": "2026-12-10",
    "source": "برق الإمارات",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai sets new rules for DIFC firms to prepare for major disruptions",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNM1BzaGpMeFJnRy1JTndKMDA4NjRrbFpWTUQxVGtCM0FrVzJnX2JjeS1JeEJSMC1NVkg2cDRGMWRCU2lSV2pwZWdyVmhSdFZKM2dJcFVHanFKdlRMcFZZRkdqR25XQnNHVGkxcFdwSTk3d3l3SmV0UFdzSmdDLVp1Y3pWWnB6YlcxY1QyM3NXS3Jfa2hmeG5ITXFnenVybnRTY2g1WTY5SkhEUkZvazh3eWJIQ1lvSk9xaFHSAcwBQVVfeXFMUGNGbzVwZzFNQ3JIR0h0M1BCdEN6QlpTamdGeDVxemtVemMzcXV4TjZyQ1dGc3FORjg5REpnVnV6ZjB4WFlPYzNULTVSVG1NTldVV2RPRnlyM05HNDB2QnU5Rm5OZTQxV3JPaVh3SzJwU3JvUkhpQ3g1Vms2QmtBODNTOVBhWjRxRFk5OEItZmprWFJvQTZFcFhjcUJXQlZyWDZBWnZLeUxfQXBhdkdlS0R6cThEaG5UVmZtZzg1TXR6RUNUdDZyUHh6SEpH?oc=5",
+   "date": "2026-12-10",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "UAE Business: DFSA introduces new framework to boost resilience in DIFC",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSmd2X3pwU1lnZHF3b0p5bXU5YjY4eTBwSzAzeTBZaGtOUDFramp4cFdDV0VrbTduaDRvM1pZNFZ4VG1scXl6WkRIQnBrX0djbzN5ZjJUQmFlczRNNzBWbktCaVBaamlrcmJqS1ZyZTJQLW43UUdPaVh1LTY1ZzQyQk8wd3lSMHJSSWEwY0hUdTc2N2lMMkVhbmpyS0VUajhp?oc=5",
+   "date": "2026-12-10",
+   "source": "Gulf Daily News (Bahrain)",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Difc financial firms face new rules to prepare for major disruptions",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeHZrNEF0TkJ3enRyWlpOeVY4elVXWFRtQkFDcGdRUVR6cXhEbHhUdms5Si00NW16QTJ1YmJZN0twdVBOOVloSkR5LXN1RlVTT3VmUVNXWnM1ZTBlWHZ6VU53Z2FpaTZGT2tGVlNRQzR0UTZiY3UyNjhPYTlNRVFBRFloenF5Z0t2TzViSzl3cjRZQVpta0pyZVRjTmZVQURzNDhLaEFmUW1KQdIBsgFBVV95cUxPX1puM2w2enBUa2NLUERHWDE0SjFkUWNWY0ZLY05WWUxyX0ZkaXFMc1BvMXowX2M5eGliZHpCUWt4SFgwYmpEVUpSRHliUEJ4NnNac3A5YkNHSUg0eUhENWpnaUJ5cFBXbEpDcC1KT1ByMUUxY2JDanhxUFJIMFJ0SUZ3YTJLdVpyeTB0VFdNMzFsNkMwdEpDT1F0WEN6aTM3WlU4S3dFaFg5V0hxTGNuQTN3?oc=5",
+   "date": "2026-12-10",
+   "source": "Khaleej Times",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA adopts new rules to strengthen operational resilience in DIFC",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYlc3U2xHdDZpT1NwYllXd1VoRjJTd1pkMjRPWGxLSU1hMUdYd1dVZHM4VVZJR3lOUWFvQjNPcnRpLWNyY2xuNU9pcjdyQzNyZlJ2eXVYWGlyS20xd1I3QVFoTkdscUpVbDRzR0RJOWFlRTZnQWl2QzE1bURCU1RmTmJhM0Y2RldITnkySmpBbGxSZnY2Vko1VlI4TEZ3WVdo?oc=5",
+   "date": "2026-12-10",
+   "source": "UrduPoint",
    "official": false
   },
   {
@@ -547,6 +523,14 @@
    "official": false
   },
   {
+   "reg": "UAE Tax",
+   "title": "UAE sets Dh100,000 cash payment limit for VAT recovery for businesses",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdXdud0haMlU3UUU0VUZ0SlJZd0QxOGx2OXd5UzNtTzJLUjRyTlp2SDFVOXpEVTdzYjFfb0I5THNEU194VEczeUlIMTBRRDZuczhEcm1pYzJxY3lPZS1NUDl4anVicURjQi1rd0E0X1M5NUZMODBzeUtNU2E3SVhoMVV6X3FKNWpXNVhjVkljLUhheW1pUk14dGtYMnl3ZVhqNTc1djN1THluNEpsZTBXQW1GclBEUmtiQjc00gHOAUFVX3lxTE9NRWw1OWFCaFMxT2VscUQwV3ZQWnQxT2h1YklqVVdTN1R0bFZwNEtWd0lxWXBrdFc4Z0h3TUh6RlhRcHBDWXJyX0Y3cjVpNmREcjJkXzZoZFhOU2xVTWdHWHdUOFJyX01EenFRTFV5NlVOQTJ4cWdCcXMtRm1BX1dGR2FDQzdOZHF5alE5STk3THhVaEx5N0ZvOGxXc0JwTjJjc2RiQ09VenNaSm1kU3BDcmVKbkJTTjQ2TjUzNVV0RkpnUzREUWptNFZJVHBn?oc=5",
+   "date": "2026-12-09",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
    "reg": "VARA",
    "title": "Kraken Starts UAE Operations Amid Recent VARA Approvals for Bybit and CFI",
    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWVBkQlIwT2g2aXVuLVg2S0JFbVRyLUpWMEhwQ1pxWEM5WGx4MUNXQi1KN3hyMktfQkJfeGdpMTFGbHc1bFBGTGxtQWs4dUtiMFZDODVDT0xGengxd21Hc2QtTVNnMElPUHJtNWdEdlpTbGZtZ1VnbTU2MWlBeHJrd2pxZzhjTVh6VHJwdlU2ODhVOWU5S0NKYm13LTk1LVppc05jQ1RSbEhxWEVkTFNxNDhzR1ZqejBjc2J5cWxfRVdrci1WUG5oVnJlUkpUTks4ZktnMS1B?oc=5",
@@ -560,6 +544,22 @@
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSTN6STRvRzdiY2Z2UEZJVlRMWVZGd0dxZXFyMTVSOFo0TWhDNkh0aWN0Z1EzNDY5Si1acnZrWjhpTllTaTl4X2F5Yll5bFVwVFhKQkxwV2QzanZHQ3VYODVfa0FwRy1Ld1VoUjhvMFRWNlpmRGROa3JZbUFPanB3WTdSM21TMDQ?oc=5",
    "date": "2026-12-08",
    "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai Sees Little Impact From Geopolitical Risks: DFSA",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQakkzcUtHNEJRaHpvV2k2QmNWNzZNbUl2WTBFRGJYcVB5UVdIV1FTYllRY0pqZldxR01TbDRmNDIxcDFVbnd1bXBTUWVtQ2p6ZmFIakRQVXFESXJuNmpyd3VHZ3VCMTM5Tlk1TFJqNHhrb21KOE5sU1k0cEtCY3FMcVdBcENPV3JJdWlzcEpEeEpZYUlNcUViWWd2YUdGN29JNEtvT1g5V2dHTlYxT3d1ZXlNWFBRcDdob3ZPRU9xWdIBxAFBVV95cUxQcC1UeUFTeS16REdBVUhGUDVfTW15YUVfanlPUHVPcWItdk5ZSEZXOWhhT2NTdTFUTW9vcFItVFBkeVpoUFhKeTBsQmxYbTgwaE05NkR1TmNlaDdfaTBiR0x3NFhZeTZROEE1QmN5NDU2cC1TWDhsSmFyQW43VDl0c19BX0s5TmpNMWh4RWp3LTh1Qi1zUmZLTVFXSnZvNjRjWU1VWW42WVAwTVJmTllTX01vWlhub3RHYjY1cDVyTUdZUzh1?oc=5",
+   "date": "2026-12-08",
+   "source": "Business Today",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA On Crypto Risks, AI Threats And Growing India-UAE Ties",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOT3ZxaFFCNFBSUHJRcXUxaWtQVnZCT3FTaEo3ei1DQmxSOWI4eVJCZXZsbmZ1QWxJRkdENnpCNFNlc3NxTDdEQmp2bmtWbV9TV3RrS05Bb0ZTbnl3RGVpUlJ6akhmek9IR3l6UkpUOWpNNVZWVDdsSEw2QUZ3MnBFM1U2aWRRVm5uSjJzeVNNZngyUVJkMV9JV2F2RmUtWEhPeEwtUjFTS0x1cnEwM3NpbVloN3F2dXg1RGlCcTBTV3JValY2YmfSAcsBQVVfeXFMTWNpeGdNT1VBVm5HOXEzcWNoM1k5aW1yRXU5N2ZUYm1yUEVLNlFsU1c5aVQ3ZG1jTWpCOGNCSmxiQ2MzUzd6MnJ6T0wtbjhlUVBCeTd3UkhxLUI2ZkJjeEhWd2hMeXp5eGVpMGFwYWFyTXo4cUZadmIwVFlEQU1OeUFVQlNja09YZndQQzVhd05rdWstcm5hejRWU1l0RDdNRzBrcmVReTVNdEZDaWx5bHo4WlFLaVZQWE9EcDBzR0FVZEhSaFU3bFBNVGc?oc=5",
+   "date": "2026-12-08",
+   "source": "Business Today",
    "official": false
   },
   {
@@ -584,6 +584,22 @@
    "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPRDUyckJXa2IxaUxveDc1bHRtdHZSTnBjUVphOGN4VUVRZmpMRU9ON05TSGEtNUZ1MUx3ODFWR0NmRnJoaE1RRWJhbmVZNElndlFqWF9yMFBYbzJOY2twMmdvc1I2QkpQM3ZTUXh4UWZia2Y0dWdTTkdrTGJnMVhrM3RtbDZmZWw3T1NTeUpNYnZGRTBYWUR3a0duOXctRWtIRmNlX1JyQV96MEZ1TEljNzJlVTFieG45R2FGWEZtNU5TVndNbVhSQlpQVDk4c3daeFdYelBnVGV0S0FuWC1xcGVpNW5ndGl3aExKZ2IyeGk5cGszd3NYUWdWWQ?oc=5",
    "date": "2026-12-07",
    "source": "Big News Network.com",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Indian banks, family offices deepen Dubai presence as DIFC sees growing interest",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPUHFGUGR1a1cwQmFlRm1nektHb2F1bFRabmZvMldtQjBiNndGSHMyeUFYdC1RS3Y3QVdNdVhvQmRPNDhPdWJoLTMwUjlpbmxaMERwWnh0WUJiZmRPdWtOeTBCandMa2dVQTVSUG5uOXVKM1FvY0ZmNGxjUGIzdTlXRGZJVUVldkxNNW1CaS1SQXpreVdXOFpJQ2gyOHF1Y0g5YWZ0Tkl1SFBzQVVEcmJ6dGN0dXg1S08tU0dNQWZfQjViTGgyN2ctaDJtY1lEMW43QzFOeWpQMm1mMzlaenliedIB5gFBVV95cUxPc3NnM3haNzQ2RWVibjZjS1Iwa2NBcHpoanZabF9aWmRfejZ3aHZxa080UHE1OEVFNjJNMW9zREN2TTJ1UDFIYXRXN3JHRm1qeHZaWnIxdF9SU2RZd0NkUFlHbU5zQmwtUlgtUnB2SjNWQUhFc2J5eFRaQmliN1Jtc2hiT0oxQk5YMUdhbVFjR2c0YlpRclVLaFFaTTgwQ2htYnFWd2JiRzRmRXVpT2JpcUdCcG5fTjdleGRWUmN5MUYyOU5kZ09hRmZoTnl3SFBiZGdDTnVEam9QMTZkQ0tqTjFlX3duZw?oc=5",
+   "date": "2026-12-07",
+   "source": "Business Today",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Funding Souq: SAMA and DFSA Licences, Funding, Foodics Deal",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA3T0JLSHhnQ216aGxZTF9QSTVNdk9FX2RUVjVBd1k5OEd5VXBtVUtKcV9OeXhlU2N3cTVNSUVWS3RQVzlRLUZnQVBwaDB2QzBKWVdvMlFtSUFDMzctRldEV2FoN0dfM2RDcmhCd2ZJdGtEUlBKR1M4eTJzTQ?oc=5",
+   "date": "2026-12-06",
+   "source": "Digital Boom",
    "official": false
   },
   {
@@ -675,11 +691,163 @@
    "official": false
   },
   {
+   "reg": "UAE Tax",
+   "title": "Federal Tax Authority Showcases Service Improvement Achievements At 4Th Meeting Of The Third Phase Of The Zero Government Bureaucracy Programme",
+   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNRGctdHB0cGltVmtHeFN3b21aMmFnaGZZY0luWDZXc1NBQ2JudWNBMTNGZW9ZemdiUnZCeEJBaFJ2QUZvbmJ3cVN4WWV6ay1Edkx5dndFWG01QzYtczVSenJLMnozWHNzb0ZZSGlvdkJQWmJlY0d3bnJqNnhPOWVOcDZfSkNPQ2FvamYtbkQzNFJxOFZlQ1JFNGd1eTAxWGNiNGpJQ25RazlReGtFek13TnB5ZEdzTVV3bWVHTFZuRDJyd3o5TElaX0NhZy1ncmtCQWhJOFpUaEZneXd3QVZGVGVaM3hfUXczcG9BQXRCWWYzUU4wWk90dnZndzAwQnpuOHRJ?oc=5",
+   "date": "2026-11-30",
+   "source": "Mena FN",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Illicit alcohol costs SA R16.5b in lost tax annually, warns DFSA in Brixton | Northcliff Melville Times",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNWmozcXJsZHc5ZWFXSEs0Y3pwdkcxLVlWN09ONzdNN1FKVjBHaTBLNHhlYU5YSDdhLUNKbFlkeThrUFVvcG5HN0NYT3hBWUJ5YVRKUTMtUmhSMnZPMEdlNmJyZWFiSHdzS1kxUE9UVW9RbHkxampfWmQ2U0NROHJUWlppQTBuSTM4bmIyMXN5TUtack1BdURRZnBlN0JNeGNwTjlNcjNURHR6bUwzeGRiTmNKemsxQVljaU52ZDdZanR5YVlQYWZ4QjB1TFhvQnlCU1lBQUtSY18tUlhRMEJTUW54U19RUm9TR2VNY283Vjh4M1laRnRj?oc=5",
+   "date": "2026-11-27",
+   "source": "The Citizen",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA, COSUMAF sign MoU, expanding capital market ties with Africa",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQczB0cnh1VkJfRjRuQTk4OXNVbHhfbDUyUDdoQzBhWHgxM2NmNGJGOXhPaXlOTkNDUUpRelBSdUZ5akxBYWVrb05XTTh2dk9SSUZQZW5pWF9Dd0xXano5YkRHMXRNOHZBSjZva1preGIzSDNUU3c1bVk3RGJPQ3o3U3JJOFdWaVJrMm5kMw?oc=5",
+   "date": "2026-11-26",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "MIDDLE EAST TAX ALERT | UAE Corporate Tax | What the FTA’s Revised Tax Groups Guide Means for Your Group",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNcWtHckRldlRtVHZycjVBVG54Y3lqWHp0cE9oSGxvV3BVZElxWkg1WUZVdHFBdzJXOFN4M1dncnNrM3BKV0hJdlMxZzZFLUV2YTNWcnVjSUl4d1U4eGdGb2UyVTFDcDh5QlNLYk9fUkxDTDNtR2x5MkRVQmVueHNrTHRQbTFIbU1fSGJUOVhGb0VHTmFXM2V0bzUtQzJKMHJFWEY0RE9zWTdxQlhKc1lWLURiZXFWMnotM1VTaTNjZmFmQWs5aEROTjRNcDN5NmZkV2ZzeTlvZTJ1cFgwdTA1UlhseHB3VzA?oc=5",
+   "date": "2026-11-26",
+   "source": "Alvarez & Marsal",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "MIDDLE EAST TAX ALERT | UAE | FTA Issues Three VAT Directives on Total-Loss Assets, Musataha Agreements and Vending Machines",
+   "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQNmRKSlVhR0cxOVBVQTFKRGk2OW9FLXpUSF8xXy1pbzRKdlNyaTZJcmZCcnJnWXhLX2NhT2YwdERoZVo4bW1WQ0psM1FiYlF1RXVlUHNwaUpNaHc2UEI1Wk5NcHM1QjVUWnBqZHRZUGhTT1RvUnR1bGJlakVEcmxZS3lZRi1fTFd3Q012T2FrZmxmamRtRjBERDVoaktxZ1Y3QVhEaU9rVVU5SVdQc0pLZGtjQkdHbFJlRXdtaGkwRzhCVVFreHhrNUo3VF9NcnhVdm1CQjhRSzNDNlVMSXZnaFROV2UzRkpva0M5bHBwR2dhWEZRbzJwU3l3Z0xRUlk0?oc=5",
+   "date": "2026-11-26",
+   "source": "Alvarez & Marsal",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE Free Zones: Transfer pricing compliance key to retaining 0% corporate tax rate",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZXZkWkF0VU1GeHhqS1ViclVDM0VJMkp1WFNjYzdfcVBQWVpxVGl1X21XZkNfdGYtUWZUWW9lV2p1NU8zSVBIVDVyQ3B6MG9mNE9HZ0RzbjFhZGFMa3o2bmR4OFVubTRCQmtXRUphTllZRmJlS252T29USHhuSVphaU8zbFQ5dWxtb005UHRZRWd3T0lXYUtucVRHQ2FwT2ZPSnI0d20xcjM0aWFiQ0J6TUcybmFrNUtDeGVhY2pFTdIBzwFBVV95cUxOVlVUMy1RUXY1ODBWR2FZaXUybTBRcTk4UlJaVDMxd0tEQTRfSzZRcmNXX2UxN0dWSF9hOW9IaXJpbDdRYWs5MGtyTTlxX0V6WVZvblBmdlZXbGJnTzdzRV95MXNBU1dWWnA0VS1nc2xCZTBtbHdyTkl0bmN2eEZCWE1oYW5YSU1iSmRPWmlzTDlfNDdHY3BuNi0wWm9UQ2FaMTNJT1hoVGpHa0oySkpKaWY3dktNTXdTMHZyYm9aeThxaVI4Sk0tdWM0MzIzSmc?oc=5",
+   "date": "2026-11-26",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "DoF in Ajman becomes first UAE government entity to fully automate tax return filing",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQl9Oa29UeFVVcXN6MlVPOElYUFpOLU5Wdlh6OTA3YkwwZ1BITUVqemJpc3JxQzE1Q3dGNG5wUFdQLVZuRWFKbXdoV0U2LUxtX3FPMWlzcG9wNFNQTHJMb3JBd0p3bVpMSnBvdXJvdTNtMlJSa1pZOC05eWdNd3NiR0tiSzd6LWxzb0RfR19PcnpDZk45c2VfQnR3NC0xUjEzb1d1OE1hRjBxRHF4a2JBRWp5bUpVVFh4a1VjZXFoUUtrZXBXaVZqS1ZCWmt2d0FkUW1GbVhQYW9rbHZoeHhyMg?oc=5",
+   "date": "2026-11-26",
+   "source": "Zawya",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "J.P. Morgan Private Bank Opens DFSA-Regulated DIFC Branch",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaWxtSGlSQ1R1b3ZlSHZpaHh3X2NDR29iT1VtckxweGlGdS1RVlNtcURyR3NCN0JWUDAxdVZKOFJ2ZVBXQ2VETGg1MVlOUmtKV1A1R0RHbmFhRTVXVFZmMnRKX2k2OTlpdzJ6dHVQajZvY0Z6ZnpvczBUdWxSckI1cF9KcjFzVlF5Qmh6am13?oc=5",
+   "date": "2026-11-25",
+   "source": "The Fintech Times",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Federal Tax Authority organises the Agentic Tax Hackathon as part of UAE Innovation Month 2026",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOQmswektzcXRvZDl0a1NJQW04OERCQWw0OU4yd0dTNjM3REl6VkxQc1ctem1RaGlEbEN2RDBVNTBRM1lvNkQzUDFPSUE3UWl6Mm0wOWlpRzV2eGtrc01zV2hXdk9PQ3JWaVlVMm40b2NXTlFZQWZuR0I4TFFUR2pRMXp5dFI3WkR2M3lib1JmZjJyeUVTM09vc2lRY3Q5V2xQc0lMVU4xOW1Db1l3eXNVQmwxeGRyOEk0ZTMxVFR3VVVOZnlFdVhqX09CSURLVWhiQ1JwY1ptZktteXI5RWFwWlVRNGdhSmg0c1RGWWZWY0FVdw?oc=5",
+   "date": "2026-11-25",
+   "source": "Zawya",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE participates in 16th Meeting of the Executive Committee of the Islamic Financial Services Board",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORUQxaXd1b05yd2staFJvaG5iQXR2UEdWQjdzOGpvYlp4cGpyN2VGcDNBMVM3OGtmbGt6b0k3Zkt3OUllZm5ycThpck5XYWFBY3ozbmlxeDVGLWl4dDBfeXkwZlZ5VDhfcWlaNHhXdlp3dm5mZFFDR2RLZUtBRXNWRzhQTTRGRE9PNldF?oc=5",
    "date": "2026-11-24",
    "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Freezone Corporate Tax UAE in 2026: Keeping Your 0% Rate and Passing an Audit",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZnpvcE5UN2c0LURTU29LYXptZzk0VW10NTJTYUFNMWJtcUdYRWllX3NZZXNlSy1QVnpyNDdCSld4MC1UVWpTd3hBM1BsOHN1VXczQWJDMEIzdm5MNHBnZUZZZXhwX25YQ1dFME51Y1Atajg0X3RIWHpMc0JjVzR2Rmhn?oc=5",
+   "date": "2026-11-24",
+   "source": "Global Advisory Experts",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Personal Liability For Regulatory Failures In The UAE: What DFSA And FSRA Enforcement Means For Senior Management In The DIFC And ADGM",
+   "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNSERTN3BON1VzaE14Z0hQNzJZRUNhcUxIdnlxbzhDZHlTR2dLd1lYV0NQUnZWOVpHZzdxNHpfUWlxb2xPeUZkZ1R6UE45amFBWUJKdjNlT3RoUFdRTm1iMFlQVm53OVdkZnVSMnBOWkNDeVZodVd5T2g2VUNNRkxOd0ViVC1NM3NYSzZTanpsVERTak9yVVdSYVJrcWxrcVdUWWRJaWN0X1RDQ1VkSUhHbHpVbGxONWFMTFhqMjk2eWMzaDl1d1V6dWRBT2tHdkRZYnVTV3NGWWx4N3VOTTVtNE5wUkRmZDRULTJwRnUyUnRESUp4SEozRWp1YnF1THRGQmFnTnY2S0xUX3JIUWdoZ3hpN0d1bEhsa1pOMXVhVVZCdzMyREFyZXZ0bXdjZ3RieGs5VDBGYw?oc=5",
+   "date": "2026-11-23",
+   "source": "Legal 500",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "SIG International Joins DIFC’s Wealth And Asset Management Hub",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQN2VpSDN3TlIxblJPZ183bTl2VXVzMG5hWWs4UFpUOVFIelFEeUFjN1JYdl9JRDUzVzhtbzU4S29aQWdiWE9GalplMUNkdEpiXzcyQ2pFTU5aaDQ3ajJ6MWFpRW1EQnlFZTlSTXEtYTVXdm54S0JHbVlKNEU0YWQ0OE9OVVlOQ19BXzN5NURZbGhUb1YwWmRnY1hFTEFaS005cnhtY1hVOHR2NUgwcXo5WURQdklJcFF5WkVjX2JUZ0NEQUR5aHIyOHdWS05SSjBxWlduYg?oc=5",
+   "date": "2026-11-23",
+   "source": "Forbes Middle East",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE e-invoicing Jan - Oct 2027 update",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBuWmwwUVRBX3ZsZF9DZ2xlM2VWcGhTWjdteVlPN0dPU2MwUEtUZ3Q1M1ZJZE51aTFOQmR1WktlRkNLbmZHXzJLLVk5VENObGNpWUo1TzJGOU1mUmhfNmNCclVfZw?oc=5",
+   "date": "2026-11-23",
+   "source": "vatcalc.com",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE Vat Executive Regulations",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUGZjb2dnSnV5UDJfd2tsdjJRZ1U1RG1ib1BLSlJCQnREU1NVd0NVZEVVVE1UejVVWTJ3Zkx1TVZlLXNUbUx6OS01cFdTZlp5cFJUVUpkU0V4VWQyVWRoY2NSM2ZjWHN4bWtERkNhNmU1czMycllBRTdXMHlfckprNU03dkxrcDdKQjljLXFYbUZ5eElFME1r?oc=5",
+   "date": "2026-11-23",
+   "source": "Legal 500",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE corporate tax: Why knowing your free zone from your designated zone matters",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPX1ZmRFZkeHl3eEhud196R3BUT3Z4MWVjb08tSFc3aFZrbjI0U1lyNWFkd3FEN0hMWU9CSWN5NUZ6TVJPeEpXVlpWbG9sVl9abTNuRVp0MEF1Z3JJZ0d2ZUtVeDdweXptQWNKakwxYXlBalFaZEh0NXV1Z0QxODFua25QN1ZfMUt1R2k3bGRjWFZWbDROWk5RUmdhV2F3blQyRk1BbEJGSUs3dU1IRjBZdnhnXzJybVlHeUpKblBTNGM5T09NSXNGNjdPamhYbWhiSWVR?oc=5",
+   "date": "2026-11-23",
+   "source": "The National",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Federal Tax Authority and Dubai Police strengthen cooperation to promote tax compliance",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdGwwWjByYjUzR1lSMVB3RmVfdVVNeFJjNmQyc0VnekdkUVNaLTRRU3l0UlVKM3YzTlM0VmZCaEl5UExvV21QNTNRMGtWSGFlRTBrWlpyamVaYVhuQ0xNYlMzSVNCOFNPMWdPX1RyNWZ1cF9uR0l4bFlSUk1JVFNQOHpUWXdiN0dnQWpLTnVNcVZrMVBVaTR4X2o4aFVodXFGa19icXhXbExHUE05eEo2aGtNOEpFOVk2c0wyODNvNy1TM0k?oc=5",
+   "date": "2026-11-22",
+   "source": "Biz Today",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE waives tax invoice requirement for vending machine sales under new directive",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUU1SWUNkbkRRcDQ3Q3h5QWg0c05GTExhWktpSWtVTF9rN05fdk9YYUp0V2pHVlZHNHZEb3JNN0FpVEYyVW9DVjFYS0dQZ2wyNWltbERDTjhTM1RYWnVOcklRT1FBNGRKdThFVTd0M2paTElWbkVMM3otZ0pfS1ozYnBXakpvOTBLTHFRTUFsai1TYmlYZ292TDJFVVdYMTZiMzZ5RzV6Rnl0azlmeWt6M045bUh6ZW14Tk1PVzdka9IBzwFBVV95cUxQRVAzdmdoRk1UUHR5UkRISEo2TF9veU5PV1dRWWhRQmZYR052RlliX0FsSVBIOVE5ME5XQUQwSVdoemd4eGg3TEZTZ3JwcFFYdW5icnI0SndXLUJrZTRiUjdVY18zR25zSm5tc2FoYVpyU1lyaGpFZDhpSWZ5M25feDd0dUlRNlZsWFRsQjI1MFB6Rlc5Qk8tWUJOWktvMzhweTZFTFU2emV0ZTlaSnZsZGg5UVFYb1dUNU1aX2E1ay04d0RGOFhEY183YU5wODA?oc=5",
+   "date": "2026-11-21",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Saudi Arabia to introduce 15% minimum tax on multinational companies from 2027",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUS1wbjFtQjdNeXRybWJiTFZod05aSVY2QWd6c0VVcHBlU3JVUmxhMFdheW1KNUlITnN0LS1HSy1UQ0k2a0FNLV9CLVRwTTdhT1ZaODdvWTlhY2dEOWdWSVVoUjhzS1BGQUN5WWw1ZmtsY3VWbGQzdnVzRE0wMUpqRzdXTm9IdTd6c1dCV2w0Z3F4WUhWMFBFYTdXUzloXzdVdFhrYlZ3RHFSOGtkV0pPdjJEMVhiUkhNckFzY3A0cmwyTTB4STFj0gHaAUFVX3lxTE1XRm94NmI0ZHdQNlhuNVpiUk9xLWdPUFZHdllndXoweC1lWHB2RU02Q1lLRV9tdnhHSkg1ekFlajczX1NXR0dELUg0WGhUREE5YTZsM0FJZTUySkZJQVgxVzAwWGNiSUVBN3B4cU5iX3pIN2h0TGxlbFF0MHpQUDFUcGxXTU85NHRtVDc1UmcyQjYzQWRkVHBIUkdzVGFhSEM1S0g5LUVJNjFOeWRNc0MtMjRPb0hlbUFWQmFSakU3WGdoOUhlSTlXR1Z3aGVGOU1jLXdvb2lKUHZn?oc=5",
+   "date": "2026-11-21",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "No VAT on written-off vehicles transferred to insurers, FTA clarifies",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSlZMR216WG5tSDl6WlN6Z25PWVY1RkxNVmlxVXJLOTVmV3BIbFhqdzlPU1d2Z1ZvdjNNWFlra21yMjI4VFhOa0MydWFoUnZYSl96c0hvMDNiZFh3MFRZbEp5cC1MUzNOZVEybDJ5STd0R0Yyelk2MVV4dnNRR1ZLTzB1RUR0dm9BaGdKLXhvOWJrOVVxVjVySW9lejNqUmtMcXV6eEU2eXhJRmM1U2g1NWMxRUcwakhSRngw0gHOAUFVX3lxTE5qaVVub1FFOE1kQkhmZ2VwRDdaeG9DNWZNYVQzclNVMGJWZnF6VmpOVmg1T0VtenNHZ2RMbXIwY2NqVXgtWFgyalduYnNPanlvN3YtSzhCY25Cc1k4Z2ZpVlh3cmEtYUhZZTlSRFpqV1cyZDVBVWt4RTBjTDV0N21MYlhOSmlFa1BCR3Q4Qmxic0N2NHNaanJlelZ0eHpXZ3hLcDd4WEs2dENWTnhKS1Q1bmZneVdKam0tRHViMy1Ndlh0eUFCbEVFem41X3lR?oc=5",
+   "date": "2026-11-20",
+   "source": "Gulf News",
    "official": false
   },
   {
@@ -691,11 +859,83 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "Sokin expands in the UAE with DFSA license, local AED payment rails and accounts",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPdzhwb2VRdVRaeVEzNzR6WWpRYnpoQXdaVXczVmRoTkg4bzJnd0tyWW9GdHptdW9SN2ZQdDZoNXNjaWx4QzlWcGVFaEVPOWVVZ0Y0a2Y0QzlFQ2dBbHFMYy1QcW1iYzlFU1VuSzFWZXZDS0lmOHlrRnVsSzNUd0ZOUUZISjU4UUpnNXQ1UGEzNmRxQlNuRzNaQm5ZWk5yYTk1SG1BelN2bU5jak9UQzZUMlVKUm5DdC1mZkNCU1ByR282QUIzOVZMam5HUV9fVTAzLVhjLUlzeGtIbkYwdThTcFVRZF9WUdIB6wFBVV95cUxNaWhSWFVUQUJ6MGNRb3BhSmNpU2pkSHUxc2h6bWR5VHluSmpKWHJoMzR4VXk0WXp4bmNic3VTTHIxUUpsNXdiSnRpc1pOTnJfWU9ILTNMc2s4UGhLYkVMaG5fTGVWdmVyeEtDdmRwcklDbnJHZFVCbExSS2N3WklKVzI4U1k2REtfOV84ZUlVVk5xSjlSSHJ5Y1VmallwTEw1cjdzNHdZektOT3gydV9XWlJPSFJneUlTLW52cTd6QVN5R2FJZjQ5OXpfZ0FTLThlMlpMZ3VHZGFnOU1Ja3U4dEdXVjFwb1h0Z1hn?oc=5",
+   "date": "2026-11-18",
+   "source": "The Manila Times",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Sokin gets DFSA licence and opens AED accounts in UAE",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tNG14dVUwMDl4YjJBdnFiVnN2TGVOQnFzdmFNaTFrZG1YR0FUbmpvV0pQSHFKQWhScE5kbjNjM0VuVUlydzdYMmZkZDZTLVR4LWNINllsLU1yWG80T05PR2xQNk50QQ?oc=5",
+   "date": "2026-11-17",
+   "source": "Tbreak UAE",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Sokin secures DFSA licence and expands its operations in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbmUwYUtjTkhRQnVBSzBvTF8tckM5c25JSUVneHVBT01pemJkMDg0bEp2Z0VGVEh5NnN0MmZBSGhZd25oWkVsTGhGaVdBMnZ4QkVKdlNISTROSFZ2MVI0OHBES3VzSXJ6WnRJWE1Pc2hyRFNLYjVGLS1uZHVUTW1mck1jVHNWOWNKX0U3ZDBMeHhlYS1sQ0xia3hJYi01dkpO?oc=5",
+   "date": "2026-11-16",
+   "source": "The Paypers",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "Insurers must cover organ donation and transplantation costs, says UAE Central Bank",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNREZwN0pxRk04UDV4Y1ZsNS1HZ09FcW1laXhSMnNoSDJKN0Y0WVJLQ2xhVWZFMW42Q1dTeVJpd1NvLTZMNDZVUUdKcmNsQTAxVzZjS1p4QWpXSGxqelNwLTM3eVRxUWdQNUlNQ1M3eUlyQ3FQOEtDRFE2YVFvYjB4LXpyRjhGNjVjd05EXzRWZXZTbmNpbjZTTVYtRkFta3AyZ2hlWXVqRFhUMlduWkFpSE1ROE9qOUdvQ0tTWjVhWFY?oc=5",
    "date": "2026-11-15",
    "source": "Gulf Today",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Sokin gets DFSA licence, to grow UAE team to 100 staff",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZUhOeHd1YUdTdkludHd5bDQ2UTdlUUY1RmtaX05XWHN3TnJ6U0QwSUs5QXYxSEswNFA4SEMzT2JGZWdpbzVWaDN2RUd6SkY1d244eTBxbk9idVBya1FaVmtIb2pkUDZoSHNaWk04c0QwNmpCdTZuS3d5dnh1Y3FLWWktT21hVHRvcV9KQTBNTnNYZ3hGUWJlTzd0ONIBqwFBVV95cUxPdERWUV9MY1lZMzhwWnRLUTZNNENGRk9Ma3lRZHBGQXJtaGk0dFBEREhEZThXd1ZHU0JIM0ZJcmhGUzllMUUwTzZpOXI1TTlCaEV0dU9yb1A1N1R2eEJiQ3JUX09uTHVvUlN1M1Q4RU1wSktWRmQ5N3VfOHJHcnJaZlZjYjZKUUVvdXpDMHRQb2NYQ1lYd3JFUjA0c2hQSkhrV3UzckI4WjhxTjA?oc=5",
+   "date": "2026-11-14",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE collects $12.7bn in corporate tax as revenues jump 33.9%",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5HZlpmdjhPdWtRVkFaYkJhZU95Rk5XSGRKSHd0V0ladWpjUEJzakM2SHR1cklIc0Z3VmpkZzRCOEhEV3JJbGUtbG9Dd2dLU0I2V0V1UDdwYjJnVE1mRi1GZG9ZcUZFbkdOaXUzMFowOHBNaWstajBMa25raTU?oc=5",
+   "date": "2026-11-12",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE corporate tax revenue jumps by a third to Dh46.5bn in 2025",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQamVSM29sUzNvc3NBVGVvQzMxMXBhRXc5SDZSOFBuenRvdE9Oeml2WTBMWGRUQ19nSnZZYjV3enNHTjNYMHhJQlh4TlQ2RnNkX2dYQUE5bkRreEhsczJ4c1NDR01JYl8xUjNfVlZDdjBlcU1sbzgzUUxiRWIxaDZ0TVYxWmlCcWo4ZW1za0ltYmJHRE9BZXU2UGlvOGZnbEN1SFRIWnFUbmcwR1ZRYjBtQ2JBbTdCV0xCOUhXYWVRWQ?oc=5",
+   "date": "2026-11-11",
+   "source": "The National",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE corporate tax collections jump 34% to Dh46.5 billion as more businesses file on time",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQNkw3YUFfZHZ4TU13TXRhWlRBR0JvV2RCMFdpMnVLZjRwU2pEOFJtdWNoQmRZaWRIU0hpMXFHX3p0ZDg2QmFQOG9LU2dOMDI0eHNFbEJsZFlwcWY3SHNWQ0pvbzdId2Qwb1hjR0FhM1Q0MU51dmdKUkoySmdMMUpPOWRfa2RyT0l2cXBDYk1XdGRqSU5UX3cxMXJBOURLNVV3T2lyUEZmTVYzcS1XdGo0SWlrUnlIWkk5UXBCMXh1YlVOQk5fYzRWdGxQbml6dmNUNElxalpkZU5UZ9IB7AFBVV95cUxQUUJkbTFyZzBLTUxuZ0lQR2VOdHljQk1CN0ZwTmhmb0g5emd1dUljQ2tsZy1CZmljeFFkenJhdjFjV19jTDFObUEtY3IxZGxCRmRwTDdfaFlCa2loT0gtQWthWGxYTmIyTmtNdW9zOUY5bGdkRV9GNzhPVUlxa0ZnLWhaVFNMcGxDUVFDT0ZPak5tLTg2bDBCMEF4NzZwTHVoZml4Z1A5ejJCMmhmc2cza21EWkdhUGVTd2MzY0JDZndUclZSTEdfRzVLNUhjVWZwczlhNDhLcVE3TzBTVmtXck84bFFYbFZfMk1Ubw?oc=5",
+   "date": "2026-11-11",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE Corporate Tax revenue jumps 33.9% to Dh46.52 billion in 2025",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOYno0N0NoUWZXeFF4RUlTbzlMbTBkWkFxcTRFYV9Sc2szdlFmQmN2Wjh2VTZMa25QbnQ5aVdyUXAxcUlYcWVBOE81cWtuY1h1clowRGh2eHMzR0Q2elljWHA2Y0trMG1QWEZZeG5oRW5JLWlYXy1GRFhsVTIxaFJjRUYtSFk3akJKUFI0SGJiUlVMLW4yN3Nfc29Xc2M2SzR50gGoAUFVX3lxTFBWZWdreEdnNWdPNWZSSERJb2p0ZmxmQVVFRm41WnR1WWhtZDIxNXlxanpxTzFhUXprZnZVaHRvdm12d2lYM0E2dzU2dUl6VTRQZEdZMnRENUNZckFqS2IxWjRVVW1XMGoyQUZpTjd4NWEtNTEzUW9fRThka0FPb3d4SmxUQzFRbHAycXpTb1RIYVEwa0pKUUVINzRtekpydFhNOUx0VFd1bw?oc=5",
+   "date": "2026-11-11",
+   "source": "Khaleej Times",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA white paper explores conditions for scaling tokenised markets",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUURxTEcyZElueUFDV24xQ3lnYnJtbEJGVEh5RmdPQjNTY3ZrYWlKOWlTNUtxRkNSLXc3NXR3ZXVtN1RHRWJBOWduYWZ1bVR5eURHUkF4MjA3RXJ0VEozUzM1eU5TZEs1eFBaS19ydDRWSHNRTk0zVW9SdHA1NS1laTVIMF9DejFaSmEwZ2xiYw?oc=5",
+   "date": "2026-11-10",
+   "source": "www.wam.ae",
    "official": false
   },
   {
@@ -715,11 +955,43 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "COP31: Upscaling country-led dryland solutions across the Rio Conventions through the Dryland Forest Support Accelerator (DFSA)",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQX1hRYTVXN3BpTDVNcGtKNWpHOUJpMVR2UWJtXzFxVHRtOGRoTWpFRjJXYWVxX2QzSW5GcEtFR2YyZ2dMdmdmUXhtSXo0THY2TVQzdm9ReDNWOU5TLV9uekd1SExhVnl5eEJBNDJUOWIzcjhuUTR3SkY2bmFfTnhmVmxiNzQwd3dEa3VyZ2h3dGNfWm9vSEdGaGJnZDZONkFiWGdRakJ3a0psdTFhQ3h3QWFqY0M4SFJP?oc=5",
+   "date": "2026-11-09",
+   "source": "Food and Agriculture Organization",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE companies can recover VAT on six employee expense categories under new FTA rules",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOX1NFM25MOExXbG5MUEZwR3BacTNvVXgzS1ZtNl9iOF9EMUhWdEkwRm1Rand6U1daY2JPYWl6RTZVS0diUEpleGVKS19pdDlGa291NURMSmhKb3FJY0ZJcUdjajlDVXhZX2J4MW14cE5iREhva1pKcG5IMnJVVVVGS3RvZFFzUmxMeTVZa3pFMjB4LS10aEctbVV3ZWxTZzk3Y25jUW9taFFtSzN4YkpyQnpkTnJZV001SlBLMUQzVUJHZHlm0gHfAUFVX3lxTE1LcjNZdUdGdG5HR2NwdUdHb0NRMEM4YlR6ZTBxUVk3U01tSEVDRkx3T0RmNTY5WVdPZm1fbUg1WXJkUVQyOGVFWG5Sb0FMTGtOeVItMlpYa1Bzck9WZEpLR1pSaHFKbFR3MThERkNReGJLLWNzUnpicF9MY1FDczFwQVhZa2tUam1UZE5NWmZQcHlSSlFCWjAzQzI5NnNyWXlnVmEwRThGcEYtdTh5OW5pUkJDa2pueEtLb0VmVGpiWE9KZVNSYm9xblRTaktBSmpjbFhoblpuRVlCY1VkcUU?oc=5",
+   "date": "2026-11-08",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Q&A with Mark Steward, Chief Executive of the DFSA",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcGdqUDZ1cjhsdDY4Vl9GZDhYOWFhOFlvVmt3Zk9IWUE2ZUg5SDY0b3ozWmJXODB2bzEyd0ZQOFJoei1fRUZibWk2aWNkb0wwZ1ljNmd3VzVsUFllQ1pCVjR2ejduN3dfbl9uVG1GT3hjQl9TNjRFMG1nQ2ZBMlZlS25MTFMzMkVZeGN4R3ZpaS1icHhsTzFWR2pDR1VhYi1Tb3JUZXo2XzM?oc=5",
+   "date": "2026-11-05",
+   "source": "Bloomberg.com",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE kicks off 2026 Article IV Consultation with IMF",
    "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWDdMaGVyRk1QbjFXSkJHaVBRX2RWd09qOTFmeUtsYUtVel9HTURNSVlBQjd6bllMSlN0Y0tYS0lJdlpxV0lZZmF2UkxBbkxLNE54UHoxZTJiSk1nSWw0dElNNHlRLXFOeUdDZ0NJZFhLT3d2NFV3MlNScWxaWjJYSHVvY2J2OUliSUxqUg?oc=5",
    "date": "2026-11-04",
    "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA and C:DIR Release Landmark Paper on Cyber Resilience in the Age of Agentic AI",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRXhxaFFMa1pvT2lsbE01VjFXVUdlMnFzelJzczZmdENZNTljZWdXelpvNGpLYzRTUHBJTUdKM2lpR3ZBMlJ5RGxMcjN4TExlWFk0WnY0MlhGajlQOUtCMlFCMkltME9yUkJ2aThWX1d1OGtpb1BCOFNndGFrOEhIUTY5cnI1QzdKUG50WmVDbjN3M3pBY0FJUEVzSjJIcGxmVXZZNlNtcVFZTkxu?oc=5",
+   "date": "2026-11-04",
+   "source": "FF News",
    "official": false
   },
   {
@@ -755,11 +1027,115 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "Absa opens in DIFC + DFSA fines Moody’s for data privacy failings",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSE82VkN5TFFQWjFxUGd0WkJ6dmxjM3RzbWQzTWk4LTVaS2xCQ09TMkttVjdhVXRmTFMydk5uemZFVzdVQ0tvYWREUEc5a1dqXzQ1a2VIdDVHT3h3YllaZWw4T3ZUS0VycWY2S1RGb05VR0NtV2JnRmY1aHpnMXVsRUJyS1MzZEFIT2JrYjdVeFROOTNtaTZoSFV0bVRTcUxKVGx6ZHZR?oc=5",
+   "date": "2026-10-30",
+   "source": "EnterpriseAM",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE top-up tax deadline nears for multinationals with $800 million revenue",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTFZnWXNReHhfaFJQbkIxNlJHOHQxYlUzX3J4d0xaQ0lqWTc2Rk9MeUJodEF6eEtjMmRzcEJDcmtoTGUzanRyX0kwTE1ycWZ5ZS1Uc0lNeHphTjdXeXU3YnpWdGNIVEk1cEUzYkJLMUxESE9xdHpLa0RJUVpQTWNvZlVna1lUa29SUXFsUlQxRnZDdkF0WnJnQnZCeHExOURzWlpRMGVMVjJuN0JLUkpKNTRQZw?oc=5",
+   "date": "2026-10-30",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Federal Tax Authority holds Customer Council session in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdzRGRGJMMHQwUGtsN1lORlVoeGhnWjRXT2djTzNDWUpzOUNjaWpSa2c2YjBGVzhvZm1qSW9lYjNVZWQtdGMzYVMxTlNxQ1FPckdEV2ppREZhbWlzNGlJd0tqeEVyTXdHVkVmby1Yajd3REF1MkVkenoybDNwbC1KR1pURFhBTGdDRXpaM2RLYl9Fb25CSzlhS2FDZWdORUJGTWpQWDd3aTBSdHF1YTBUNDU3Um5Lc0VFZWhQRk1uSnNyQQ?oc=5",
+   "date": "2026-10-30",
+   "source": "Zawya",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE streamlines VAT refunds for citizens building new homes as satisfaction hits 93%",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWXYyQ1QtaHVtZXZZV205VDVQZTdGdUhZOUZOZE1STjVYdWdlMl9RNGV5ZUZtVFIyczQ4V0F0aEFCOTVGUXdKYU55amNBOWJmR2U2dnVRdnlydmdlZ1Z4TzF2TXJtOHJlMlFJaExFRzBLOWZ6SXpTczdudC10UkFxTzE1VC1oaDZEVFJmZ2dmdVdkMzk0T28zOGIxaExoN1g4b1lURGZiaGd0elNTVnZGbzVCazhKVEhhOURqdDdadng?oc=5",
+   "date": "2026-10-30",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Moody’s Middle East Fined USD 585,825 by DFSA",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOOEVUSnJUMVZOV0ZVa1V0RXpPUkZ0NzNBR1YzQXlwbFF0ckpuZTlWakkwSm9hRFhpSzk3MXpWYXR2a2k3VmJoanZuSk1yTUVUd200aG41Q3JiY2h2SWcxaFMxUjd3S2NhYkdWdmVZbThGY3JzUHNERVdTSnhObU5uNzZWYVd4M2M?oc=5",
+   "date": "2026-10-29",
+   "source": "LeapRate",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE maintains Base Rate at 3.9% | Emirates News Agency",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05eG1Ma25VVldRYTBIcnZPRDVHQVRtb1RPR0NZMlg0SFFPSWpiUmRxN1N0REszb01aZ0JTUi1DUm05c0xiVW5JTEtOLVFjYmVDc2JSSDM0cmNoV0taTk1OZFgzOWxONHNHRkZVWmNOd01vN0Fk?oc=5",
    "date": "2026-10-28",
    "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "DFSA fines Moody’s Investors Service Middle East Limited $585,825 for data confidentiality breaches",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVk1IMUxTLUhZdWJLWk80VkNXejNXSTdoY0V2SkswbkhSMTYxLTNVTkI0T0c3cTU1azgwUzk4SHdCdTdXQlp3TllYaFJVRHlKTEZlTzBsZzNudFRQQ0dHbmNwajhGSkVfOGhjVDE0cnpmZllHZ0tFZUEwM2xzSk53LTBmVS01OVdOd3RNSmpCRWgtQ3Q5MjdJQTFR?oc=5",
+   "date": "2026-10-28",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai regulator DFSA fines Moody’s Middle East over for data confidentiality breach",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQN2oxSFBKSVp0ZEJrTDFHVHF5aGlQX012TzZ6dmQ3bjhqSmJhSUllMkJVbTFNM0NtYnk2MEZKSnNtZXpHUWFTVUFfek01V0hraUFJM3l6VmhzVTdYaWhtbVJ2NmV0aHNBaXJKYlZuTTcyZDVjTlNHREpFUHZFdGs1ZzZydGphNDlQTFBQMzFSX0dfU1NLa2VXVUFzZmt2OE5yMHk3dm16c0oxNG1DQy1fRTJJck1lNUxWTmc0a1BQONIBxwFBVV95cUxOc1NBTFdYZEZKa3ZfTzFTSnFyMEJBVmZwa1ZrUElYYW1kNmtWQVRYaVlqWHNTZTRQNktDdHZEaEs4c3Y4MTRNYnhZTFRtejJETE1aTnFNNkhoUkNHNk04bWxDOE5EbVVDckpPc2l5WE1oV0dwVG5ZWGJocDNVZ0Q0c043Si1PaWxQSDlNVzdDMVZZNWJmUHphdjdYX3ROd3NVd1dTVGtZQVdUalBfWks4WVFjbDhoRnFYUFhPeFltQ0F0ZzJFY1RB?oc=5",
+   "date": "2026-10-28",
+   "source": "Khaleej Times",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE Publishes Version 2.0 of E-Invoicing Guidelines",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV1NkTHUycS0tOFh6TF9HVW4yU051Zk1zTExPWTVONTcxemN0WTVBajl3QkxVY3Bocno5N1BVbDFkUlZjQ214VEZQc1Y0eURfMHZzdTNyV0RuRmU0OXA4dU9MMTZhN19POUdvMXJRSld6UDZkbU9YbWNkaTVzeW9DNDNwX25zRGFKMGgwQlBfR3JzQQ?oc=5",
+   "date": "2026-10-27",
+   "source": "sharedserviceslink",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Dubai Financial Services Authority fines employee AED771,330 for providing misleading information",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeS1EWFBRR3BOTHEwUXVkbXFwRkVJa2JtejFyZFRiNXBYalIyeVdEaHBFWWR6cHpqZDN1ZFJULWFwSGRtRnc2U1hXdDJoY2ZwbF9kLTNNaENHcXpQU3hYTXh2VHZlaFJVcmFRUmJfWnh5dEVPd1RwOEZqZ3c2QU9PeUw3UGtNMG5tY0JTd0NHc0JkZDE2VGFlb1NJeXlOaUFOU2xTTlM0UldNaHJHZjYzX1JmMk5KeUVEcy10eXhFZkxVQ041UjYzUERwc21MakFDa1FUZtIB7wFBVV95cUxQNzR0VXNwcnVqSV8xOGdzcWJMRnd4NTFEM2UyZFdrdTBZOEdpN3p3MVp4czVqOG5qRmd1UERKOERSb1B1aU1iR0tlOU9uamFUNF9zTThBbmlQV25wRVZNTHNldW9CNE5XMmtsSy03MGhxVVlLdUtjNnROa01ESlhNUG9jTWJXbkhXV0tzaFdEX0E4WklhUXo2bDF2UjRKODU3bGdwajk3bmhJLXppazg0YldjVGo4Si1Vdzd6RXc0aloyYkVNNWpJV1dDdS1ONDBiX1poMERkWEh0VVNTazZMeGZGTXhhSC1NYklmaUwtQQ?oc=5",
+   "date": "2026-10-26",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "DFSA",
+   "title": "Robinhood Secures Dubai’s DFSA Approval to Launch Crypto, Stocks, ETFs in Middle East",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4wTl9EMHV3N0JLUmZ2U2FHdXdfWEwxc1Rtbno2SXJ4WHEzOWwyeTVHOWdHQUxldi16VVl3Um8tQ3NsNEFJZEJkbmxNczZxRm9RZFlFUGdrWQ?oc=5",
+   "date": "2026-10-26",
+   "source": "Cryptonews.net",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "UAE e-invoicing rules: Key deadlines for businesses in 2026 and 2027",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMXU4Vm5ScFJWd2tINmI3WEI1X1pwRFU0R2NyYXFra1d1bXFFTWhiVExCdS16SVRNelZOSlB5SG5GaHZTZzhzendZZHV4aDc4WHMyZ2kzcTEwekZDNG0yenlUaWwzUEs4blp6bHlPYXRZMFZLQzZRbG5idHB0a3F0Sw?oc=5",
+   "date": "2026-10-26",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "FTA calls on persons subject to e-invoicing to comply with the prescribed legal deadlines and avoid administrative penalties",
+   "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPaUl6N2IzWjZiRVhHb0Z3dXFqZzU4V254aFNxNVd0M3ZQUVpJVlppODZGdmNYeWxaMzhMRHpVaWY3Z0JJd25tNFVIeGFSTENVeWEtYmZBeWlqWU5YMWxha1FWTFdodUlEeUlLODVVNXNOQVN0c3VYN2R5V2dhWHJmZHVXVlRIQlBqN1VoaE9Cc3RTODVCTEV0MzFzMDhCVUNBeEFZT0dVUlhLQ2FUTWEzanBJUFlrN2xBV09jT2RXNEJ0MGpZTWdMaXBaWTVoNVVhNll5Wlc3ZzVTTVpLVmllc2tLVmcxVXlsWmJRWFlaekRNYTk5STU3Rm5pdjR6VXhWZ0JtWWRvTW9pN2NjazM2Zm1BUjFHdw?oc=5",
+   "date": "2026-10-25",
+   "source": "Zawya",
+   "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Dh5,000 fine a month: UAE firms have 5 days to appoint e-invoicing provider",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTGtGYXoyUURCNlQzTzZldFhpUGJIb25mYjVQOXdsNXdDNVRQV1dZVW9EdFJ2aVNsRnQ4c1JsYjgzcWszU2JlbGNYa2p5SUl2UVptQnYyZ0hnQk9KM3BBS0VxNmY2d043bWEzb0ZPM3M1bks5RDFSQjlhNnNYMDRVMmU0SWFCQmZCU18wOWc4bG5yeVNIOE5Fazl4UU9sMjkxclROLVFvQ1l0ckFRaWhMRNIBuAFBVV95cUxNQjIyZmFMNm13T2dZMUpyOVplTWlrVTBEX3N2TS1iaGVQV2hSNFZXbkI4VW1DdDQ2ckcxSEtmRjA3YTA1Unc0dHY4WTBVRGNiRnlCN1RsRzFwQXl2bTJaaFhaYmptVDlQc0lkQ1RvNzViOW9nTGlxZUhnN21WcDBteXlHVm9mdXBqSXcyajhFdmYtZWt1MGlmamQwOEJkTUp6VDZsRkh5YnEyVjVGOHlmenRrb1psT1Vv?oc=5",
+   "date": "2026-10-25",
+   "source": "Khaleej Times",
    "official": false
   }
  ]
