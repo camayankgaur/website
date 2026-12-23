@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Executive Finance Intelligence, Date-Synced Vault &amp; LinkedIn Studio</title>
+  <title>Daily Finance News Dashboard | Mayank Gaur</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -923,14 +923,16 @@
         font-size: 1.02rem;
       }
     }
+    /* Post drafting tool is shown only at Finance_News.html?studio=1 */
+    body:not(.studio) .studio-only { display: none !important; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>Executive Finance Intelligence, Top Journals &amp; LinkedIn Studio <span class="brand-badge">Edition v11 · Verified Engine</span></h1>
-        <p id="todayDateLine">JoF · JFE · RFS · FAJ · HBR · MIT Sloan · KKR · JPM · BlackRock · Global SWF · Damodaran · MGI · FRED</p>
+        <h1>Daily Finance News Dashboard</h1>
+        <p id="todayDateLine">UAE, India and global finance news from live feeds</p>
       </div>
       <div class="top-actions">
         <span class="status-pill" id="syncStatus"><span class="status-dot"></span><span id="syncText">Ready</span></span>
@@ -938,7 +940,7 @@
         <button class="btn-secondary" onclick="toggleDrawer('customAnalyzeDrawer')">+ Analyze Any Text</button>
         <button class="btn-secondary" onclick="toggleDrawer('rssDrawer')">Portals &amp; Podcasts</button>
         <button class="btn-secondary" onclick="toggleDrawer('historyVaultDrawer')">Historical Vault (<span id="vaultCount">0</span>)</button>
-        <button class="btn-secondary" onclick="toggleDrawer('journalDrawer')">Saved Drafts (<span id="savedCount">0</span>)</button>
+        <button class="btn-secondary studio-only" onclick="toggleDrawer('journalDrawer')">Saved Drafts (<span id="savedCount">0</span>)</button>
         <button class="btn-secondary" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
       </div>
     </div>
@@ -950,7 +952,7 @@
       <button class="stream-btn active" data-stream="ALL" onclick="setStreamFilter('ALL', this)">All Intelligence <span class="stream-count" id="cnt-ALL">0</span></button>
       <button class="stream-btn" data-stream="Institutional & Sovereign" onclick="setStreamFilter('Institutional & Sovereign', this)">Institutional &amp; Sovereign <span class="stream-count" id="cnt-Institutional & Sovereign">0</span></button>
       <button class="stream-btn" data-stream="Research & Journals" onclick="setStreamFilter('Research & Journals', this)">Academic &amp; Exec Journals <span class="stream-count" id="cnt-Research & Journals">0</span></button>
-      <button class="stream-btn" data-stream="Daily Must-Know" onclick="setStreamFilter('Daily Must-Know', this)">Today's Top News <span class="stream-count" id="cnt-Daily Must-Know">0</span></button>
+      <button class="stream-btn" data-stream="Daily Must-Know" onclick="setStreamFilter('Daily Must-Know', this)">Top News <span class="stream-count" id="cnt-Daily Must-Know">0</span></button>
       <button class="stream-btn" data-stream="Weekly Wrap" onclick="setStreamFilter('Weekly Wrap', this)">Weekly Wrap <span class="stream-count" id="cnt-Weekly Wrap">0</span></button>
       <button class="stream-btn" data-stream="Buzzwords & Trending" onclick="setStreamFilter('Buzzwords & Trending', this)">Buzzwords &amp; Trending <span class="stream-count" id="cnt-Buzzwords & Trending">0</span></button>
       <button class="stream-btn" data-stream="Upcoming Catalysts" onclick="setStreamFilter('Upcoming Catalysts', this)">Upcoming Catalysts <span class="stream-count" id="cnt-Upcoming Catalysts">0</span></button>
@@ -969,12 +971,12 @@
       <div class="kpi-card">
         <div class="kpi-label">Briefs Studied</div>
         <div class="kpi-value" id="kpiStudied">1</div>
-        <div class="kpi-sub">Self-explanatory analyses reviewed</div>
+        <div class="kpi-sub">Briefs opened in this session</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card studio-only">
         <div class="kpi-label">Posts Copied</div>
         <div class="kpi-value" id="kpiPosts">0</div>
-        <div class="kpi-sub" id="kpiLastPost">Insight-first LinkedIn drafts</div>
+        <div class="kpi-sub" id="kpiLastPost">Drafts copied to clipboard</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Historical Vault</div>
@@ -1024,7 +1026,7 @@
         <select id="manualStreamSelect">
           <option value="Institutional & Sovereign">Institutional &amp; Sovereign</option>
           <option value="Research & Journals">Academic &amp; Exec Journals</option>
-          <option value="Daily Must-Know">Today's Top News</option>
+          <option value="Daily Must-Know">Top News</option>
           <option value="Buzzwords & Trending">Buzzwords &amp; Trending</option>
           <option value="Upcoming Catalysts">Upcoming Catalysts</option>
           <option value="Big Questions">Big Questions &amp; Debates</option>
@@ -1041,7 +1043,7 @@
         <textarea id="manualBodyInput" rows="3" placeholder="Paste raw memo or abstract (DOIs, dates, publisher copyright, and 'subscribe' banners are stripped automatically)..." style="width: 100%;"></textarea>
       </div>
       <div class="drawer-row">
-        <button class="btn-primary" onclick="analyzeManualNews()">Analyze &amp; Generate LinkedIn Post</button>
+        <button class="btn-primary" onclick="analyzeManualNews()">Analyze</button>
       </div>
     </section>
 
@@ -1093,7 +1095,7 @@
         <select id="customFeedStream">
           <option value="Institutional & Sovereign">Institutional &amp; Sovereign</option>
           <option value="Research & Journals">Academic &amp; Exec Journals</option>
-          <option value="Daily Must-Know">Today's Top News</option>
+          <option value="Daily Must-Know">Top News</option>
           <option value="Tech & AI Finance">Tech &amp; AI Finance</option>
         </select>
         <select id="customFeedRegion">
@@ -1182,7 +1184,7 @@
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title-row">
-              <span class="panel-title">1. Self-Explanatory Knowledge &amp; Impact Brief</span>
+              <span class="panel-title">Story Brief</span>
               <span style="font-size: 0.73rem; font-weight: 700; color: var(--purple);" id="briefDomainBadge">Institutional &amp; Sovereign</span>
             </div>
           </div>
@@ -1234,10 +1236,10 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel studio-only">
           <div class="panel-header">
             <div class="panel-title-row">
-              <span class="panel-title">2. Insight-Led LinkedIn Post Studio</span>
+              <span class="panel-title">2. Post Draft</span>
               <button class="btn-secondary" style="font-size: 0.73rem; padding: 4px 8px;" onclick="regenerateDraft()">Regenerate Draft</button>
             </div>
           </div>
@@ -1505,6 +1507,8 @@
       // NEW INSTITUTIONAL & SOVEREIGN BRIEFINGS
       {
         id: "inst-bii-1",
+        needsSource: true,
+        capturedDate: "2026-11-16",
         isCurated: true,
         stream: "Institutional & Sovereign",
         title: "BlackRock Investment Institute (Nov 2026): 'AI: Looking Beyond the Buildout — Capex Financing & Power Constraints'",
@@ -1532,6 +1536,7 @@
       },
       {
         id: "inst-jpm-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Institutional & Sovereign",
         title: "J.P. Morgan Eye on the Market (Michael Cembalest, Nov 2026): 'Now You Can See Everything — Grid Reality & Fiscal Math'",
@@ -1559,6 +1564,7 @@
       },
       {
         id: "inst-kkr-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Institutional & Sovereign",
         title: "KKR Global Macro (Henry McVey): 'Regime Change — Collateral-Based Cash Flows, Private Credit & Real Assets'",
@@ -1586,6 +1592,8 @@
       },
       {
         id: "inst-damodaran-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Institutional & Sovereign",
         title: "Musings on Markets (Prof. Aswath Damodaran, Nov 2026): 'Implied Equity Risk Premiums When Treasury Yields Top 5%'",
@@ -1613,6 +1621,8 @@
       },
       {
         id: "inst-swf-mgi-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Institutional & Sovereign",
         title: "Global SWF & McKinsey Global Institute: 'Gulf Sovereign Capital Deployment & Global Balance-Sheet Shifts'",
@@ -1640,9 +1650,10 @@
       },
       {
         id: "inst-fred-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Institutional & Sovereign",
-        title: "FRED Data Terminal Primer (St. Louis Fed): Tracking Real Yields, 10Y–2Y Curve & Credit Spreads Before Posting",
+        title: "FRED Data Terminal Primer (St. Louis Fed): Tracking Real Yields, 10Y–2Y Curve & Credit Spreads",
         summary: "Using primary Federal Reserve Economic Data (FRED) series (DFII10, T10Y2Y, BAMLH0A0HYM2) lets you verify exact real rates and credit stress before writing executive market commentary.",
         source: "FRED / Federal Reserve Bank of St. Louis",
         region: "Global",
@@ -1653,7 +1664,7 @@
         whatHappened: "The St. Louis Fed's FRED database (tracking over 800,000 economic time series) provides free, institutional-grade access to the exact benchmark indicators that drive global asset pricing—including 10-Year TIPS Real Yields (DFII10), the 10-Year minus 2-Year Treasury Spread (T10Y2Y), and High-Yield Corporate Credit Spreads (BAMLH0A0HYM2).",
         mechanism: "Instead of relying on secondhand media summaries, checking three primary FRED series gives an instant X-ray of global financial conditions: (1) Real Yields (DFII10) show the true inflation-adjusted cost of capital; (2) the 10Y–2Y Spread shows whether bond markets expect rate cuts or renewed tightening; and (3) High-Yield Credit Spreads reveal whether corporate default stress is actually rising beneath equity headlines.",
         impacts: [
-          "Fact-Checked Executive Posts: Citing exact primary series (real yields, credit spreads, breakeven inflation) immediately elevates LinkedIn commentary above generic opinion.",
+          "Better-Sourced Commentary: Citing exact primary series (real yields, credit spreads, breakeven inflation) makes market commentary easier to verify.",
           "Treasury & Debt Timing: Monitoring corporate credit spreads helps CFOs judge whether bond markets are open at attractive spreads before launching debt issuances.",
           "Early Warning on Credit Stress: High-yield credit spreads widen well before equity markets price in an economic downturn."
         ],
@@ -1669,6 +1680,8 @@
       // TOP 6 JOURNALS DEDICATED BRIEFINGS
       {
         id: "jof-1",
+        needsSource: true,
+        capturedDate: "2026-10-01",
         isCurated: true,
         stream: "Research & Journals",
         title: "The Journal of Finance (Vol. 81, Issue 5): Collateral Constraints, Small-Business Credit & Rate Transmission",
@@ -1696,6 +1709,8 @@
       },
       {
         id: "jfe-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Research & Journals",
         title: "Journal of Financial Economics (JFE): Institutional Ownership, Governance Transparency & Equity Cost of Capital",
@@ -1723,6 +1738,8 @@
       },
       {
         id: "rfs-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Research & Journals",
         title: "The Review of Financial Studies (RFS): Asset Pricing Under Macro Uncertainty & Sovereign Yield Term Premia",
@@ -1750,6 +1767,8 @@
       },
       {
         id: "faj-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Research & Journals",
         title: "Financial Analysts Journal (Vol. 82, Issue 4): Institutional Portfolio Construction Amid Mega-Cap Concentration & Real Yields",
@@ -1777,6 +1796,8 @@
       },
       {
         id: "hbr-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Research & Journals",
         title: "Harvard Business Review (HBR): Why AI Isn't Transforming Corporate Finance Yet—and How CFOs Fix It",
@@ -1804,6 +1825,8 @@
       },
       {
         id: "mitsmr-1",
+        needsSource: true,
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Tech & AI Finance",
         title: "MIT Sloan Management Review: Calibrating AI Use to the Financial Decision at Hand",
@@ -1833,6 +1856,7 @@
       // DAILY MUST-KNOW, WEEKLY WRAP, BUZZWORDS, UPCOMING & BIG QUESTIONS
       {
         id: "daily-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Daily Must-Know",
         title: "IMF Upgrades UAE 2026 Growth Outlook as Banking Assets Surpass AED 5.815 Trillion ($1.57T)",
@@ -1860,6 +1884,7 @@
       },
       {
         id: "daily-2",
+        capturedDate: "2026-11-20",
         isCurated: true,
         stream: "Daily Must-Know",
         title: "SEBI Proposes Scrapping Additional Disclosure Framework (ADF) for Concentrated FPIs",
@@ -1887,6 +1912,7 @@
       },
       {
         id: "weekly-1",
+        capturedDate: "2026-11-20",
         isCurated: true,
         stream: "Weekly Wrap",
         title: "Weekly Market Wrap: Gold Drops 7% on Hawkish Central Banks While Global Equities Pull Back",
@@ -1914,6 +1940,7 @@
       },
       {
         id: "buzz-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Buzzwords & Trending",
         title: "Trending Buzzword: 'Term Premium' & Why It Pushed 10-Year Treasury Yields Above 5%",
@@ -1941,6 +1968,8 @@
       },
       {
         id: "upcoming-1",
+        capturedDate: "2026-11-22",
+        eventEnds: "2026-12-17",
         isCurated: true,
         stream: "Upcoming Catalysts",
         title: "Upcoming Catalyst (Dec 8–9 & Dec 17, 2026): High-Stakes Fed FOMC & ECB Rate Decisions",
@@ -1968,6 +1997,8 @@
       },
       {
         id: "upcoming-2",
+        capturedDate: "2026-11-22",
+        eventEnds: "2026-12-31",
         isCurated: true,
         stream: "Upcoming Catalysts",
         title: "Upcoming Milestone (Dec 31, 2026): UAE Year-End IAS 40 Valuations & Jan 1 E-Invoicing Readiness",
@@ -1995,6 +2026,7 @@
       },
       {
         id: "question-1",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Big Questions",
         title: "Big Question: Is the $1.5 Trillion AI Infrastructure Boom Built on Solid Cash Flows or Fragile Credit?",
@@ -2022,6 +2054,7 @@
       },
       {
         id: "research-bis-1391",
+        capturedDate: "2026-11-22",
         isCurated: true,
         stream: "Research & Journals",
         title: "BIS Working Paper 1391 (Nov 2026): 'Scenarios for Future Banking: Profitability, Liquidity & Solvency'",
@@ -2162,6 +2195,33 @@
     try { postStats = JSON.parse(safeStorage.get("finDashV7_stats", '{"count":0,"lastDate":""}')); } catch (e) { postStats = { count: 0, lastDate: "" }; }
 
 
+    const studioMode = new URLSearchParams(window.location.search).get("studio") === "1";
+
+    // Drop "upcoming" briefs once their event date has passed
+    (function() {
+      const today = new Date().toISOString().split("T")[0];
+      for (let i = CURATED_BRIEFINGS.length - 1; i >= 0; i--) {
+        const b = CURATED_BRIEFINGS[i];
+        // needsSource: link does not point to the exact article cited, so keep it off the public page
+        if ((b.eventEnds && b.eventEnds < today) || (b.needsSource && !studioMode)) CURATED_BRIEFINGS.splice(i, 1);
+      }
+    })();
+
+    const HEADLINE_ONLY = "Headline only. The feed did not include a summary, so please open the source for the full story.";
+
+    function newestFirst(list) {
+      return list.slice().sort(function(a, b) { return (b.capturedDate || "").localeCompare(a.capturedDate || ""); });
+    }
+
+    // Replace generic filler text saved by earlier versions of this page
+    function cleanStoredBriefs() {
+      historicalVault.forEach(function(item) {
+        ["summary", "whatHappened"].forEach(function(k) {
+          if ((item[k] || "").indexOf("Institutional and research coverage highlights:") === 0) item[k] = HEADLINE_ONLY;
+        });
+      });
+    }
+
     // Persistent Historical News Vault (Retains all stories across days/weeks)
     let historicalVault = [];
     try { historicalVault = JSON.parse(safeStorage.get("finDashV8_historyVault", "[]")); } catch (e) { historicalVault = []; }
@@ -2185,6 +2245,9 @@
           historicalVault.unshift(copy);
           existingMap[key] = copy;
           addedCount++;
+        } else if (art.capturedDate && !dateOverrides[existingMap[key].id]) {
+          existingMap[key].capturedDate = art.capturedDate;
+          existingMap[key].pubDate = art.pubDate;
         }
       });
 
@@ -2256,7 +2319,7 @@
                 '<span class="region-tag">' + item.source + ' · ' + item.region + '</span>' +
                 '<div style="font-weight:700; margin-top:4px; color:var(--text);">' + item.title + '</div>' +
               '</div>' +
-              '<button class="btn-primary" style="padding:4px 9px; font-size:0.72rem; white-space:nowrap;" onclick=\'loadFromVault("' + safeId + '")\'>Study &amp; Draft &rarr;</button>' +
+              '<button class="btn-primary" style="padding:4px 9px; font-size:0.72rem; white-space:nowrap;" onclick=\'loadFromVault("' + safeId + '")\'>Read Brief &rarr;</button>' +
             '</div>' +
             '<div style="color:var(--text-muted); font-size:0.78rem;">' + item.summary + '</div>' +
           '</div>'
@@ -2370,6 +2433,8 @@
     }
 
     function init() {
+      if (studioMode) document.body.classList.add("studio");
+      cleanStoredBriefs();
       const now = new Date();
       const todayStr = now.toISOString().split("T")[0];
       const topDateEl = document.getElementById("topSyncDateInput");
@@ -2378,7 +2443,7 @@
       if (manualDateEl) manualDateEl.value = todayStr;
       document.getElementById("todayDateLine").textContent =
         now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) +
-        " · JoF · JFE · RFS · FAJ · HBR · MIT Sloan · KKR · JPM · BlackRock · Global SWF · Damodaran · MGI · FRED";
+        " · UAE, India and global finance news from live feeds";
 
       if (safeStorage.get("finDashV7_theme", "light") === "dark") {
         document.body.classList.add("dark");
@@ -2398,7 +2463,7 @@
       renderCustomFeedsList();
       renderJournal();
       renderFeed();
-      selectArticleForStudy(allArticles[0], false);
+      selectArticleForStudy(newestFirst(allArticles)[0], false);
       refreshAllFeeds(todayStr);
     }
 
@@ -2472,7 +2537,7 @@
 
       const factualContext = cleanBody && cleanBody.length >= 45
         ? cleanBody
-        : "Institutional and research coverage highlights: " + cleanTitle + ". This analysis examines empirical capital-allocation dynamics and practical decision rules within " + profile.pillar.toLowerCase() + ".";
+        : HEADLINE_ONLY;
 
       return {
         id: params.id,
@@ -2554,7 +2619,7 @@
         }
 
         let itemIso = targetDateIso || new Date().toISOString().split("T")[0];
-        if (!targetDateIso && pubEl && pubEl.textContent) {
+        if (pubEl && pubEl.textContent) {
           const parsed = new Date(pubEl.textContent);
           if (!isNaN(parsed.getTime())) {
             itemIso = parsed.toISOString().split("T")[0];
@@ -2636,7 +2701,7 @@
                 publisher = rawTitle.slice(dashIdx + 3).trim();
                 rawTitle = rawTitle.slice(0, dashIdx).trim();
               }
-              const itemIso = targetDateIso || (item.pubDate ? item.pubDate.split(" ")[0] : new Date().toISOString().split("T")[0]);
+              const itemIso = item.pubDate ? item.pubDate.split(" ")[0] : (targetDateIso || new Date().toISOString().split("T")[0]);
               const art = buildSelfExplanatoryArticle({
                 id: (feed.name + "-r2j-" + itemIso + "-" + idx).replace(/[^a-zA-Z0-9_-]/g, "_"),
                 stream: feed.stream || "Daily Must-Know",
@@ -2694,7 +2759,7 @@
         allArticles = CURATED_BRIEFINGS.concat(retainedLive);
         applySavedDateOverrides(allArticles);
         syncText.textContent = "Synced " + fetchedItems.length + " (" + successCount + "/" + feedsToFetch.length + " sources)";
-        showToast("Loaded " + fetchedItems.length + " stories for " + (targetDate || "today") + " (" + added + " new saved to Vault)");
+        showToast("Loaded " + fetchedItems.length + " stories (" + added + " new saved to Vault)");
       } else {
         const retainedLive = historicalVault.filter(function(h) { return !h.isCurated; });
         allArticles = CURATED_BRIEFINGS.concat(retainedLive);
@@ -2710,7 +2775,7 @@
       // Auto-select the first visible story for that date
       const visibleCards = document.querySelectorAll("#feedList .news-card");
       if (visibleCards.length > 0 && explicitDateIso) {
-        const firstMatching = allArticles.find(function(a) { return a.capturedDate === explicitDateIso; });
+        const firstMatching = newestFirst(allArticles).find(function(a) { return !activeDateFilter || a.capturedDate === activeDateFilter; });
         if (firstMatching) {
           selectArticleForStudy(firstMatching, false);
           renderFeed();
@@ -2882,7 +2947,7 @@
           if (hay.indexOf(query) === -1) return false;
         }
         return true;
-      });
+      }).sort(function(a, b) { return (b.capturedDate || "").localeCompare(a.capturedDate || ""); });
 
       document.getElementById("kpiStories").textContent = filtered.length;
 
@@ -2908,7 +2973,7 @@
             '<a class="news-title" href="' + art.link + '" target="_blank" rel="noopener noreferrer">' + art.title + '</a>' +
             '<p class="news-summary">' + art.summary + '</p>' +
             '<div class="news-actions">' +
-              '<button class="btn-primary" onclick=\'selectArticleById("' + safeId + '")\'>Inspect Deep-Dive &amp; Draft &rarr;</button>' +
+              '<button class="btn-primary" onclick=\'selectArticleById("' + safeId + '")\'>Read Brief &rarr;</button>' +
               '<button class="btn-secondary" onclick=\'toggleBookmark("' + safeId + '")\'>' + (isBookmarked ? "Bookmarked" : "Bookmark") + '</button>' +
             '</div>' +
           '</article>'
@@ -2971,6 +3036,12 @@
       }
 
       applyAdaptiveBlockLabels(article.stream);
+      if (!article.isCurated) {
+        document.getElementById("lblBlock1").textContent = "From the Source";
+        document.getElementById("lblBlock2").textContent = "Topic Background: How It Works";
+        document.getElementById("lblBlock3").textContent = "Topic Background: Typical Effects";
+        document.getElementById("lblBlock4").textContent = "Topic Background: Why It Matters";
+      }
 
       document.getElementById("briefDomainBadge").textContent = article.stream;
       document.getElementById("briefRegionKicker").textContent = article.region + " · " + article.pillar;
