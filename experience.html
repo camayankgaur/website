@@ -77,9 +77,17 @@
             color: #444;
             margin-bottom: 25px;
             /* The key formatting you requested */
-            text-align: justify; 
             line-height: 1.9;
         }
+
+        .bio-text a { color: var(--blue, #1e5f8e); text-decoration: underline; }
+        .job { margin-bottom: 28px; }
+        .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+        .job-head h3 { font-size: 1.15rem; color: var(--royal); margin: 0; }
+        .job-head span { font-size: 0.95rem; color: #666; white-space: nowrap; }
+        .job-co { color: #666; margin: 2px 0 8px; }
+        .job ul { list-style: disc; padding-left: 20px; }
+        .job li { margin-bottom: 5px; }
 
         /* Strong tag emphasis */
         .bio-text strong {
@@ -156,6 +164,7 @@
             <li><a href="experience.html" class="active">Experience</a></li>
             <li><a href="laws.html">Regulations</a></li>
             <li><a href="blog.html">Blogs & Guides</a></li>
+            <li><a href="Finance_News.html">Finance News</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -164,7 +173,7 @@
 
 <div class="container">
     <div class="section-title">
-        <h2>Executive Biography</h2>
+        <h2>Experience</h2>
         <div class="line"></div>
     </div>
 
@@ -180,40 +189,88 @@
 
         <div class="bio-content">
             <p class="bio-text">
-                Mayank Gaur is a seasoned finance executive and <strong>DFSA Authorised Individual (Finance Officer)</strong> with a career defined by the rigorous stewardship of regulated capital and the strategic transformation of global financial operations. Currently serving as the <strong>Head of Finance & Accounts</strong> for a regulated investment fund, Mayank oversees an Asset Under Management (AUM) exceeding <strong>AED 600 Million</strong>, specializing in high-growth Real Estate and Infrastructure assets.
+                Mayank Gaur is a Chartered Accountant, Company Secretary and serving <strong>DFSA Authorised Individual (Finance Officer)</strong> with more than 15 years in finance. He is responsible for PIB compliance, capital adequacy monitoring and quarterly prudential returns at a DIFC Category 3C firm, alongside IFRS reporting and audit across 15+ group entities.
             </p>
-
             <p class="bio-text">
-                At the core of Mayank’s leadership is a dual mandate: ensuring uncompromising governance under strict <strong>DFSA regulations</strong> while driving the financial agility required for aggressive market acquisition. He commands the end-to-end financial lifecycle of the fund, from the precision of <strong>Net Asset Value (NAV)</strong> validation and SPV management to the complexity of liquidity planning and treasury functions. Acting as a strategic partner to investment teams, Mayank evaluates acquisition targets and development budgets, ensuring that every capital deployment is backed by robust internal controls and deep financial foresight.
+                He uses AI tools daily and builds working products with them, including a <a href="https://camayankgaur.github.io/dfsa-network/">network explorer of the DFSA and DIFC public registers</a>, a <a href="laws/PIB/PIB.html">DFSA PIB guide with capital calculators</a> and a <a href="Finance_News.html">daily finance news dashboard</a>.
             </p>
-
-            <p class="bio-text">
-                Prior to his current role, Mayank demonstrated his capacity for global scale as a <strong>Group Financial Controller</strong> for a multinational consulting firm. Steering finance operations across the <strong>US, UK, France, and India</strong>, he led a team of 15 professionals through a period of significant modernization. He spearheaded the implementation of <strong>Microsoft Dynamics 365 ERP</strong>, a move that revolutionized the firm's reporting efficiency. His tenure was marked by tangible bottom-line impact: he improved <strong>EBITDA by 10%</strong> through disciplined cost controls, slashed Days Sales Outstanding (DSO) from <strong>90 to 45 days</strong>, and successfully executed corporate restructuring and ESOP frameworks. His vigilance in governance also led to the uncovering and resolution of critical financial irregularities through forensic-level fraud investigation.
-            </p>
-
-            <p class="bio-text">
-                Mayank’s expertise is deeply rooted in the heavy infrastructure and renewable energy sectors. He has managed financials for a renewable energy portfolio with a massive capacity of <strong>8GW</strong>, securing vital project financing from national and international lenders. His experience extends to managing the P&L for EPC companies and overseeing Transmission & Distribution projects valued at over <strong>INR 1,500 Crores</strong>. During this period, his negotiation skills secured additional claims worth <strong>INR 40 Crores</strong>, while his performance management systems boosted project profitability by <strong>8%</strong>.
-            </p>
-
-            <p class="bio-text">
-                Mayank began his career as a Partner in a CA firm, providing high-level advisory and tax planning to C-suite executives. This foundational experience in complex compliance and strategic advisory continues to inform his approach today. Whether navigating cross-border tax laws, structuring multi-million dollar funds, or optimizing working capital, Mayank Gaur combines the precision of a regulator with the vision of a growth strategist.
-            </p>
+            <div class="job">
+                <div class="job-head"><h3>General Manager, Finance &amp; Accounts and DFSA Finance Officer</h3><span>Aug 2025 to present</span></div>
+                <p class="job-co">Nisus Finance Group (Nifco Management Consultancies LLC), Dubai. Real assets, AED 600M AUM</p>
+                <ul>
+                    <li>Finance Officer of Nisus Finance &amp; Investment Management (DIFC) Ltd, a DFSA Category 3C firm: reports to the Board on PIB compliance, monitors capital adequacy and files quarterly prudential returns.</li>
+                    <li>Oversees fund and SPV accounting across 15+ entities and delivers IFRS financial statements with zero audit qualifications.</li>
+                    <li>Manages the Big 4 audit relationship, treasury, liquidity planning and banking relationships.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Group Finance Controller</h3><span>Jul 2023 to Aug 2025</span></div>
+                <p class="job-co">Zinnov, Bangalore. Global technology consulting</p>
+                <ul>
+                    <li>Led a team of 15 through monthly close and multi-currency consolidation across India, the US, the UK and France.</li>
+                    <li>Directed a greenfield Dynamics 365 ERP implementation, on time and within budget, cutting manual reporting effort by about 30%.</li>
+                    <li>Improved EBITDA by 10% and reduced DSO from 90 to 45 days.</li>
+                    <li>Led the finance workstream for the demerger of Draup, an AI talent intelligence SaaS platform.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Finance Manager, SAP Lead &amp; Business Process Excellence</h3><span>Nov 2022 to Jun 2023</span></div>
+                <p class="job-co">Pratt &amp; Whitney (Raytheon Group), Gurgaon</p>
+                <ul>
+                    <li>Led the SAP ECC 6.0 implementation across UTC India, from user acceptance testing to post-implementation support.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Senior Manager, Central Cell</h3><span>Feb 2020 to Nov 2022</span></div>
+                <p class="job-co">ReNew, Gurgaon. NASDAQ-listed renewable energy developer</p>
+                <ul>
+                    <li>Automated reporting and procurement with SAP HANA, Ariba and Power BI, shortening month-end close by about 20%.</li>
+                    <li>Secured and managed syndicated and structured funding with lenders including Rabobank, SBI and DFC (USA).</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Finance Controller</h3><span>Jul 2018 to Feb 2020</span></div>
+                <p class="job-co">Sterlite (Vedanta Group), New Delhi. Power transmission and manufacturing</p>
+                <ul>
+                    <li>Led a team of 10 on reporting and compliance for infrastructure projects worth over INR 1,500 crore.</li>
+                    <li>Negotiated an additional INR 40 crore change-in-law claim.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Deputy Manager, Finance &amp; Accounts</h3><span>Nov 2016 to Jul 2018</span></div>
+                <p class="job-co">Lanco Infratech, Gurgaon. NSE-listed power and infrastructure group</p>
+                <ul>
+                    <li>Consolidated accounts across business units, and assessed and remediated internal controls over financial reporting.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Partner</h3><span>2012 to Nov 2016</span></div>
+                <p class="job-co">Anand Dua &amp; Associates LLP, New Delhi. Chartered accountancy practice</p>
+                <ul>
+                    <li>Advised C-level clients across industries on finance, tax planning and compliance.</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-head"><h3>Manager, Corporate Compliances</h3><span>Jan 2009 to 2012</span></div>
+                <p class="job-co">Anand Dua &amp; Associates LLP, New Delhi</p>
+            </div>
         </div>
 
         <div class="competencies-section">
             <h3 class="competencies-title">Core Competencies</h3>
             <ul class="competencies-list">
-                <li><strong>Fund Management:</strong> DFSA Regulatory Compliance, NAV Calculation, SPV & Fund Accounting, Capital Calls & Distributions.</li>
-                <li><strong>Strategic Finance:</strong> Treasury & Liquidity Management, Financial Modeling, Mergers & Acquisitions (M&A), Project Financing.</li>
-                <li><strong>Operational Transformation:</strong> ERP Implementation (Dynamics 365), Process Re-engineering, Fraud Investigation, Internal Controls.</li>
-                <li><strong>Sector Expertise:</strong> Real Estate, Infrastructure (EPC/Utility Scale), Renewable Energy (8GW Portfolio).</li>
+                <li><strong>DFSA Regulation:</strong> PIB Rulebook, capital adequacy, EPRS prudential returns, regulator liaison, AML/CFT coordination.</li>
+                <li><strong>Reporting and Audit:</strong> IFRS financial statements, multi-entity consolidation, Big 4 audit management, internal controls.</li>
+                <li><strong>Treasury and Tax:</strong> Liquidity and FX management, cash flow modelling, multi-jurisdiction tax, transfer pricing.</li>
+                <li><strong>AI and Automation:</strong> Claude, ChatGPT and Gemini, custom Claude skills, MCP connectors, Python, GitHub Actions.</li>
+                <li><strong>Systems:</strong> SAP HANA and ECC, Dynamics 365, NetSuite, Xero, QuickBooks, Hyperion, Tally Prime, Power BI.</li>
             </ul>
         </div>
     </div>
 </div>
 
 <footer>
-    <p>&copy; 2025 Mayank Gaur. All Rights Reserved. | DFSA Authorized Finance Officer</p>
+    <p>&copy; 2026 Mayank Gaur. All Rights Reserved. | DFSA Authorised Individual (Finance Officer)</p>
 </footer>
 
 <script src="js/main.js"></script>

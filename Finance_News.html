@@ -942,6 +942,18 @@
       .workspace > .panel:first-child { display: flex; flex-direction: column; height: 0; min-height: 100%; }
       .workspace .feed-list { flex: 1; min-height: 0; max-height: none; }
     }
+    .daily-item { border-bottom: 1px solid var(--border); }
+    .daily-item:last-child { border-bottom: 0; }
+    .daily-item summary { cursor: pointer; padding: 12px 16px; }
+    .daily-item summary:hover .daily-title { color: var(--primary); }
+    .daily-title { font-weight: 700; font-size: 0.95rem; margin-right: 8px; }
+    .daily-body { padding: 2px 16px 14px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px 24px; }
+    .daily-link { color: var(--primary); font-size: 0.8rem; font-weight: 600; align-self: end; }
+    .reg-item { display: block; padding: 10px 4px; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+    .reg-item:hover .related-title { color: var(--primary); text-decoration: underline; }
+    .plain-links { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+    .plain-links a { color: var(--primary); }
+    #dailyPanel[hidden] { display: none; }
     .section-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
     .section-tab { font-size: 0.86rem; padding: 9px 18px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
     .section-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -997,6 +1009,7 @@
     <nav class="section-tabs" aria-label="Sections">
       <button class="section-tab active" data-view="news" onclick="showView('news')">News</button>
       <button class="section-tab" data-view="markets" onclick="showView('markets')">Markets</button>
+      <button class="section-tab" data-view="rules" onclick="showView('rules')">Regulatory</button>
       <button class="section-tab" data-view="write" onclick="showView('write')">Writing Desk</button>
     </nav>
 
@@ -1004,18 +1017,18 @@
     <p class="fine" id="snapNote">Loading rates...</p>
 
     <div class="view" id="view-news">
+    <section class="panel" id="dailyPanel" hidden style="margin-bottom:14px;">
+      <div class="panel-header"><div class="panel-title-row"><span class="panel-title">Morning Brief: Five Stories Explained</span><span class="fine" id="dailyDate" style="margin:0;"></span></div></div>
+      <div id="dailyList"></div>
+      <p class="fine" style="margin:0; padding:10px 16px; border-top:1px solid var(--border);">Written automatically by Gemini from each article's text. Figures that are not in the article are rejected, but check the original before relying on it.</p>
+    </section>
     <!-- Primary 9-Mode Intelligence Stream Switcher -->
     <nav class="stream-nav" id="streamNav" aria-label="Intelligence Streams">
-      <button class="stream-btn active" data-stream="ALL" onclick="setStreamFilter('ALL', this)">All Intelligence <span class="stream-count" id="cnt-ALL">0</span></button>
-      <button class="stream-btn" data-stream="Institutional & Sovereign" onclick="setStreamFilter('Institutional & Sovereign', this)">Institutional &amp; Sovereign <span class="stream-count" id="cnt-Institutional & Sovereign">0</span></button>
-      <button class="stream-btn" data-stream="Research & Journals" onclick="setStreamFilter('Research & Journals', this)">Academic &amp; Exec Journals <span class="stream-count" id="cnt-Research & Journals">0</span></button>
-      <button class="stream-btn" data-stream="Daily Must-Know" onclick="setStreamFilter('Daily Must-Know', this)">Top News <span class="stream-count" id="cnt-Daily Must-Know">0</span></button>
-      <button class="stream-btn" data-stream="Weekly Wrap" onclick="setStreamFilter('Weekly Wrap', this)">Weekly Wrap <span class="stream-count" id="cnt-Weekly Wrap">0</span></button>
-      <button class="stream-btn" data-stream="Buzzwords & Trending" onclick="setStreamFilter('Buzzwords & Trending', this)">Buzzwords &amp; Trending <span class="stream-count" id="cnt-Buzzwords & Trending">0</span></button>
-      <button class="stream-btn" data-stream="Upcoming Catalysts" onclick="setStreamFilter('Upcoming Catalysts', this)">Upcoming Catalysts <span class="stream-count" id="cnt-Upcoming Catalysts">0</span></button>
-      <button class="stream-btn" data-stream="Big Questions" onclick="setStreamFilter('Big Questions', this)">Big Questions &amp; Debates <span class="stream-count" id="cnt-Big Questions">0</span></button>
-      <button class="stream-btn" data-stream="Tech & AI Finance" onclick="setStreamFilter('Tech & AI Finance', this)">Tech &amp; AI Finance <span class="stream-count" id="cnt-Tech & AI Finance">0</span></button>
-      <button class="stream-btn" data-stream="Historical & Landmarks" onclick="setStreamFilter('Historical & Landmarks', this)">Historical &amp; Landmarks <span class="stream-count" id="cnt-Historical & Landmarks">0</span></button>
+      <button class="stream-btn active" data-stream="ALL" onclick="setStreamFilter('ALL', this)">All <span class="stream-count" id="cnt-ALL">0</span></button>
+      <button class="stream-btn" data-stream="top" onclick="setStreamFilter('top', this)">Top News <span class="stream-count" id="cnt-top">0</span></button>
+      <button class="stream-btn" data-stream="inst" onclick="setStreamFilter('inst', this)">Funds and Institutions <span class="stream-count" id="cnt-inst">0</span></button>
+      <button class="stream-btn" data-stream="ideas" onclick="setStreamFilter('ideas', this)">Research and Ideas <span class="stream-count" id="cnt-ideas">0</span></button>
+      <button class="stream-btn" data-stream="back" onclick="setStreamFilter('back', this)">Background <span class="stream-count" id="cnt-back">0</span></button>
     </nav>
 
     <p class="fine"><strong id="kpiStories">0</strong> stories shown &middot; <strong id="kpiStudied">0</strong> opened &middot; <span id="kpiVaultTotal">0 Retained</span> in the archive on this device</p>
@@ -1272,7 +1285,18 @@
         </div>
 
         <div class="panel">
-          <div class="panel-header"><span class="panel-title" id="chartTitle">Market to Watch</span></div>
+          <div class="panel-header">
+            <span class="panel-title" id="chartTitle">Market to Watch</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+              <select id="chartSelect" aria-label="Choose the chart" onchange="pickChart(this.value)" style="flex:1; min-width:170px;"></select>
+              <div class="chips" id="chartRanges">
+                <button class="chip" data-r="1M" onclick="pickRange('1M')">1M</button>
+                <button class="chip" data-r="3M" onclick="pickRange('3M')">3M</button>
+                <button class="chip" data-r="12M" onclick="pickRange('12M')">1Y</button>
+                <button class="chip" data-r="60M" onclick="pickRange('60M')">5Y</button>
+              </div>
+            </div>
+          </div>
           <div id="storyChart" style="min-height:220px;"></div>
         </div>
 
@@ -1327,6 +1351,44 @@
         <div id="calWidget" style="min-height:460px;"></div>
       </div>
       <p class="fine" style="margin-top:10px;">UAE shares are tracked through the US-listed iShares MSCI UAE fund, because DFM, ADX and NSE do not allow their prices in free widgets. Official prices: <a href="https://www.dfm.ae/" target="_blank" rel="noopener">DFM</a>, <a href="https://www.adx.ae/" target="_blank" rel="noopener">ADX</a>, <a href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE</a>. For information only, not investment advice.</p>
+    </div>
+
+    <!-- REGULATORY -->
+    <div class="view" id="view-rules" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-row"><span class="panel-title">Regulatory Tracker: UAE and India</span><span class="fine" id="regUpdated" style="margin:0;"></span></div></div>
+          <div class="pad">
+            <div class="chips" id="regChips"></div>
+            <input type="text" id="regSearch" aria-label="Search regulatory updates" placeholder="Search, for example capital, crypto, invoicing" oninput="renderRegulatory()" />
+            <label style="font-weight:500; margin:0;"><input type="checkbox" id="regOfficial" onchange="renderRegulatory()" /> Official releases only</label>
+            <div id="regList"></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Official Websites</span></div>
+            <div class="pad"><ul class="plain-links">
+              <li><a href="https://www.dfsa.ae/news" target="_blank" rel="noopener">DFSA news</a></li>
+              <li><a href="https://www.vara.ae/en/" target="_blank" rel="noopener">VARA</a> and its <a href="https://rulebooks.vara.ae/" target="_blank" rel="noopener">rulebooks</a></li>
+              <li><a href="https://centralbank.ae/en/news-and-publications/" target="_blank" rel="noopener">Central Bank of the UAE news</a></li>
+              <li><a href="https://mof.gov.ae/corporate-tax/" target="_blank" rel="noopener">UAE Ministry of Finance, corporate tax</a></li>
+              <li><a href="https://www.sebi.gov.in/" target="_blank" rel="noopener">SEBI</a></li>
+              <li><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">Reserve Bank of India</a></li>
+            </ul></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">My Guides</span></div>
+            <div class="pad"><ul class="plain-links">
+              <li><a href="laws/PIB/PIB.html">DFSA PIB Rulebook guide with capital calculators</a></li>
+              <li><a href="laws/VARA.html">VARA regime guide</a></li>
+              <li><a href="laws.html">All DIFC and DFSA guides</a></li>
+              <li><a href="https://camayankgaur.github.io/dfsa-network/">DFSA and DIFC network explorer</a></li>
+            </ul></div>
+          </div>
+          <p class="fine">SEBI and RBI items come from their own feeds. DFSA, VARA, CBUAE and UAE tax items are news reports, so confirm them on the official website.</p>
+        </div>
+      </div>
     </div>
 
     <!-- WRITING DESK -->
@@ -2470,13 +2532,9 @@
       wh.textContent = (a.whatHappened === HEADLINE_ONLY ? "Only the headline is available from the feed: \"" + a.title + "\". Open the source for the full report." : a.whatHappened) + (same.length ? " Also reported by " + same.slice(0, 3).join(", ") + "." : "");
 
       const sym = a.region === "India" && (!t || t.sym.indexOf("FOREXCOM") === 0) ? "BSE:SENSEX" : t ? t.sym : a.region === "UAE & GCC" ? "NASDAQ:UAE" : "FOREXCOM:SPXUSD";
-      document.getElementById("chartTitle").textContent = "Market to Watch With This Story: " + tickerLabel(sym);
+      chartAuto = sym;
       clearTimeout(chartTimer);
-      chartTimer = setTimeout(function() {
-        if (currentView !== "news" || chartShown === sym + tvTheme()) return;
-        chartShown = sym + tvTheme();
-        tvWidget("storyChart", "embed-widget-mini-symbol-overview.js", { symbol: sym, width: "100%", height: 220, locale: "en", dateRange: "3M", colorTheme: tvTheme(), isTransparent: false, autosize: false });
-      }, 350);
+      chartTimer = setTimeout(drawStoryChart, 350);
 
       showAiBrief(a);
     }
@@ -3131,26 +3189,22 @@
       }
     }
 
+    const STREAM_SETS = {
+      top: ["Daily Must-Know", "Weekly Wrap"],
+      inst: ["Institutional & Sovereign"],
+      ideas: ["Research & Journals", "Tech & AI Finance", "Buzzwords & Trending", "Big Questions"],
+      back: ["Historical & Landmarks", "Upcoming Catalysts"]
+    };
+
     function updateStreamCounts() {
-      const streams = [
-        "ALL",
-        "Institutional & Sovereign",
-        "Research & Journals",
-        "Daily Must-Know",
-        "Weekly Wrap",
-        "Buzzwords & Trending",
-        "Upcoming Catalysts",
-        "Big Questions",
-        "Tech & AI Finance",
-        "Historical & Landmarks"
-      ];
+      const streams = ["ALL"].concat(Object.keys(STREAM_SETS));
       streams.forEach(function(st) {
         const el = document.getElementById("cnt-" + st);
         if (!el) return;
         if (st === "ALL") {
           el.textContent = allArticles.length;
         } else {
-          el.textContent = allArticles.filter(function(a) { return a.stream === st; }).length;
+          el.textContent = allArticles.filter(function(a) { return STREAM_SETS[st].indexOf(a.stream) !== -1; }).length;
         }
       });
     }
@@ -3276,7 +3330,7 @@
 
       const filtered = allArticles.filter(function(art) {
         if (activeDateFilter && art.capturedDate !== activeDateFilter) return false;
-        if (currentStream !== "ALL" && art.stream !== currentStream) return false;
+        if (currentStream !== "ALL" && STREAM_SETS[currentStream].indexOf(art.stream) === -1) return false;
         if (dateHorizon === "HISTORICAL" && !(art.isHistorical || art.stream === "Historical & Landmarks")) return false;
         if (dateHorizon === "LATEST" && (art.isHistorical || art.stream === "Historical & Landmarks")) return false;
         if (currentRegion === "BOOKMARKED" && !bookmarks.includes(art.id)) return false;
@@ -3473,7 +3527,7 @@
     let widgetsDrawn = {};
 
     function showView(name) {
-      if (["news", "markets", "write"].indexOf(name) === -1) name = "news";
+      if (["news", "markets", "rules", "write"].indexOf(name) === -1) name = "news";
       currentView = name;
       document.querySelectorAll(".view").forEach(function(v) { v.hidden = v.id !== "view-" + name; });
       document.querySelectorAll(".section-tab").forEach(function(b) { b.classList.toggle("active", b.dataset.view === name); });
@@ -3583,6 +3637,7 @@
     function tickersChanged() {
       safeStorage.set("desk_tickers", JSON.stringify(myTickers));
       renderPicker();
+      fillChartPicker();
       renderTape();
       renderWatchlist();
     }
@@ -3675,6 +3730,104 @@
       const from = document.getElementById("fxFrom").value, to = document.getElementById("fxTo").value;
       const v = Number(document.getElementById("fxAmt").value || 0) / fxRates[from] * fxRates[to];
       document.getElementById("fxOut").textContent = to + " " + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+
+    /* ---------- Morning brief (data/daily_brief.json, written by the daily job) ---------- */
+    async function loadDaily() {
+      const d = await getJson("data/daily_brief.json?d=" + new Date().toISOString().slice(0, 13));
+      const panel = document.getElementById("dailyPanel");
+      if (!d || !Array.isArray(d.stories) || !d.stories.length || Date.now() - Date.parse(d.generated) > 60 * 3600 * 1000) { panel.hidden = true; return; }
+      const list = document.getElementById("dailyList");
+      list.innerHTML = "";
+      const parts = [["what_happened", "What happened"], ["why_it_happened", "Why it happened"], ["who_is_affected", "Who is affected"], ["uae_and_india", "UAE and India"], ["watch_next", "What to watch next"]];
+      d.stories.forEach(function(s, i) {
+        const row = el("details", "daily-item");
+        if (!i) row.open = true;
+        const sum = el("summary");
+        sum.append(el("span", "daily-title", s.title), el("span", "related-meta", s.source + ", " + s.region));
+        row.appendChild(sum);
+        const body = el("div", "daily-body");
+        parts.forEach(function(p) { if (s[p[0]]) { const b = el("div"); b.append(el("div", "analysis-block-title", p[1]), el("p", "analysis-text", s[p[0]])); body.appendChild(b); } });
+        const l = el("a", "", "Read the original at " + s.source);
+        l.href = safeLink(s.link); l.target = "_blank"; l.rel = "noopener noreferrer"; l.className = "daily-link";
+        body.appendChild(l);
+        row.appendChild(body);
+        list.appendChild(row);
+      });
+      document.getElementById("dailyDate").textContent = new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      panel.hidden = false;
+    }
+
+    /* ---------- Regulatory tracker (data/regulatory.json) ---------- */
+    let regItems = [], regPick = "All";
+
+    async function loadRegulatory() {
+      const d = await getJson("data/regulatory.json?d=" + new Date().toISOString().slice(0, 13));
+      regItems = d && Array.isArray(d.items) ? d.items : [];
+      document.getElementById("regUpdated").textContent = regItems.length ? "Updated " + new Date(d.updated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+      renderRegulatory();
+    }
+
+    function renderRegulatory() {
+      const names = ["All", "DFSA", "VARA", "CBUAE", "UAE Tax", "SEBI", "RBI"];
+      const chips = document.getElementById("regChips");
+      chips.innerHTML = "";
+      names.forEach(function(n) {
+        const c = n === "All" ? regItems.length : regItems.filter(function(i) { return i.reg === n; }).length;
+        const b = el("button", "chip" + (n === regPick ? " on" : ""), n + " " + c);
+        b.setAttribute("aria-pressed", n === regPick);
+        b.onclick = function() { regPick = n; renderRegulatory(); };
+        chips.appendChild(b);
+      });
+      const q = document.getElementById("regSearch").value.toLowerCase().trim();
+      const officialOnly = document.getElementById("regOfficial").checked;
+      const list = document.getElementById("regList");
+      list.innerHTML = "";
+      const rows = regItems.filter(function(i) { return (regPick === "All" || i.reg === regPick) && (!q || i.title.toLowerCase().indexOf(q) !== -1) && (!officialOnly || i.official); }).slice(0, 120);
+      if (!rows.length) { list.appendChild(el("p", "analysis-text", regItems.length ? "Nothing matches this filter." : "Updates could not be loaded. Use the official links on this page.")); return; }
+      rows.forEach(function(i) {
+        const r = el("a", "reg-item");
+        r.href = safeLink(i.link); r.target = "_blank"; r.rel = "noopener noreferrer";
+        const m = el("span", "related-meta", i.reg + ", " + i.date + ", " + (i.official ? "official release" : "reported by " + i.source));
+        r.append(el("span", "related-title", i.title), m);
+        list.appendChild(r);
+      });
+    }
+
+    /* ---------- Story chart: choose your own ticker ---------- */
+    let chartPick = safeStorage.get("chart_pick", "auto") || "auto";
+    let chartRange = safeStorage.get("chart_range", "3M") || "3M";
+    let chartAuto = "BSE:SENSEX";
+
+    function fillChartPicker() {
+      const sel = document.getElementById("chartSelect");
+      sel.innerHTML = "";
+      sel.appendChild(new Option("Match the story", "auto"));
+      const known = {};
+      const group = function(name, items) {
+        if (!items.length) return;
+        const g = document.createElement("optgroup");
+        g.label = name;
+        items.forEach(function(it) { known[it[0]] = true; g.appendChild(new Option(it[1], it[0])); });
+        sel.appendChild(g);
+      };
+      TICKER_GROUPS.forEach(function(g) { group(g.name, g.items); });
+      group("Added by you", myTickers.filter(function(t) { return !known[t]; }).map(function(t) { return [t, tickerLabel(t)]; }));
+      if (chartPick !== "auto" && !known[chartPick]) chartPick = "auto";
+      sel.value = chartPick;
+    }
+
+    function pickChart(v) { chartPick = v; safeStorage.set("chart_pick", v); drawStoryChart(); }
+    function pickRange(v) { chartRange = v; safeStorage.set("chart_range", v); drawStoryChart(); }
+
+    function drawStoryChart() {
+      const sym = chartPick === "auto" ? chartAuto : chartPick;
+      document.getElementById("chartTitle").textContent = (chartPick === "auto" ? "Market to Watch With This Story: " : "Your Chart: ") + tickerLabel(sym);
+      document.querySelectorAll("#chartRanges .chip").forEach(function(b) { b.classList.toggle("on", b.dataset.r === chartRange); });
+      const now = sym + chartRange + tvTheme();
+      if (currentView !== "news" || chartShown === now) return;
+      chartShown = now;
+      tvWidget("storyChart", "embed-widget-mini-symbol-overview.js", { symbol: sym, width: "100%", height: 220, locale: "en", dateRange: chartRange, colorTheme: tvTheme(), isTransparent: false, autosize: false });
     }
 
     /* ---------- Writing desk ---------- */
@@ -4045,6 +4198,9 @@
     function initMarketsAndDesk() {
       renderTape();
       renderPicker();
+      fillChartPicker();
+      loadDaily();
+      loadRegulatory();
       loadRates();
       setInterval(loadRates, 15 * 60 * 1000);
       $id("deskVoice").value = safeStorage.get("desk_voice", "") || "";
