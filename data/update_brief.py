@@ -15,7 +15,9 @@ from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "camayankgaur-news-brief/1.0 (+https://github.com/camayankgaur/website)"
-MODEL = "gemini-flash-latest"
+MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]  # the second is used when the first is busy or over its limit
+START = time.monotonic()
+BUDGET = 9 * 60  # seconds; the job is stopped at 20 minutes, so finish well before that
 NOW = datetime.now(timezone.utc)
 DUBAI = timezone(timedelta(hours=4))
 
@@ -275,21 +277,40 @@ def numbers(s):
     return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*\.?\d*", s)}
 
 
+class GeminiDown(Exception):
+    """No model can answer now, so there is no point trying more stories."""
+
+
 def ask(prompt, key):
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}}
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % MODEL,
-                                 data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                d = json.load(r)
-            parts = d["candidates"][0]["content"]["parts"]
-            return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
-        except urllib.error.HTTPError as e:
-            print("  Gemini error", e.code)
-            if e.code not in (429, 500, 503) or attempt == 2:
-                raise
-            time.sleep(25 * (attempt + 1))
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json"}}).encode()
+    for attempt in range(2):
+        for model in list(MODELS):
+            if time.monotonic() - START > BUDGET:
+                raise GeminiDown("time limit reached")
+            req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
+                                         data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            t = time.monotonic()
+            try:
+                with urllib.request.urlopen(req, timeout=75) as r:
+                    d = json.load(r)
+                parts = d["candidates"][0]["content"]["parts"]
+                out = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                print("  %s answered in %.0fs" % (model, time.monotonic() - t))
+                return out
+            except urllib.error.HTTPError as e:
+                try:
+                    why = json.loads(e.read(20000))["error"]["message"]
+                except Exception:
+                    why = ""
+                print("  %s error %s: %s" % (model, e.code, plain(why).replace(key, "[key]")[:400]))
+                if e.code in (400, 401, 403) and "key" in why.lower():
+                    raise GeminiDown("the key was not accepted")
+                if e.code in (404, 429) and len(MODELS) > 1:
+                    MODELS.remove(model)  # not available to this key, or its limit is used up
+            except (OSError, KeyError, IndexError, ValueError) as e:
+                print("  %s: %s after %.0fs" % (model, type(e).__name__, time.monotonic() - t))
+        time.sleep(20)
+    raise GeminiDown("no model answered")
 
 
 def explain(x, text, key):
@@ -332,7 +353,7 @@ def daily_brief():
     # best UAE and India stories first, then the best of the rest
     first = [next((x for x in pool if x["region"] == r), None) for r in ("UAE & GCC", "India")]
     order = [x for x in first if x] + [x for x in pool if x not in first]
-    stories, per = [], {}
+    stories, per, down = [], {}, 0
     for x in order[:18]:
         if len(stories) == 5:
             break
@@ -343,9 +364,10 @@ def daily_brief():
             continue
         try:
             e = explain(x, text, key)
-        except Exception as err:
-            print("  skipped:", type(err).__name__)
-            if isinstance(err, urllib.error.HTTPError) and err.code in (400, 401, 403):
+        except GeminiDown as err:
+            print("  stopped:", err)
+            down += 1
+            if down == 2 or "key" in str(err) or "time" in str(err):
                 break
             continue
         if e:
@@ -357,5 +379,6 @@ def daily_brief():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)  # show the log while the job runs
     regulatory()
     daily_brief()
