@@ -1,0 +1,30 @@
+name: Daily brief and regulatory tracker
+
+on:
+  schedule:
+    - cron: "41 1 * * *" # 05:41 in Dubai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-brief
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the data files
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 data/update_brief.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regulatory.json
+          if [ -f data/daily_brief.json ]; then git add data/daily_brief.json; fi
+          git diff --cached --quiet || (git commit -m "data: daily brief and regulatory update" && git pull --rebase && git push)
