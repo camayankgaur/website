@@ -748,7 +748,7 @@
       display: block;
     }
 
-    /* LinkedIn Studio */
+    /* Forms */
     .studio-body {
       padding: 15px 18px;
       display: flex;
@@ -923,8 +923,35 @@
         font-size: 1.02rem;
       }
     }
-    /* Post drafting tool is shown only at Finance_News.html?studio=1 */
-    body:not(.studio) .studio-only { display: none !important; }
+    .section-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 12px; }
+    .section-tab { font-size: 0.86rem; padding: 9px 18px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+    .section-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    body.dark .section-tab.active { color: #070b14; }
+    .view[hidden] { display: none; }
+    .tape-wrap { background: var(--surface); border-bottom: 1px solid var(--border); min-height: 46px; }
+    .snap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .snap-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 14px; box-shadow: var(--shadow); }
+    .snap-card .l { font-size: 0.7rem; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+    .snap-card .v { font-size: 1.18rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .snap-card .s { font-size: 0.71rem; color: var(--text-soft); }
+    .fine { font-size: 0.72rem; color: var(--text-soft); margin-bottom: 12px; }
+    .fine a { color: var(--primary); }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .pad label, .mini-label { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .pad textarea, .pad input[type=text], .pad input[type=password], .pad input[type=number], .pad select { width: 100%; }
+    .pad textarea { resize: vertical; line-height: 1.5; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); }
+    .chip.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    #deskDraft { min-height: 320px; font-size: 0.93rem; line-height: 1.6; }
+    .check-list { list-style: none; font-size: 0.79rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px; }
+    .check-list li::before { content: "•"; color: var(--amber); font-weight: 700; margin-right: 7px; }
+    .check-list li.ok::before { color: var(--accent); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row button { padding: 9px 14px; font-size: 0.8rem; }
+    @media (max-width: 1040px) { .two-col { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -940,13 +967,24 @@
         <button class="btn-secondary" onclick="toggleDrawer('customAnalyzeDrawer')">+ Analyze Any Text</button>
         <button class="btn-secondary" onclick="toggleDrawer('rssDrawer')">Portals &amp; Podcasts</button>
         <button class="btn-secondary" onclick="toggleDrawer('historyVaultDrawer')">Historical Vault (<span id="vaultCount">0</span>)</button>
-        <button class="btn-secondary studio-only" onclick="toggleDrawer('journalDrawer')">Saved Drafts (<span id="savedCount">0</span>)</button>
-        <button class="btn-secondary" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
+                <button class="btn-secondary" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
       </div>
     </div>
   </header>
 
+  <div class="tape-wrap" id="tapeWrap" aria-label="Market ticker"></div>
+
   <main class="container">
+    <nav class="section-tabs" aria-label="Sections">
+      <button class="section-tab active" data-view="news" onclick="showView('news')">News</button>
+      <button class="section-tab" data-view="markets" onclick="showView('markets')">Markets</button>
+      <button class="section-tab" data-view="write" onclick="showView('write')">Writing Desk</button>
+    </nav>
+
+    <section class="snap-grid" id="snapGrid" aria-label="Currency and gold rates"></section>
+    <p class="fine" id="snapNote">Loading rates...</p>
+
+    <div class="view" id="view-news">
     <!-- Primary 9-Mode Intelligence Stream Switcher -->
     <nav class="stream-nav" id="streamNav" aria-label="Intelligence Streams">
       <button class="stream-btn active" data-stream="ALL" onclick="setStreamFilter('ALL', this)">All Intelligence <span class="stream-count" id="cnt-ALL">0</span></button>
@@ -961,29 +999,7 @@
       <button class="stream-btn" data-stream="Historical & Landmarks" onclick="setStreamFilter('Historical & Landmarks', this)">Historical &amp; Landmarks <span class="stream-count" id="cnt-Historical & Landmarks">0</span></button>
     </nav>
 
-    <!-- KPI Strip -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Active Briefs</div>
-        <div class="kpi-value" id="kpiStories">22</div>
-        <div class="kpi-sub">Buy-side, sovereign, journals &amp; macro news</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Briefs Studied</div>
-        <div class="kpi-value" id="kpiStudied">1</div>
-        <div class="kpi-sub">Briefs opened in this session</div>
-      </div>
-      <div class="kpi-card studio-only">
-        <div class="kpi-label">Posts Copied</div>
-        <div class="kpi-value" id="kpiPosts">0</div>
-        <div class="kpi-sub" id="kpiLastPost">Drafts copied to clipboard</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Historical Vault</div>
-        <div class="kpi-value" style="font-size: 0.96rem;" id="kpiVaultTotal">0 Retained</div>
-        <div class="kpi-sub">Auto-retains past news by date &amp; month</div>
-      </div>
-    </section>
+    <p class="fine"><strong id="kpiStories">0</strong> stories shown &middot; <strong id="kpiStudied">0</strong> opened &middot; <span id="kpiVaultTotal">0 Retained</span> in the archive on this device</p>
 
     <!-- Historical News Vault Drawer -->
     <section class="drawer" id="historyVaultDrawer">
@@ -1109,15 +1125,6 @@
       <div id="activeFeedsList" style="margin-top: 8px; font-size: 0.76rem; color: var(--text-soft);"></div>
     </section>
 
-    <!-- Archive Drawer -->
-    <section class="drawer" id="journalDrawer">
-      <div class="panel-title-row">
-        <strong style="font-size: 0.9rem;">Saved Knowledge Briefs &amp; Draft Archive</strong>
-        <button class="btn-secondary" onclick="toggleDrawer('journalDrawer')">Close</button>
-      </div>
-      <div class="journal-list" id="journalList"></div>
-    </section>
-
     <section class="workspace">
       <!-- Left Column: Multi-Stream Feed & Filters -->
       <div class="panel">
@@ -1179,12 +1186,13 @@
         <div class="feed-list" id="feedList"></div>
       </div>
 
-      <!-- Right Column: Dynamic Deep-Dive Brief + LinkedIn Post Studio -->
+      <!-- Right Column: Story Brief -->
       <div class="right-column" id="analysisColumn">
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title-row">
               <span class="panel-title">Story Brief</span>
+              <button class="btn-secondary" style="font-size:0.73rem; padding:4px 10px; margin-left:auto; margin-right:10px;" onclick="writeAboutSelected()">Write About This</button>
               <span style="font-size: 0.73rem; font-weight: 700; color: var(--purple);" id="briefDomainBadge">Institutional &amp; Sovereign</span>
             </div>
           </div>
@@ -1236,57 +1244,103 @@
           </div>
         </div>
 
-        <div class="panel studio-only">
-          <div class="panel-header">
-            <div class="panel-title-row">
-              <span class="panel-title">2. Post Draft</span>
-              <button class="btn-secondary" style="font-size: 0.73rem; padding: 4px 8px;" onclick="regenerateDraft()">Regenerate Draft</button>
+      </div>
+    </section>
+    </div>
+
+    <!-- MARKETS -->
+    <div class="view" id="view-markets" hidden>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title-row"><span class="panel-title">Watchlist</span><span class="fine" style="margin:0;">Prices by TradingView, some delayed</span></div></div>
+          <div id="watchWidget" style="min-height:560px;"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Choose Your Tickers</span></div>
+            <div class="pad">
+              <div id="tickerPicker" style="display:flex; flex-direction:column; gap:12px;"></div>
+              <div>
+                <label for="tickerInput">Add another ticker</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="tickerInput" placeholder="e.g. BSE:WIPRO or NASDAQ:TSLA" onkeydown="if(event.key==='Enter')addTicker()" />
+                  <button class="btn-primary" onclick="addTicker()">Add</button>
+                </div>
+                <p class="fine" id="tickerMsg" style="margin:6px 0 0;">Use EXCHANGE:SYMBOL. Your list is saved on this device.</p>
+              </div>
+              <div class="btn-row"><button class="btn-secondary" onclick="resetTickers()">Restore defaults</button></div>
             </div>
           </div>
-          <div class="studio-body">
-            <div>
-              <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;">Select Post Architecture</div>
-              <div class="angle-grid" id="angleGrid">
-                <button class="angle-btn active" data-angle="institutional" onclick="selectAngle('institutional', this)">Institutional / Buy-Side Lens</button>
-                <button class="angle-btn" data-angle="research" onclick="selectAngle('research', this)">Journal / Paper Breakdown</button>
-                <button class="angle-btn" data-angle="explainer" onclick="selectAngle('explainer', this)">Deep-Dive Mechanism Explainer</button>
-                <button class="angle-btn" data-angle="debate" onclick="selectAngle('debate', this)">Balanced Debate / Catalyst Lens</button>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Currency Converter</span></div>
+            <div class="pad">
+              <div class="row2">
+                <div><label for="fxAmt">Amount</label><input type="number" id="fxAmt" value="1000" oninput="convertFx()" /></div>
+                <div><label for="fxFrom">From</label><select id="fxFrom" onchange="convertFx()"></select></div>
               </div>
-            </div>
-
-            <div class="custom-take-row">
-              <label for="personalNoteInput">Optional: Add 1 sentence of your own practical perspective (woven cleanly into the post)</label>
-              <input type="text" id="personalNoteInput" placeholder="e.g., Across DIFC fund and real-asset reviews this quarter, implied equity risk premia and real rates..." oninput="generateDraft()" />
-            </div>
-
-            <div>
-              <textarea id="postEditor" oninput="updateEditorMetrics()" placeholder="Your clean, self-explanatory LinkedIn post draft appears here..."></textarea>
-              <div class="editor-meta">
-                <span id="charCountLabel">0 characters (Ideal: 850 - 1,550)</span>
-                <div class="editor-toggles">
-                  <button class="btn-secondary" style="font-size: 0.71rem; padding: 3px 8px;" onclick="toggleClosingStyle()" id="closingToggleBtn">Closing: Strategic Takeaway</button>
-                  <button class="btn-secondary" style="font-size: 0.71rem; padding: 3px 8px;" onclick="toggleHashtags()">+ Toggle Hashtags</button>
-                </div>
+              <div class="row2">
+                <div><label for="fxTo">To</label><select id="fxTo" onchange="convertFx()"></select></div>
+                <div><span class="mini-label">Result</span><div id="fxOut" style="font-size:1.15rem; font-weight:700;">-</div></div>
               </div>
-            </div>
-
-            <div class="fold-preview">
-              <span class="fold-label">Mobile "See More" Hook Preview (First 210 Characters)</span>
-              <div id="hookPreviewText">Your opening lines appear here...</div>
-            </div>
-
-            <div class="tip-note">
-              <strong>Credibility &amp; Reach Rule:</strong> Zero DOIs, zero RSS timestamps, zero "subscribe" clutter, and zero generic engagement bait. Copy the post, publish on LinkedIn, and paste the publication/portal link in the <strong>first comment</strong>.
-            </div>
-
-            <div class="studio-footer">
-              <button class="btn-primary" onclick="copyPostAndLog()">Copy Post &amp; Log Update</button>
-              <button class="btn-secondary" onclick="saveToJournal()">Save Brief &amp; Post to Archive</button>
             </div>
           </div>
         </div>
       </div>
-    </section>
+      <div class="panel" style="margin-top:14px;">
+        <div class="panel-header"><span class="panel-title">Economic Calendar: UAE, India, US, Euro Area</span></div>
+        <div id="calWidget" style="min-height:460px;"></div>
+      </div>
+      <p class="fine" style="margin-top:10px;">UAE shares are tracked through the US-listed iShares MSCI UAE fund, because DFM, ADX and NSE do not allow their prices in free widgets. Official prices: <a href="https://www.dfm.ae/" target="_blank" rel="noopener">DFM</a>, <a href="https://www.adx.ae/" target="_blank" rel="noopener">ADX</a>, <a href="https://www.nseindia.com/" target="_blank" rel="noopener">NSE</a>. For information only, not investment advice.</p>
+    </div>
+
+    <!-- WRITING DESK -->
+    <div class="view" id="view-write" hidden>
+      <div class="two-col" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">What You Want to Say</span></div>
+          <div class="pad">
+            <div><label for="deskStory">Story</label><select id="deskStory" onchange="deskPickStory()"></select></div>
+            <div><label for="deskFacts">Facts to use (edit freely, or paste the article text)</label><textarea id="deskFacts" rows="5"></textarea></div>
+            <div><label for="deskTake">Your view, in your own words</label><textarea id="deskTake" rows="3" placeholder="Rough notes are fine. What do you agree or disagree with? What will change?"></textarea></div>
+            <div><label for="deskSeen">Something you have seen first-hand (optional)</label><textarea id="deskSeen" rows="2" placeholder="Only real examples, with no confidential details"></textarea></div>
+            <div class="row2">
+              <div><label for="deskStyle">Style</label><select id="deskStyle"><option value="plain">Plain commentary</option><option value="opinion">Clear opinion</option><option value="explain">Simple explainer</option><option value="question">Open question</option></select></div>
+              <div><label for="deskLen">Length</label><select id="deskLen"><option value="90">Short, about 90 words</option><option value="160" selected>Medium, about 160 words</option><option value="260">Long, about 260 words</option></select></div>
+            </div>
+            <details id="deskSetup">
+              <summary style="cursor:pointer; font-size:0.8rem; font-weight:700;">Your writing sample and Gemini key</summary>
+              <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+                <div><label for="deskVoice">Paste two or three things you wrote yourself</label><textarea id="deskVoice" rows="4" onchange="safeStorage.set('desk_voice', this.value)"></textarea></div>
+                <div><label for="deskKey">Gemini API key (optional)</label><input type="password" id="deskKey" autocomplete="off" onchange="saveDeskKey(this.value)" /></div>
+                <p class="fine" style="margin:0;">Both stay in this browser. The key is sent only to Google. Without a key, use Copy Prompt with any AI chat.</p>
+              </div>
+            </details>
+            <div class="btn-row">
+              <button class="btn-primary" id="deskWriteBtn" onclick="deskWrite()">Write Draft</button>
+              <button class="btn-secondary" onclick="deskCopyPrompt()">Copy Prompt</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title-row"><span class="panel-title">Draft</span><span class="fine" id="deskCount" style="margin:0;">0 words</span></div></div>
+            <div class="pad">
+              <textarea id="deskDraft" aria-label="Draft" oninput="deskCheck()" placeholder="Your draft appears here. You can also paste a draft from elsewhere to check it."></textarea>
+              <div><span class="mini-label">Style check</span><ul class="check-list" id="deskChecks"></ul></div>
+              <div class="btn-row">
+                <button class="btn-primary" onclick="deskCopy()">Copy Draft</button>
+                <button class="btn-secondary" onclick="deskTidy()">Tidy Wording</button>
+                <button class="btn-secondary" onclick="deskSave()">Save</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Saved Drafts (<span id="savedCount">0</span>)</span></div>
+            <div class="pad"><div class="journal-list" id="journalList" style="margin:0;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div class="toast" id="toast">Copied to clipboard!</div>
@@ -2181,21 +2235,15 @@
     let currentRegion = "ALL";
     let currentTopic = "ALL";
     let selectedArticle = CURATED_BRIEFINGS[0];
-    let currentAngle = "institutional";
-    let useQuestionClosing = false;
     let studiedIds = new Set(["inst-bii-1"]);
     let bookmarks = [];
     let customFeeds = [];
     let journal = [];
-    let postStats = { count: 0, lastDate: "" };
 
     try { bookmarks = JSON.parse(safeStorage.get("finDashV7_bookmarks", "[]")); } catch (e) { bookmarks = []; }
     try { customFeeds = JSON.parse(safeStorage.get("finDashV7_customFeeds", "[]")); } catch (e) { customFeeds = []; }
     try { journal = JSON.parse(safeStorage.get("finDashV7_journal", "[]")); } catch (e) { journal = []; }
-    try { postStats = JSON.parse(safeStorage.get("finDashV7_stats", '{"count":0,"lastDate":""}')); } catch (e) { postStats = { count: 0, lastDate: "" }; }
 
-
-    const studioMode = new URLSearchParams(window.location.search).get("studio") === "1";
 
     // Drop "upcoming" briefs once their event date has passed
     (function() {
@@ -2203,7 +2251,7 @@
       for (let i = CURATED_BRIEFINGS.length - 1; i >= 0; i--) {
         const b = CURATED_BRIEFINGS[i];
         // needsSource: link does not point to the exact article cited, so keep it off the public page
-        if ((b.eventEnds && b.eventEnds < today) || (b.needsSource && !studioMode)) CURATED_BRIEFINGS.splice(i, 1);
+        if ((b.eventEnds && b.eventEnds < today) || b.needsSource) CURATED_BRIEFINGS.splice(i, 1);
       }
     })();
 
@@ -2216,7 +2264,9 @@
     // Replace generic filler text saved by earlier versions of this page
     function cleanStoredBriefs() {
       historicalVault.forEach(function(item) {
+        item.title = noMarkup(item.title); item.source = noMarkup(item.source); item.link = safeLink(item.link);
         ["summary", "whatHappened"].forEach(function(k) {
+          if (!item.isCurated) item[k] = noMarkup(item[k]);
           if ((item[k] || "").indexOf("Institutional and research coverage highlights:") === 0) item[k] = HEADLINE_ONLY;
         });
       });
@@ -2433,7 +2483,6 @@
     }
 
     function init() {
-      if (studioMode) document.body.classList.add("studio");
       cleanStoredBriefs();
       const now = new Date();
       const todayStr = now.toISOString().split("T")[0];
@@ -2459,18 +2508,17 @@
       }
       applySavedDateOverrides(allArticles);
       updateStreamCounts();
-      updateStatsUI();
       renderCustomFeedsList();
       renderJournal();
       renderFeed();
+      initMarketsAndDesk();
       selectArticleForStudy(newestFirst(allArticles)[0], false);
       refreshAllFeeds(todayStr);
     }
 
     function sanitizeNewsText(rawHtml, titleToStrip) {
       if (!rawHtml) return "";
-      const div = document.createElement("div");
-      div.innerHTML = rawHtml;
+      const div = new DOMParser().parseFromString(rawHtml, "text/html").body;
       div.querySelectorAll("script, style, nav, footer, aside, button, form, table, figure, figcaption").forEach(function(el) {
         el.remove();
       });
@@ -2508,7 +2556,7 @@
         return true;
       });
 
-      return sentences.join(" ").trim();
+      return noMarkup(sentences.join(" ").trim());
     }
 
     function detectDomainProfile(title, body) {
@@ -2530,8 +2578,11 @@
       return bestMatch;
     }
 
+    function noMarkup(t) { return String(t || "").replace(/[<>]/g, ""); }
+    function safeLink(u) { return /^https?:\/\//i.test(u || "") ? String(u).replace(/["'<>\s]/g, encodeURIComponent) : "#"; }
+
     function buildSelfExplanatoryArticle(params) {
-      const cleanTitle = sanitizeNewsText(params.title, "");
+      const cleanTitle = noMarkup(sanitizeNewsText(params.title, "") || params.title);
       const cleanBody = sanitizeNewsText(params.rawSummary, cleanTitle);
       const profile = detectDomainProfile(cleanTitle, cleanBody);
 
@@ -2545,10 +2596,10 @@
         stream: params.stream || "Daily Must-Know",
         title: cleanTitle || params.title,
         summary: factualContext.slice(0, 240) + (factualContext.length > 240 ? "..." : ""),
-        source: params.source,
+        source: noMarkup(params.source),
         region: params.region,
         pillar: profile.pillar,
-        link: params.link,
+        link: safeLink(params.link),
         pubDate: params.pubDate || "Live Feed",
         wikiTopic: profile.wikiTopic,
         whatHappened: factualContext,
@@ -3085,21 +3136,6 @@
       wikiBox.textContent = "";
       document.getElementById("wikiBtn").textContent = "Load Reference Primer (" + (article.wikiTopic || "Concept") + ")";
 
-      if (article.stream === "Institutional & Sovereign") {
-        currentAngle = "institutional";
-      } else if (article.stream === "Research & Journals") {
-        currentAngle = "research";
-      } else if (article.stream === "Big Questions" || article.stream === "Upcoming Catalysts") {
-        currentAngle = "debate";
-      } else {
-        currentAngle = "explainer";
-      }
-      document.querySelectorAll(".angle-btn").forEach(function(b) {
-        b.classList.toggle("active", b.dataset.angle === currentAngle);
-      });
-
-      generateDraft();
-
       if (shouldScroll && window.innerWidth <= 1040) {
         document.getElementById("analysisColumn").scrollIntoView({ behavior: "smooth" });
       }
@@ -3128,200 +3164,462 @@
       btn.textContent = "Primer Ready";
     }
 
-    function selectAngle(angle, btn) {
-      currentAngle = angle;
-      document.querySelectorAll(".angle-btn").forEach(function(b) {
-        b.classList.remove("active");
+    /* ---------- Sections ---------- */
+    let currentView = "news";
+    let widgetsDrawn = {};
+
+    function showView(name) {
+      if (["news", "markets", "write"].indexOf(name) === -1) name = "news";
+      currentView = name;
+      document.querySelectorAll(".view").forEach(function(v) { v.hidden = v.id !== "view-" + name; });
+      document.querySelectorAll(".section-tab").forEach(function(b) { b.classList.toggle("active", b.dataset.view === name); });
+      try { history.replaceState(null, "", "#" + name); } catch (e) {}
+      drawView(name);
+    }
+
+    function drawView(name) {
+      if (name === "markets" && !widgetsDrawn.markets) {
+        widgetsDrawn.markets = true;
+        renderWatchlist();
+        tvWidget("calWidget", "embed-widget-events.js", { width: "100%", height: 460, colorTheme: tvTheme(), isTransparent: false, locale: "en", importanceFilter: "0,1", countryFilter: "ae,in,us,eu" });
+      }
+      if (name === "write") deskStories();
+    }
+
+    /* ---------- Market widgets (TradingView, free embed) ---------- */
+    function tvTheme() { return document.body.classList.contains("dark") ? "dark" : "light"; }
+
+    function tvWidget(id, file, cfg) {
+      const host = document.getElementById(id);
+      host.innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "tradingview-widget-container";
+      const inner = document.createElement("div");
+      inner.className = "tradingview-widget-container__widget";
+      const sc = document.createElement("script");
+      sc.src = "https://s3.tradingview.com/external-embedding/" + file;
+      sc.async = true;
+      sc.text = JSON.stringify(cfg);
+      box.appendChild(inner);
+      box.appendChild(sc);
+      host.appendChild(box);
+    }
+
+    const TICKER_GROUPS = [
+      { name: "India", items: [["BSE:SENSEX", "Sensex"], ["AMEX:INDA", "MSCI India fund"], ["BSE:RELIANCE", "Reliance"], ["BSE:HDFCBANK", "HDFC Bank"], ["BSE:TCS", "TCS"], ["BSE:INFY", "Infosys"], ["BSE:ICICIBANK", "ICICI Bank"], ["BSE:SBIN", "SBI"], ["BSE:ITC", "ITC"], ["BSE:LT", "L&T"]] },
+      { name: "UAE and Gulf", items: [["NASDAQ:UAE", "MSCI UAE fund"], ["AMEX:KSA", "MSCI Saudi fund"], ["FX_IDC:USDAED", "USD/AED"], ["FX_IDC:EURAED", "EUR/AED"], ["FX_IDC:GBPAED", "GBP/AED"]] },
+      { name: "US", items: [["FOREXCOM:SPXUSD", "S&P 500"], ["FOREXCOM:NSXUSD", "Nasdaq 100"], ["FOREXCOM:DJI", "Dow Jones"], ["NASDAQ:AAPL", "Apple"], ["NASDAQ:MSFT", "Microsoft"], ["NASDAQ:NVDA", "Nvidia"], ["NASDAQ:GOOGL", "Alphabet"], ["NASDAQ:AMZN", "Amazon"]] },
+      { name: "Currencies and commodities", items: [["FX_IDC:AEDINR", "AED/INR"], ["FX_IDC:USDINR", "USD/INR"], ["OANDA:XAUUSD", "Gold"], ["OANDA:XAGUSD", "Silver"], ["TVC:UKOIL", "Brent crude"], ["TVC:USOIL", "WTI crude"], ["BITSTAMP:BTCUSD", "Bitcoin"]] }
+    ];
+    const DEFAULT_TICKERS = ["BSE:SENSEX", "BSE:RELIANCE", "BSE:HDFCBANK", "NASDAQ:UAE", "FX_IDC:USDAED", "FOREXCOM:SPXUSD", "FOREXCOM:NSXUSD", "FOREXCOM:DJI", "FX_IDC:AEDINR", "FX_IDC:USDINR", "OANDA:XAUUSD", "TVC:UKOIL"];
+    let myTickers = DEFAULT_TICKERS.slice();
+    try {
+      const saved = JSON.parse(safeStorage.get("desk_tickers", "null"));
+      if (Array.isArray(saved) && saved.length) myTickers = saved.filter(function(t) { return /^[A-Z0-9_]+:[A-Z0-9._!&-]+$/.test(t); });
+    } catch (e) {}
+
+    function tickerLabel(sym) {
+      for (const g of TICKER_GROUPS) for (const it of g.items) if (it[0] === sym) return it[1];
+      return sym.split(":")[1];
+    }
+
+    function renderTape() {
+      tvWidget("tapeWrap", "embed-widget-ticker-tape.js", {
+        symbols: myTickers.map(function(t) { return { proName: t, title: tickerLabel(t) }; }),
+        showSymbolLogo: true, isTransparent: false, displayMode: "adaptive", colorTheme: tvTheme(), locale: "en"
       });
-      btn.classList.add("active");
-      generateDraft();
     }
 
-    function toggleClosingStyle() {
-      useQuestionClosing = !useQuestionClosing;
-      document.getElementById("closingToggleBtn").textContent = useQuestionClosing
-        ? "Closing: Focused Peer Question"
-        : "Closing: Strategic Takeaway";
-      generateDraft();
+    function renderWatchlist() {
+      const used = {};
+      const groups = TICKER_GROUPS.map(function(g) {
+        const syms = g.items.filter(function(it) { return myTickers.indexOf(it[0]) !== -1; });
+        syms.forEach(function(it) { used[it[0]] = true; });
+        return { name: g.name, symbols: syms.map(function(it) { return { name: it[0], displayName: it[1] }; }) };
+      });
+      groups.push({ name: "Added by you", symbols: myTickers.filter(function(t) { return !used[t]; }).map(function(t) { return { name: t, displayName: tickerLabel(t) }; }) });
+      tvWidget("watchWidget", "embed-widget-market-quotes.js", {
+        width: "100%", height: 560, symbolsGroups: groups.filter(function(g) { return g.symbols.length; }),
+        showSymbolLogo: true, isTransparent: false, colorTheme: tvTheme(), locale: "en"
+      });
     }
 
-    function regenerateDraft() {
-      generateDraft();
-      showToast("Draft refreshed from Deep-Dive Brief");
-    }
-
-    function generateDraft() {
-      const art = selectedArticle || CURATED_BRIEFINGS[0];
-      const impacts = art.impacts || [];
-      const personalNote = document.getElementById("personalNoteInput").value.trim();
-      const personalLine = personalNote ? "\n\nPractical observation: " + personalNote : "";
-
-      const closingLine = useQuestionClosing
-        ? "\n\nFor finance leaders and allocators watching this shift—which portfolio or balance-sheet implication is highest on your radar right now?"
-        : "\n\nWhy this matters: " + art.whyImportant;
-
-      let draft = "";
-
-      if (currentAngle === "institutional") {
-        draft = "Institutional perspective from " + art.source + ":\n" +
-          art.title + ".\n\n" +
-          "The capital-allocation signal:\n" +
-          art.mechanism + "\n\n" +
-          "Three implications for portfolios, treasuries & corporate strategy:\n" +
-          impacts.map(function(item) { return "• " + item; }).join("\n") +
-          personalLine +
-          closingLine;
-      } else if (currentAngle === "research") {
-        draft = "Key insight from " + art.source + ":\n" +
-          art.title + ".\n\n" +
-          "The core mechanism:\n" +
-          art.mechanism + "\n\n" +
-          "Three practical implications for finance & investment leaders:\n" +
-          impacts.map(function(item) { return "• " + item; }).join("\n") +
-          personalLine +
-          closingLine;
-      } else if (currentAngle === "debate") {
-        draft = art.title + ".\n\n" +
-          "What is driving this:\n" +
-          art.whatHappened + "\n\n" +
-          "The underlying tension:\n" +
-          art.mechanism + "\n\n" +
-          "Key scenarios & signals to watch:\n" +
-          impacts.map(function(item) { return "• " + item; }).join("\n") +
-          personalLine +
-          closingLine;
-      } else {
-        draft = art.title + ".\n\n" +
-          "Most headlines stop at the surface number. Here is the financial mechanism underneath it:\n\n" +
-          art.mechanism + "\n\n" +
-          "Three second-order ripples worth watching:\n" +
-          impacts.map(function(item) { return "• " + item; }).join("\n") +
-          personalLine +
-          closingLine;
-      }
-
-      document.getElementById("postEditor").value = draft;
-      updateEditorMetrics();
-    }
-
-    function updateEditorMetrics() {
-      const text = document.getElementById("postEditor").value;
-      const len = text.length;
-      const label = document.getElementById("charCountLabel");
-
-      if (len >= 750 && len <= 1650) {
-        label.innerHTML = '<span class="char-good">' + len + ' characters</span> (Substantive, high-retention length)';
-      } else if (len > 1650) {
-        label.innerHTML = '<span class="char-warn">' + len + ' characters</span> (Rich deep-dive; trim ~150 chars if tightening for mobile)';
-      } else {
-        label.textContent = len + " characters (Target: 850 - 1,550)";
-      }
-
-      const preview = text.trim().slice(0, 210);
-      document.getElementById("hookPreviewText").textContent =
-        preview ? preview + (text.trim().length > 210 ? "... see more" : "") : "Your opening lines appear here...";
-    }
-
-    function toggleHashtags() {
-      const editor = document.getElementById("postEditor");
-      const tags = "\n\n" + ((selectedArticle && selectedArticle.hashtags) ? selectedArticle.hashtags : "#Finance #Macroeconomics #InstitutionalInvesting");
-      if (editor.value.indexOf(tags.trim()) !== -1) {
-        editor.value = editor.value.replace(tags, "");
-      } else {
-        editor.value = editor.value.trim() + tags;
-      }
-      updateEditorMetrics();
-    }
-
-    function copyPostAndLog() {
-      const editor = document.getElementById("postEditor");
-      const text = editor.value.trim();
-      if (!text) return;
-
-      const logSuccess = function() {
-        postStats.count += 1;
-        postStats.lastDate = new Date().toLocaleDateString();
-        safeStorage.set("finDashV7_stats", JSON.stringify(postStats));
-        updateStatsUI();
-        showToast("Post copied! Paste into LinkedIn & drop source link in 1st comment.");
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(logSuccess).catch(function() {
-          editor.select();
-          document.execCommand("copy");
-          logSuccess();
+    function renderPicker() {
+      const box = document.getElementById("tickerPicker");
+      box.innerHTML = "";
+      const known = {};
+      const addGroup = function(name, items) {
+        if (!items.length) return;
+        const wrap = document.createElement("div");
+        const lab = document.createElement("span");
+        lab.className = "mini-label";
+        lab.textContent = name;
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        items.forEach(function(it) {
+          known[it[0]] = true;
+          const on = myTickers.indexOf(it[0]) !== -1;
+          const b = document.createElement("button");
+          b.className = "chip" + (on ? " on" : "");
+          b.textContent = it[1];
+          b.title = it[0];
+          b.setAttribute("aria-pressed", on);
+          b.onclick = function() { toggleTicker(it[0]); };
+          chips.appendChild(b);
         });
-      } else {
-        editor.select();
-        document.execCommand("copy");
-        logSuccess();
+        wrap.appendChild(lab);
+        wrap.appendChild(chips);
+        box.appendChild(wrap);
+      };
+      TICKER_GROUPS.forEach(function(g) { addGroup(g.name, g.items); });
+      addGroup("Added by you (tap to remove)", myTickers.filter(function(t) { return !known[t]; }).map(function(t) { return [t, tickerLabel(t)]; }));
+    }
+
+    function tickersChanged() {
+      safeStorage.set("desk_tickers", JSON.stringify(myTickers));
+      renderPicker();
+      renderTape();
+      renderWatchlist();
+    }
+
+    function toggleTicker(sym) {
+      const i = myTickers.indexOf(sym);
+      if (i === -1) myTickers.push(sym);
+      else if (myTickers.length > 1) myTickers.splice(i, 1);
+      else return showToast("Keep at least one ticker");
+      tickersChanged();
+    }
+
+    function addTicker() {
+      const input = document.getElementById("tickerInput");
+      const msg = document.getElementById("tickerMsg");
+      let sym = input.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (/^(DFM|ADX):/.test(sym)) { msg.textContent = "DFM and ADX prices are not available in free widgets. The MSCI UAE fund is the closest substitute."; return; }
+      let note = "";
+      if (/^NSE:/.test(sym)) {
+        if (/NIFTY/.test(sym)) { msg.textContent = "NSE index prices are not available in free widgets. Use Sensex instead."; return; }
+        sym = sym.replace("NSE:", "BSE:");
+        note = " NSE prices are not available in free widgets, so the BSE price is shown.";
+      }
+      if (!/^[A-Z0-9_]+:[A-Z0-9._!&-]+$/.test(sym)) { msg.textContent = "Please use the form EXCHANGE:SYMBOL, for example NASDAQ:TSLA."; return; }
+      if (myTickers.indexOf(sym) === -1) { myTickers.push(sym); tickersChanged(); }
+      input.value = "";
+      msg.textContent = "Added " + sym + "." + note;
+    }
+
+    function resetTickers() { myTickers = DEFAULT_TICKERS.slice(); tickersChanged(); }
+
+    /* ---------- Currency and gold rates ---------- */
+    let fxRates = null;
+    const GRAMS_PER_OUNCE = 31.1034768;
+
+    async function getJson(url) {
+      const ctl = new AbortController();
+      const timer = setTimeout(function() { ctl.abort(); }, 9000);
+      try {
+        const res = await fetch(url, { signal: ctl.signal });
+        return res.ok ? await res.json() : null;
+      } catch (e) { return null; } finally { clearTimeout(timer); }
+    }
+
+    async function loadRates() {
+      const got = await Promise.all([
+        getJson("https://open.er-api.com/v6/latest/USD"),
+        getJson("https://api.gold-api.com/price/XAU"),
+        getJson("https://api.gold-api.com/price/XAG")
+      ]);
+      fxRates = got[0] && got[0].rates ? got[0].rates : null;
+      const gold = got[1] && Number(got[1].price);
+      const silver = got[2] && Number(got[2].price);
+      const n = function(v, d) { return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+      const cards = [];
+      if (fxRates) {
+        cards.push(["AED to INR", "₹" + n(fxRates.INR / fxRates.AED, 2), "1 dirham"]);
+        cards.push(["USD to INR", "₹" + n(fxRates.INR, 2), "1 US dollar"]);
+        cards.push(["EUR to AED", "AED " + n(fxRates.AED / fxRates.EUR, 2), "1 euro"]);
+      }
+      if (gold && fxRates) {
+        const gUsd = gold / GRAMS_PER_OUNCE;
+        cards.push(["Gold 24K, UAE", "AED " + n(gUsd * fxRates.AED, 2), "per gram"]);
+        cards.push(["Gold 22K, UAE", "AED " + n(gUsd * fxRates.AED * 22 / 24, 2), "per gram"]);
+        cards.push(["Gold 24K, India", "₹" + n(gUsd * fxRates.INR * 10, 0), "per 10 grams"]);
+      }
+      if (gold) cards.push(["Gold spot", "$" + n(gold, 2), "per ounce"]);
+      if (silver) cards.push(["Silver spot", "$" + n(silver, 2), "per ounce"]);
+      document.getElementById("snapGrid").innerHTML = cards.map(function(c) {
+        return '<div class="snap-card"><div class="l">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="s">' + c[2] + "</div></div>";
+      }).join("");
+      document.getElementById("snapNote").innerHTML = cards.length
+        ? 'Gold per gram is worked out from the world spot price, before duty, tax and making charges, so shop prices will be higher. Currency rates update daily: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Metals: <a href="https://gold-api.com" target="_blank" rel="noopener">gold-api.com</a>.'
+        : "Currency and gold rates could not be loaded just now. Refresh the page to try again.";
+      if (fxRates) {
+        const list = ["AED", "INR", "USD", "EUR", "GBP", "SAR", "QAR", "KWD", "SGD", "CHF", "JPY"];
+        ["fxFrom", "fxTo"].forEach(function(id, k) {
+          const sel = document.getElementById(id);
+          const keep = sel.value || (k ? "INR" : "AED");
+          sel.innerHTML = list.map(function(c) { return "<option>" + c + "</option>"; }).join("");
+          sel.value = keep;
+        });
+        convertFx();
       }
     }
 
-    function updateStatsUI() {
-      document.getElementById("kpiPosts").textContent = postStats.count;
-      if (postStats.lastDate) {
-        document.getElementById("kpiLastPost").textContent = "Last logged: " + postStats.lastDate;
-      }
-      document.getElementById("savedCount").textContent = journal.length;
+    function convertFx() {
+      if (!fxRates) return;
+      const from = document.getElementById("fxFrom").value, to = document.getElementById("fxTo").value;
+      const v = Number(document.getElementById("fxAmt").value || 0) / fxRates[from] * fxRates[to];
+      document.getElementById("fxOut").textContent = to + " " + v.toLocaleString("en-US", { maximumFractionDigits: 2 });
     }
 
-    function saveToJournal() {
-      const text = document.getElementById("postEditor").value.trim();
-      if (!text || !selectedArticle) return;
-      const activeIso = (selectedArticle.capturedDate && /^\d{4}-\d{2}-\d{2}$/.test(selectedArticle.capturedDate)) ? selectedArticle.capturedDate : new Date().toISOString().split("T")[0];
-      journal.unshift({
-        date: activeIso,
-        isoDate: activeIso,
-        headline: selectedArticle.title,
-        whyImportant: selectedArticle.whyImportant,
-        content: text
+    /* ---------- Writing desk ---------- */
+    const $id = function(id) { return document.getElementById(id); };
+
+    function storyFacts(a) {
+      const body = a.whatHappened && a.whatHappened !== HEADLINE_ONLY ? a.whatHappened : "";
+      return a.title + (body ? "\n\n" + body : "") + "\n\nSource: " + a.source + (a.link && a.link !== "#" ? " (" + a.link + ")" : "");
+    }
+
+    function deskStories(forceId) {
+      const sel = $id("deskStory");
+      const keep = forceId || sel.value;
+      const list = newestFirst(allArticles).slice(0, 60);
+      if (forceId && !list.some(function(a) { return a.id === forceId; })) {
+        const f = allArticles.find(function(a) { return a.id === forceId; });
+        if (f) list.unshift(f);
+      }
+      sel.innerHTML = "";
+      sel.appendChild(new Option("My own topic", ""));
+      list.forEach(function(a) { sel.appendChild(new Option((a.capturedDate || "") + "  " + a.title.slice(0, 95), a.id)); });
+      sel.value = keep || "";
+      if (sel.selectedIndex === -1) sel.value = "";
+    }
+
+    function deskPickStory() {
+      const a = allArticles.find(function(x) { return x.id === $id("deskStory").value; });
+      $id("deskFacts").value = a ? storyFacts(a) : "";
+    }
+
+    function writeAboutSelected() {
+      if (!selectedArticle) return;
+      showView("write");
+      deskStories(selectedArticle.id);
+      deskPickStory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      $id("deskTake").focus();
+    }
+
+    const STYLE_BRIEF = {
+      plain: "Plain commentary: say what happened, then what you make of it.",
+      opinion: "Take a clear position early and give the reason for it. Mention the strongest point against it.",
+      explain: "Explain the idea simply to a smart person outside finance, using one concrete example taken from the facts.",
+      question: "Work through something the writer has not settled, and end on the real open question."
+    };
+
+    function deskPrompt() {
+      const voice = $id("deskVoice").value.trim();
+      const take = $id("deskTake").value.trim();
+      const seen = $id("deskSeen").value.trim();
+      return [
+        "Write a short post for a finance professional to publish under his own name.",
+        "",
+        "FACTS (use only these, and do not add figures, names, quotes or events):",
+        $id("deskFacts").value.trim() || "(none given)",
+        "",
+        "HIS VIEW (this is the point of the post, so keep his meaning and his wording where it works):",
+        take || "(not given. Do not invent an opinion for him. Write only what the facts support and leave the line [add your view here].)",
+        "",
+        "FIRST-HAND EXPERIENCE:",
+        seen || "(none given. Do not claim or hint at any personal experience.)",
+        "",
+        voice ? "HOW HE WRITES (match the rhythm, vocabulary and formality, but do not copy the content):\n" + voice + "\n" : "",
+        "STYLE: " + STYLE_BRIEF[$id("deskStyle").value],
+        "LENGTH: about " + $id("deskLen").value + " words.",
+        "",
+        "HOW TO WRITE IT:",
+        "- Start with the actual point. No teaser line, no 'most people think', no rhetorical question as an opener.",
+        "- Write the way a person talks to a colleague. Vary sentence length. Contractions are fine.",
+        "- Use specific nouns and numbers from the facts instead of general statements.",
+        "- No em dashes, emojis, hashtags, headings, bold text or bullet points.",
+        "- Do not use 'not X but Y' contrasts, groups of three, or a closing line that sums everything up.",
+        "- Avoid these words: delve, landscape, navigate, leverage, robust, crucial, pivotal, unlock, underscore, testament, game-changer, seamless, holistic, realm, tapestry, foster.",
+        "- Stop when the point is made. Return only the post."
+      ].filter(function(l, i, a) { return !(l === "" && a[i - 1] === ""); }).join("\n");
+    }
+
+    function saveDeskKey(v) { safeStorage.set("desk_key", v.trim()); showToast(v.trim() ? "Key saved in this browser" : "Key removed"); }
+
+    function plainDraft() {
+      const lines = $id("deskFacts").value.trim().split(/\n+/).filter(Boolean);
+      const src = (lines.filter(function(l) { return /^Source:/i.test(l); })[0] || "").replace(/\s*\(https?:.*\)$/, "");
+      const body = lines.filter(function(l) { return !/^Source:/i.test(l); });
+      const facts = (body[1] || body[0] || "").split(/(?<=[.!?])\s+/).slice(0, Number($id("deskLen").value) > 200 ? 4 : 2).join(" ");
+      const take = $id("deskTake").value.trim() || "[add your view here]";
+      const seen = $id("deskSeen").value.trim();
+      const style = $id("deskStyle").value;
+      const parts = style === "opinion" ? [take, facts, seen] : [facts, take, seen];
+      if (style === "question") parts.push("[add the question you have not settled]");
+      parts.push(src);
+      return parts.filter(Boolean).join("\n\n");
+    }
+
+    async function deskWrite() {
+      if (!$id("deskFacts").value.trim() && !$id("deskTake").value.trim()) { showToast("Pick a story or add some notes first"); return; }
+      const key = $id("deskKey").value.trim();
+      if (!key) {
+        $id("deskDraft").value = plainDraft();
+        deskCheck();
+        showToast("Outline built from your notes. Add a Gemini key or use Copy Prompt for a full draft.");
+        return;
+      }
+      const btn = $id("deskWriteBtn");
+      btn.disabled = true;
+      btn.textContent = "Writing...";
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: deskPrompt() }] }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || "Error " + res.status);
+        const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+        const text = parts.filter(function(p) { return !p.thought; }).map(function(p) { return p.text || ""; }).join("").trim();
+        if (!text) throw new Error("Gemini returned an empty reply");
+        $id("deskDraft").value = text;
+        deskCheck();
+      } catch (e) {
+        showToast("Gemini could not write this: " + String(e.message).slice(0, 110));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Write Draft";
+      }
+    }
+
+    function copyText(text, msg) {
+      const fallback = function() {
+        const t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        document.execCommand("copy"); t.remove(); showToast(msg);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function() { showToast(msg); }).catch(fallback);
+      else fallback();
+    }
+
+    function deskCopyPrompt() { copyText(deskPrompt(), "Prompt copied. Paste it into Gemini, Claude or ChatGPT."); }
+
+    function deskCopy() {
+      const t = $id("deskDraft").value.trim();
+      if (!t) return showToast("Nothing to copy yet");
+      if (/\[add /i.test(t)) return showToast("Fill in the lines in [brackets] first");
+      copyText(t, "Draft copied");
+    }
+
+    const STOCK = {
+      "delve into": "look at", "delves into": "looks at", "leverage": "use", "leveraging": "using", "leverages": "uses", "robust": "strong",
+      "crucial": "important", "pivotal": "important", "underscores": "shows", "underscore": "show", "utilize": "use", "utilise": "use",
+      "seamless": "smooth", "seamlessly": "smoothly", "holistic": "full", "in order to": "to", "game-changer": "big change",
+      "navigate the": "deal with the", "navigating the": "dealing with the", "a testament to": "proof of", "moreover,": "also,", "furthermore,": "also,"
+    };
+    const FLAG_ONLY = ["landscape", "unlock", "realm", "tapestry", "foster", "ever-evolving", "fast-paced", "at the end of the day", "it's worth noting", "in today's", "let that sink in", "here's the thing", "deep dive", "paradigm", "synergy"];
+
+    function esc(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    // "leverage" is a real finance term, so leave it alone next to these words
+    const LEVERAGE_OK = /(financial|operating|high|low|debt|net|gross|excess|portfolio|fund|bank)[\s-]+leverage|leverage\s+(ratio|limit|cap|exposure)/i;
+
+    function deskCheck() {
+      const t = $id("deskDraft").value;
+      const words = (t.match(/\S+/g) || []).length;
+      $id("deskCount").textContent = words + " words";
+      const out = [];
+      const low = t.toLowerCase().replace(/’/g, "'");
+      if (words) {
+        const dashes = (t.match(/—/g) || []).length;
+        if (dashes) out.push("Remove " + dashes + " long dash" + (dashes > 1 ? "es" : "") + ". Tidy Wording does this.");
+        const hits = Object.keys(STOCK).concat(FLAG_ONLY).filter(function(w) {
+          if (w === "leverage" && LEVERAGE_OK.test(t)) return false;
+          return new RegExp("(^|[^a-z])" + esc(w) + "($|[^a-z])").test(low);
+        });
+        if (hits.length) out.push("Stock wording: " + hits.slice(0, 6).join(", ") + ".");
+        if (/\b(is|are|was|isn't|aren't|not)\b[^.!?\n]{0,60}\bnot (just|only|merely)\b|\bnot (just|only|merely)\b[^.!?\n]{2,80}\b(but|it's|it is)\b/i.test(t)) out.push("Has a 'not just X, but Y' line. Say the second half directly.");
+        const sents = t.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map(function(x) { return (x.match(/\S+/g) || []).length; }).filter(function(x) { return x > 2; });
+        if (sents.length > 4) {
+          const avg = sents.reduce(function(a, b) { return a + b; }, 0) / sents.length;
+          const sd = Math.sqrt(sents.reduce(function(a, b) { return a + Math.pow(b - avg, 2); }, 0) / sents.length);
+          if (sd < 4) out.push("Sentences are all about the same length. Shorten one or join two.");
+          if (avg > 26) out.push("Sentences are long, about " + Math.round(avg) + " words each.");
+        }
+        if ((t.match(/^\s*[•\-*]\s/gm) || []).length > 2) out.push("Reads like a slide. Turn the bullets into sentences.");
+        if ((t.match(/#\w+/g) || []).length > 3) out.push("Too many hashtags.");
+        if (/[\u{1F300}-\u{1FAFF}\u2705\u{1F680}]/u.test(t)) out.push("Remove the emojis.");
+        if (/\[add /i.test(t)) out.push("Fill in the lines in [brackets].");
+        if (!$id("deskTake").value.trim() && !/\b(I|my|we|our)\b/.test(t)) out.push("Your own view is missing. That is what makes it sound like you.");
+      }
+      const ul = $id("deskChecks");
+      ul.innerHTML = "";
+      (out.length ? out : [words ? "Nothing stands out. Read it aloud once before you use it." : "Write or paste a draft to check it."]).forEach(function(m) {
+        const li = document.createElement("li");
+        li.textContent = m;
+        if (!out.length) li.className = "ok";
+        ul.appendChild(li);
       });
-      safeStorage.set("finDashV7_journal", JSON.stringify(journal.slice(0, 50)));
-      updateStatsUI();
+    }
+
+    function deskTidy() {
+      let t = $id("deskDraft").value;
+      t = t.replace(/(\d)\s*—\s*(\d)/g, "$1 to $2").replace(/\s*—\s*/g, ", ").replace(/\*\*(.+?)\*\*/g, "$1");
+      const keepLeverage = LEVERAGE_OK.test(t);
+      Object.keys(STOCK).forEach(function(w) {
+        if (keepLeverage && /^leverag/.test(w)) return;
+        t = t.replace(new RegExp("\\b" + esc(w) + (/\W$/.test(w) ? "" : "\\b"), "gi"), function(m) {
+          return m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? STOCK[w][0].toUpperCase() + STOCK[w].slice(1) : STOCK[w];
+        });
+      });
+      $id("deskDraft").value = t;
+      deskCheck();
+    }
+
+    function deskSave() {
+      const text = $id("deskDraft").value.trim();
+      if (!text) return showToast("Nothing to save yet");
+      const today = new Date().toISOString().split("T")[0];
+      journal.unshift({ date: today, isoDate: today, headline: text.split("\n")[0].slice(0, 90), content: text });
+      journal = journal.slice(0, 50);
+      safeStorage.set("finDashV7_journal", JSON.stringify(journal));
       renderJournal();
-      showToast("Saved brief & post to Archive!");
+      showToast("Draft saved on this device");
     }
 
     function renderJournal() {
-      const list = document.getElementById("journalList");
-      if (journal.length === 0) {
-        list.innerHTML = '<div style="color: var(--text-soft); font-size: 0.8rem;">No saved briefs yet. Click "Save Brief &amp; Post to Archive" to build your personal finance knowledge library.</div>';
-        return;
-      }
-      list.innerHTML = journal.map(function(item, i) {
-        const jDateVal = (item.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(item.isoDate)) ? item.isoDate : "";
-        return (
-          '<div class="journal-item">' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">' +
-              '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
-                '<input type="date" value="' + jDateVal + '" onchange="updateJournalItemDate(' + i + ', this.value)" title="Edit saved draft date" style="padding:2px 6px; font-size:0.72rem; border-radius:5px;" />' +
-                '<strong>' + item.headline + '</strong>' +
-              '</div>' +
-              '<button class="btn-secondary" style="padding:2px 7px; font-size:0.7rem;" onclick="loadJournalItem(' + i + ')">Load</button>' +
-            '</div>' +
-            '<div style="color: var(--text-muted); font-size: 0.78rem;">' + (item.whyImportant || item.content.slice(0, 180)) + '</div>' +
-          '</div>'
-        );
-      }).join("");
+      $id("savedCount").textContent = journal.length;
+      const list = $id("journalList");
+      list.innerHTML = "";
+      if (!journal.length) { list.textContent = "No saved drafts yet."; return; }
+      journal.forEach(function(item, i) {
+        const row = document.createElement("div");
+        row.className = "journal-item";
+        const h = document.createElement("div");
+        h.textContent = (item.date || "") + "  " + (item.headline || "");
+        h.style.marginBottom = "6px";
+        const open = document.createElement("button");
+        open.className = "btn-secondary"; open.textContent = "Open"; open.style.cssText = "padding:3px 10px;font-size:0.72rem;margin-right:6px;";
+        open.onclick = function() { $id("deskDraft").value = item.content; deskCheck(); };
+        const del = document.createElement("button");
+        del.className = "btn-secondary"; del.textContent = "Delete"; del.style.cssText = "padding:3px 10px;font-size:0.72rem;";
+        del.onclick = function() { journal.splice(i, 1); safeStorage.set("finDashV7_journal", JSON.stringify(journal)); renderJournal(); };
+        row.append(h, open, del);
+        list.appendChild(row);
+      });
     }
 
-    function updateJournalItemDate(idx, newDate) {
-      if (!journal[idx] || !newDate) return;
-      journal[idx].date = newDate;
-      journal[idx].isoDate = newDate;
-      safeStorage.set("finDashV7_journal", JSON.stringify(journal));
-      renderJournal();
-      showToast("Saved draft date updated to " + newDate);
-    }
-
-    function loadJournalItem(idx) {
-      const item = journal[idx];
-      if (!item) return;
-      document.getElementById("postEditor").value = item.content;
-      updateEditorMetrics();
-      toggleDrawer("journalDrawer");
+    function initMarketsAndDesk() {
+      renderTape();
+      renderPicker();
+      loadRates();
+      setInterval(loadRates, 15 * 60 * 1000);
+      $id("deskVoice").value = safeStorage.get("desk_voice", "") || "";
+      $id("deskKey").value = safeStorage.get("desk_key", "") || "";
+      deskCheck();
+      showView((window.location.hash || "#news").slice(1));
     }
 
     function addCustomFeed() {
@@ -3369,6 +3667,7 @@
       const isDark = document.body.classList.contains("dark");
       safeStorage.set("finDashV7_theme", isDark ? "dark" : "light");
       document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
+      renderTape(); widgetsDrawn = {}; drawView(currentView);
     }
 
     function showToast(msg) {
