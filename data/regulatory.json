@@ -1,0 +1,766 @@
+{
+ "updated": "2026-12-23T04:13+00:00",
+ "feeds": {
+  "DFSA news": "failed: HTTPError HTTP Error 429: Too Many Requests",
+  "VARA news": 15,
+  "CBUAE news": 38,
+  "UAE Tax news": "failed: HTTPError HTTP Error 429: Too Many Requests",
+  "SEBI official": 30,
+  "RBI official": 10,
+  "RBI official (press)": 1
+ },
+ "items": [
+  {
+   "reg": "VARA",
+   "title": "WhiteBIT secures VARA licence for crypto exchange services in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPclRITUo2bG9yUlpTZTJfRFNrSS1LZjZ5NFFoUFNqZGk2dGpLcFlFNXpVTFNXak44clFyaTJzbE1IWERnd3QzM0VqT05KMWpiaTZaUlB3TjFnMEN6ZHotd1p2bE05dFVMbTJUTGluS1dOVnRfTDN1MnRLUVBrQ294X1MzZVhLUVN1emlFYm1vYWZEX0RIOTNXSEo4cWRPT3FROGRWQVVuVmNiQkNnX3AwT1BFOTk1QkU?oc=5",
+   "date": "2026-12-22",
+   "source": "The Paypers",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in Third Finance and Central Bank Deputies Meeting of BRICS",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVWhpQ2tfdkhmWmROTUVUaXZmUndKNGJZSGs2bVpoVE5zVWlwYXRueW1BczlIeVVrUjNOcGszU0p1aVF3NGVyTm02Vm1CUXJ1SXFiR1ZBNWNMM1hKY2EzQk95SUJJUHU2dV9GZldMa2pHZms3QUZlUk1iVmhaY1VRYS14c2dJY1FVUldTankycDg?oc=5",
+   "date": "2026-12-22",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "National Bank of Kazakhstan joins Jisr Platform for central bank digital currencies",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYkZRNERpLXNncF9GSnRmY1htMnk0czFwWWtLVXNENFBLZzd1WUpDTDZOcUdEZTNMWHMyaFpxSi1SR011VHBBQUlpa05FQk1MWXNmSXA3ckNlTnlBN3NJcFRxN21GaDl4QjJaQ25TaXFHUGNXckthRUNvbWhvdE1nUnVScDhjZFdtdG5KREVQZw?oc=5",
+   "date": "2026-12-22",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "SEBI",
+   "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+   "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
+   "date": "2026-12-22",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13803&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13802&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13801&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13799&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Local Area Banks - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13798&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Payments Banks - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13797&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Small Finance Banks - Governance) Second Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13796&Mode=0",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "RBI Issues Amendment Directions harmonising and consolidating Control Functions",
+   "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64236",
+   "date": "2026-12-22",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "VARA",
+   "title": "WhiteBIT Secures VARA Licence for Dubai Expansion as UAE Crypto Market Surges",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdjJCbUtTZnJKUXk5c2Y2RlhDVDVEMko3LTJ6bHZveU1Hc20yWVpIRzRnbXkyemhPTXVyOWI1Sm9oa1lmZEptVENVcWFDbWZQaVJTc0pzcjVnNEJIaFV4Tmtoc1NMdkR6azItNS13b1ZqcHZidGVTQ09kZ0xycFhWSFdaR3ctSi1mOFlxYjEwczF2UENYd19GZWo5cWlzZFl0ZGRwem5GWElfQmdyVVkyU2p4RQ?oc=5",
+   "date": "2026-12-21",
+   "source": "FF News",
+   "official": false
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
+   "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
+   "date": "2026-12-21",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "VARA",
+   "title": "Crypto Exchange WhiteBIT Acquires VARA Licence to Offer Exchange Services in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOQTY5YUo2ZFlOUmZWLVBtZHpzNEx6S0RYZkY3MjdZZHA2NGJJaTVpeUpqal9yNXNjVElZOEVTSlB0SEZwbnFXVlFOS0dJZ1hkbjNWT0ptOTBGcFdHdVAwLVBpbWVidnptVnNQSUhHZFNYZ2V0dHhIOE9VNHRTU1B4TnUxVG9oc3B1ZmJ1UmRSd1BuN0VxZTU2Uy1TZU1vRDB5ZlVyNnYzendVdlVySVBJRTZtY1BsLXJlSWYtTUNydncxWkYxaW85YkVtVjB0NGwxa1ZPNjNVSUJwVVBJSGxfbE1XMS1RaklIaXJkb1o2THlZVERI?oc=5",
+   "date": "2026-12-18",
+   "source": "Business Insider",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget Secures Full Licence From Dubai's VARA to Build an Innovation Hub for MENA",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPYzNBN1AtZHM2azNJZTEyY2dJWFZiNkhTdDV3d0wyNERvZDFvNlpvSlVfYWtLdGdVSjY1N2QwQW9qYVo4WlFQRDZrcU5VLV9MSnA4V25EekNQdEJpVnlsRm85SVhaLTdPWFIwWlB0UDc1Zk01dkdlV1Zjb0lvSUNzMjRKTW9xVDljNGotYmlIUXdHakhlY0ViVWV0UFBuMHdCRHNCN01CMFpwVzlaellQd25kR0wwSnJHRkl4VkpOaURXeFY5ZFFERzlhXzhCWFB3a1IyV2FITnNWYkJuVDZscVpTNzRMbExmand2b3BJeHBfVTA?oc=5",
+   "date": "2026-12-18",
+   "source": "Business Insider",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget Secures Full VARA Licence, Plans 5x Leverage for UAE Traders",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOXdmN0tKT3FmSHFQSmd4c2doMDRmT1A4MGJLSGhWNWFoWmloWXFtNU1kS295VFYyM3p1M0dZOEVmdzEyNVR1THBGaTBLTWNVNktfOTgzS0ZHa2FHajhFbFoteExUSUlON2gyQ29nUWJsMW54Uk56WW55ODhGOXF6SXhCS0ZVbzlKT3ZKdDhuRmV3cndPUngzMlc3X25RYzFQM1NuQ0xiMkRQTW1QWENNbjc5dFppaG1vMWk5UUlTemJ1QURNcEZIbFgydjg?oc=5",
+   "date": "2026-12-18",
+   "source": "TradingView",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget Secures Full Dubai VARA License, Unlocking Spot and 5x Leveraged Trading Across the UAE",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1fTEFtY3kySGhQMUdfOGU0Y0NQUGNSWVJMSnp1T3NKUUZvNm5MbllubGJOWnF0NFAyTGNkRENGZ2pMREhpNnZ1Q1Vpbk9heGhBRmRnRnRiRjI5OUhPU2JWZVQ2RnBqYnhmV1NSXzAyM1ViZlBzdXc?oc=5",
+   "date": "2026-12-18",
+   "source": "BigGo Finance",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget reportedly secured a Dubai VASP license, but VARA’s public register still shows only in-principle approval.",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQTl3c3lrOXRJX3p3bGdUU2FYRXQ3NjhVdlVJSkFaUUxYM1E2ang0b2xhVi04Z0NwVEFkTkhNSHk1UVYyWDlWQ3pwcEhzWG82Mlh5TE1GZmotbmhJU2Zva090S1AtblpNMWVsWjMyT2tyLWk3QjN5VHJjbkUwTEI3ekJsRWZqZGtZbFZoQg?oc=5",
+   "date": "2026-12-18",
+   "source": "Pluang",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget announces VASP licence from VARA, Dubai's virtual assets regulator",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMzBqQWtPX0R5U2k4cFN6WkRqVjkyVU90elhBaWVXTUF1Rm9QUUNRdnhJVlo2blJ3QVFPMjV2ajdQM1BoRVNQVnlQTmJ5MnZoczBGWUFoV2NaZVdIR05QeERrLTBUb2gxaHlaUjdTVDRMbHMycm5LbmpfdFpWRjdVRQ?oc=5",
+   "date": "2026-12-18",
+   "source": "Criptonizando",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Bitget Secures Full VARA License to Expand Regulated UAE Operations",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTnJmNUM1eHl6c29LTnVEb213c1hMUXo3VVV1MGdlcHB6M2xzQWdRQm5nSHAzOGJSMm1DMGhFT212TUpfUU5OR1BOYjBPTk1YZlpVT2FBaHZoeFVvU01lZHJKNzRxSU5xVHdpZjNaMy1PaGI1SmNXbVdNR2hxbmtKQlU3QzZ5RGhDTzFHaThYR0VRamZOQUxkZmxNa1pPaUhKbkI5d1hkWTlVQQ?oc=5",
+   "date": "2026-12-18",
+   "source": "The Crypto Times",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in 21st Annual High-Level Meeting on Financial Stability and Regulatory and Supervisory Priorities in Rabat",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOZHIzRUxuS1NocGhhSVlpQzJCclZQaF8xTmJ1R1A2bmh2SmVNS2h4bWFnZDBRdEYzQXFYM2J4dG0wYVhZeWh0cGhRR2QtZk43M2lwTFRxSXZpNzRwZm9LM0d3ZkZpa09LYUlRZDBhdi04SE5sMWJ4VUVLQnYwZHBiN25RM01hUnVsanE4Ynp4SW96X3h6UFVwQjF3TVQtbDJyQXFJWXd5dXNmTjRfNC1PYzFfcjF3ZlF4OTN4SzVOa3hVSG95cjhscUxkZ3FYT3BZVjZXRWhPTml2QnlrSkNJRjd1M29PRWE4VEU2LWtfNXgzZm9iRkx5NW5KWUtwMkE?oc=5",
+   "date": "2026-12-18",
+   "source": "https://www.indiagazette.com/",
+   "official": false
+  },
+  {
+   "reg": "SEBI",
+   "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-35-of-2015-sebi-v-prakash-fotran-softech-ltd-and-anr-_106403.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 58 of 2016 - SEBI v. Prakash Ceramics Limited & Anr.",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-58-of-2016-sebi-v-prakash-ceramics-limited-and-anr-_106390.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Settlement order in the matter of Suumaya Industries Limited",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-suumaya-industries-limited_106376.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7202 of 2026 filed by V KAMATCHISUNDARAM",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7202-of-2026-filed-by-v-kamatchisundaram_106374.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7200 & 7201 of 2026 filed by Haribhajan Meena",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7200-and-7201-of-2026-filed-by-haribhajan-meena_106373.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7199 of 2026 filed by MANOJ JAIN",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7199-of-2026-filed-by-manoj-jain_106372.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7198 of 2026 filed by Sanjaykumar Laxmanbhai Prajapati",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7198-of-2026-filed-by-sanjaykumar-laxmanbhai-prajapati_106371.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7197 of 2026 filed by Sanjaykumar Laxmanbhai Prajapati",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7197-of-2026-filed-by-sanjaykumar-laxmanbhai-prajapati_106369.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7196 of 2026 filed by Pulkit Prashant",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7196-of-2026-filed-by-pulkit-prashant_106367.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7190 of 2026 filed by Praveen Kumar Jain",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7190-of-2026-filed-by-praveen-kumar-jain_106363.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Common Advertisement Code for Specified SEBI Regulated Entities",
+   "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7193 of 2026 filed by Navnii Shenoy",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7193-of-2026-filed-by-navnii-shenoy_106197.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7192 of 2026 filed by Krishna Kumar Singh",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7192-of-2026-filed-by-krishna-kumar-singh_106195.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7191 of 2026 filed by Sawai Ram",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7191-of-2026-filed-by-sawai-ram_106194.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Appeal No. 7194 & 7195 of 2026 filed by Vinod Kumar Jain",
+   "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7194-and-7195-of-2026-filed-by-vinod-kumar-jain_106192.html",
+   "date": "2026-12-18",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE joins Arab Banking Supervision meeting in Morocco",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9HdFNsVWxOVDlXQlM1cmtHVzY5QlVFVWVQemNuQjUtN19iTy1rT2M1a2xCYzBaYVVzN2lRZ0Q4NHFyZGx3em5jM3Y2b0ZZY2xmNEZweFlKbUZPNVUz?oc=5",
+   "date": "2026-12-17",
+   "source": "Sharjah24",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE strengthens financial market infrastructure strategy",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOLXRNYmNZenRSY2lvUXctV1hhTVhDdjFncTJRUlZqb0hpc2hBcU9HdURtQS1GMURVTThOc0tjWkpGVDdmVGRrMUI1OTlYUVNPUjZQUTF0c3JUSFJsRUFmTGtCZUhwZGhCTjhzU0lQQ2FIeGRHa1lZYzZNWEs0UEJsSFBFOG95aVRCWHYwQTk3cTUzNlpxT0pMdkdQaGJiQ2k2MXlXX09MbFNjd25GbVlLdjF6aE5fTFl3LVpOaEtB?oc=5",
+   "date": "2026-12-17",
+   "source": "Zawya",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE signs agreement to implement next-generation Real-Time Gross Settlement system",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQ0xWUnRwN1BMQnI4WE55THFidG5YTmhnd1R2MTZaMHU0WkJsbU84M3l1bUF3NEJmV2JaU04xQ2xodGFneVlwbDVBSHk1TFNRSl9tVndQeVRvdTUyNVVrWnVYUU1oQ1Z1bWgyY2hqWHhBREZ3M0VyeWdqZU5GS1RiOGZmd1JOWGx5ajlzeUVR?oc=5",
+   "date": "2026-12-17",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in 47th meeting of Arab Committee on Banking Supervision in Rabat",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRzVPNUdjR1dIMG1XbkROMzFzYU4tVzMxWU1NN2ZPdnJOYldOel9vU1M1NjhsenVwbDdjVENibTNNVy1PY1JiUzVucXJld0tIbjBDRk9oQm9IazItMmpxdERYY2xTT2xUSmxFcWNkY0ZhWmhfaktIbm5VUlZhNWtpaUVEMUJUQUVwRkUzUQ?oc=5",
+   "date": "2026-12-17",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Fuze Finance secures regulatory approvals from CBUAE, DFSA",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZWd0RTBXc1k2Vi1hNGhJdTFveEo0alFxa0JzdzNhekk5Mzh4MXEtMm03cEFjUzkzb0o3cEYxWEZaYUpTRERldG5wYlpLaXV4bUJhaVY1Y0x4U2R3NkQ1MHhCUHNoTFVKR01COUhUcU16aEVBX1ZFakVGR3cxS0U4bVlSWk9KeGx2WjZTMQ?oc=5",
+   "date": "2026-12-17",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "SEBI",
+   "title": "Order in respect of Vijay Chemical Industries India P Ltd issued under RC-3747 of 2021 drawn against Chromatic India Ltd",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/order-in-respect-of-vijay-chemical-industries-india-p-ltd-issued-under-rc-3747-of-2021-drawn-against-chromatic-india-ltd_106357.html",
+   "date": "2026-12-17",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "SEBI",
+   "title": "Order in respect of Gharda Chemicals Ltd issued under RC-3747 of 2021 drawn against Chromatic India Ltd",
+   "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/order-in-respect-of-gharda-chemicals-ltd-issued-under-rc-3747-of-2021-drawn-against-chromatic-india-ltd_106356.html",
+   "date": "2026-12-17",
+   "source": "SEBI",
+   "official": true
+  },
+  {
+   "reg": "VARA",
+   "title": "Sajjad Rehman appointed MD of Pakistan Virtual Assets Regulatory Authority",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQM3pUNVRGTjNIZDkzbC11d3Y3TEJVZlhYTDhDMzUxbmxBcy1wT3hCQ2dRT3B4dVl5TVEtcHFEa2NJakppR2ZtTTVjLWNwajVTMkdjZ3hkeDNXN1llZHJpUFdLTE4tUTBVeVNhVk5GMmE5aDZoZV8zZDYycHQ4Skk2eWFNMzNQM2tkQS1yZUtXZ0RWRFN1R3pObFNfTmZSVDVUTHE5VnZaYU9Gd0U5SEJ2c2pHVzVQemxub1FyQ1VlQQ?oc=5",
+   "date": "2026-12-16",
+   "source": "Geo News",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE bank deposits above Dh20 million drove 77% of 2026 deposit growth, CBUAE data shows",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONTNnZmhCLWwtYTZwb1dsUHIyZFFmS0tqZnhXRGoyM0NSdWNDSmtMQVJEbUNSOEhwS2wwc0xBZ3R4RnlmRmFUb1p1dG8zQWp3WHpVZ21XZ2hLZEREN2NsNHRKRVRia3U2eF9QM0x5SHMzSldLMENkMGVXZEJJRHRGVFRVcllJT0dqZ1UyM1oybHFlV2k5SWNlN3BXMlFOX1ctR1NfUkQxRjM5NlpkdTVVSTAwRDhlcmhtZE5CQnhSQdIB2gFBVV95cUxPTUlPVXZ4N1dldkhzV09RLU1ReWRjZEJxT0IwdGpGWjcxT2wxREJlRXJyNDJGQjNxZWU2V2l4QVhZNjJham1wTm9HRGRIT0N4eDl3UEoxYlVveWFzYkc3NFo3OE56LTlUTVZHenZQN1ViUDNMZG02SVJpblVwTWNmQ01TTXUxaE9yNkZYalBVN1VOSXU1a0I2QnFaWWxlNnBWQlNSc2p6UllnTU85SmluTURpdy0xbHY1TVY5UjZKbzltQm9nVVlwVzZYb0hlMnNFZFFhSG1VV0E5UQ?oc=5",
+   "date": "2026-12-16",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE Asks Financial Firms to Start PQC Assessments Now",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9qSk1Sei1BM0UyTy1fQ3FmSy1DYVhEZTBlM0tISWMtdXR1QW90eC1naFI0cC1jN3BxNGNXUEVmeDZ0TlZPZ0NDN01jWk11YkhvZXlUU3pkRTMwOGFEOGNkWW5WU2Uwc3kxYV8tbkdUc0JjZmVM?oc=5",
+   "date": "2026-12-12",
+   "source": "PostQuantum.com",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Central Bank Of The UAE & Council Assess Risks, Start Crypto Asset Inventory",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5zVkxJTi1TTkNRQ3pnUXFFWXdVN3JrUlF0U1hac2d4UVhpdWJZcHdJLWo2QjdDeW9rZnEta2xFZ2V4ZVBUU3pkR2c1U2RaWVBfZmVjLXZYUEpNMEpHM2NDcjZNNm5vUnU5Tm9aTG9YdW5BWW5SMjhQQnJKTkFCQQ?oc=5",
+   "date": "2026-12-11",
+   "source": "Quantum Zeitgeist",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE, UAE Cyber Security Council strengthen financial sector readiness for post-quantum cryptography",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbDFRR0RxYzhvWTduV2g0R2tGWUN6N3J0RkYxUUpDN3hkQ2c2VTVTMlNlYnF4TTN4X2M2ZXQxSVlKWXFyYm5MNG1iNHYzTFZzS2gzNnFTU3MxLUwwRmFtTmxiQ05zMEM2MGIxNGdkOWVCazJnVEl0NFdmT3E0THdWWFd6NUpIUHNI?oc=5",
+   "date": "2026-12-11",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Fujairah Crown Prince receives Central Bank Governor, reviews efforts to boost Emiratisation | Emirates News Agency",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOdVRYZXhvUGpxaG42OU5yY241bXZsU1dmLWJzZEZabjdUTnJINmVEcmd1cDVuNzRtRHdQdEdqM0RMYTBrU3hyQU5WdHBMTWZ5WlJmVVNuVzdKMUNHVDVJRlRmZjNLcEZOS0ljNXJpRk1yOThCWVlsRGNYMUtrV3ZndmpaSDRZeUp2?oc=5",
+   "date": "2026-12-11",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in 49th Meeting of Islamic Financial Services Board Council in Bahrain",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZlpRZGFZbmo2cGRfeU5JNXgyTldVMFh6RjB6WlpfdnZ5dDlpMzhYTDluZm5Yb1YzNllWVk1oWVN1eDhVb3kzSFpaaDNrQjE0XzZvd2s3RTgycUpkQWxTelhqNkRKTEQyRUtua1ZkeXo0MEloMXk0eDFEOGdQWjliQ21MUDB5Wm1pbzFNWmFSS2ZDRUc1U0JFTlU2UFBNODJKM0tPenJ4eE5lRnVWWG1Sbk5rZ0tqUGJUbzU0SDhlTnl0TXVtanc?oc=5",
+   "date": "2026-12-10",
+   "source": "برق الإمارات",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE raises Base Rate by 25 basis points | Emirates News Agency",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4xSG92MWVmT2ZBN1gweHJONy1talJxWU1heWJpOU1weGVaN0FfSERmUXhsZFVDUTFodmx6aDNJVXh6MFhKS3VjUzEwdlRyeXdCVTJScXF5cV9QVVpwbi12TUhNRmltMjFjN1p0dFllZGM1MmNRMkUzVVpjeWdiTUE?oc=5",
+   "date": "2026-12-09",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank Raises Interest Rates to 4.15% Following Fed Decision",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFY0NmhPemc0QXFxdkxKNzMtWDNrRXFvNEZKUUV3Rm5EUEZqSVRTaDJtcHRVdGF0ckpReHc3bXdaa2RpaWpBRkRRZGpCNTA5QTlidTBXSWloNmd5QXBGVC1RMi15OVJWUDNVSWtrUDNoLXdRN3JHWllQZ0NBSGVPWTlteUxQNkhyZmJ6VVdPQmYzM1BWQklBTng1dHJIdU1vTFBj?oc=5",
+   "date": "2026-12-09",
+   "source": "Markets.com",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Kraken Starts UAE Operations Amid Recent VARA Approvals for Bybit and CFI",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWVBkQlIwT2g2aXVuLVg2S0JFbVRyLUpWMEhwQ1pxWEM5WGx4MUNXQi1KN3hyMktfQkJfeGdpMTFGbHc1bFBGTGxtQWs4dUtiMFZDODVDT0xGengxd21Hc2QtTVNnMElPUHJtNWdEdlpTbGZtZ1VnbTU2MWlBeHJrd2pxZzhjTVh6VHJwdlU2ODhVOWU5S0NKYm13LTk1LVppc05jQ1RSbEhxWEVkTFNxNDhzR1ZqejBjc2J5cWxfRVdrci1WUG5oVnJlUkpUTks4ZktnMS1B?oc=5",
+   "date": "2026-12-08",
+   "source": "TradingView",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE Board reviews digital transformation, international financial connectivity projects, efforts to strengthen national capabilities to combat financial crime",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSTN6STRvRzdiY2Z2UEZJVlRMWVZGd0dxZXFyMTVSOFo0TWhDNkh0aWN0Z1EzNDY5Si1acnZrWjhpTllTaTl4X2F5Yll5bFVwVFhKQkxwV2QzanZHQ3VYODVfa0FwRy1Ld1VoUjhvMFRWNlpmRGROa3JZbUFPanB3WTdSM21TMDQ?oc=5",
+   "date": "2026-12-08",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Caladan Receives In-Principle Approval from VARA",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UOVV5NmMyc3dSc0dQQWhSTlo1S182cUlCRjl3RklBN2NZSm1IT2lQaHltZ2d3MC1HalZ4TW56Wm1SUG9iVXBSNHhoaEV1enBlMzgtT3hmWXM?oc=5",
+   "date": "2026-12-07",
+   "source": "Webull",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Who pays when a UAE bank delays your foreign transfer? CBUAE standards clarify",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPS25iQUtrR3kxUGlaNHVlSEM5S0cxSHZkVV9Pd19xX01DV1ZGRmJfWkx3S0RvWXJ5NHRsSGtXeE13RmhsTHJQZ1B6NTdFbFRrWUpDUHlWdjB0ZGJpc2pGMmdiQlM1bVk3ckhQY09mcEdvMzVId3hJdFAySUJvTHZlNHBiMnFLYmQwNWRmYjBUTnBobEFuOXJBZ1J4enN4aXRpNWd1ZEdhZFd3SHBOajBxSmpROVjSAc8BQVVfeXFMTjFiSVptWG5RWVZIeWotM1RYckZyaGw1SXZ4bmNmQXA5SHZGVUE2LVlSSm45Zms1dDUyOFlTeHM0VDVPTjczVnZTMEJHVE4yRnJYTXp5M0tsem13b0lxSmtFOTlGazI2RHg1a1F0RUk2RU04Ry1GV09XSWhseksyampZWC12dl9palJxcUdtR2g5T2RJdDFFR1B3c042a1hmOUtaNHJ4c1lJbEFPRWFRMFpQTWVIRUVmSFduQ2gyZTJTUTVBVW9kSDJLMzNINnhJ?oc=5",
+   "date": "2026-12-07",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in 37th Governing Board Meeting of International Islamic Liquidity Management Corporation in Mauritius",
+   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPRDUyckJXa2IxaUxveDc1bHRtdHZSTnBjUVphOGN4VUVRZmpMRU9ON05TSGEtNUZ1MUx3ODFWR0NmRnJoaE1RRWJhbmVZNElndlFqWF9yMFBYbzJOY2twMmdvc1I2QkpQM3ZTUXh4UWZia2Y0dWdTTkdrTGJnMVhrM3RtbDZmZWw3T1NTeUpNYnZGRTBYWUR3a0duOXctRWtIRmNlX1JyQV96MEZ1TEljNzJlVTFieG45R2FGWEZtNU5TVndNbVhSQlpQVDk4c3daeFdYelBnVGV0S0FuWC1xcGVpNW5ndGl3aExKZ2IyeGk5cGszd3NYUWdWWQ?oc=5",
+   "date": "2026-12-07",
+   "source": "Big News Network.com",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE Governor, World Bank Group President discuss expanding cooperation | Emirates News Agency",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVl90eG1ZUTFxbEdjcVVIblFmMUtNU0ZUT2xLMk1mOUxSSnRkUmkzMXdLQWNjWjZGOURmOHVOUTRBaC16bDIweUF3TEI0U3JjNEFJMDBxTVBRX1dsS01KemIzZGE1R1hyck1IRF9JVTN3Z1l0T3RhcE1NYWtQOC1paWdDSUY5aWgxV0tJQ1FyOHA?oc=5",
+   "date": "2026-12-04",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Central Bank of Azerbaijan joins CBUAE's Jisr CBDC platform",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONTdVYzRZWVZkV0sxcG9xWURXZl9Wb3ZyYjl0ZWZxR1pNQlQ2Z3YtNm1lTVhNLVVpTi1iRHVGRTg2SEhLbERjMEFuVDNwYzZvdVBremIzQ1JVblROUTR3QVVWTVdXYjZnaDc3VWhDcWc0bGdULUMxa3ZpbS10Y1JiNkhGajEtMGJQb2tGRl9PSXNLQmJiNE5WNDd6anAtNHJ6QnpWS25IR1lMb2M?oc=5",
+   "date": "2026-12-03",
+   "source": "The Paypers",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank identifies money laundering compliance violations at United Bank Limited",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQVFFkdktLWTJ4Y3hqMzRoOV9Pa3dISFZaVzAwcE9UUFdhNkdJUEpJdE9SMHhVOEk3dDlrSEJoclRDaFJVdHNSMGhWSzM2Z1NMWUd5emYxT0ZLVmJGQ2k1anRmb1ZMYVp1UTU3NVN2eXdmYTMwa1Y0c3p3bWswSE9IVGpVWDNMemxqMkk4STRLenVpLXFhLVpIT2pvTFdSYUw4VWxzLXRnZENuVWMtZzRwWmFKRUthWVJUYS01anY5UVBHYmlERk5kVVRER2NhczViUFNB?oc=5",
+   "date": "2026-12-03",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE issues statement regarding branches of United Bank Limited operating in UAE",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY2tqVElLLWExSlQwQWNjTDdWQ1ZrOUxqNnBUVVBSUEJOQV9fNUxRNjIxTUxTOV9FZE9MTUxOV1g2aDNzbzYyZzRMWk5rQ3JhejdzZlRxbHR2SXpXb1E2bGV3dWV6MDdBZE9JZ3cwRzVYcmRPaW1fUDg2X0NfdVpiNzdaMW5zM0VpWlpMQ3VuV0dLLUJKWVZTb1VJSUFubG1wU212M0gyamtzUHlOV3FLeXJjQ1lhTEdMYnh6TThJTUXSAdsBQVVfeXFMTkNfckFMcDYyUnNhQ0dfbjVYVFl3bFh2MXdQUmFSd3Faa2pQVTIyWFJTTDNUOFY1aF9ZX053NE5LUjhPMXFxbVdhX0RFcFJYV0lCWDBPVGJlOFdlbVBkNkF0T1pIUHdUVnJHcGQtVFNCay1FLVpuYkpQa0p6YjVmc3R3MVB1ZVRmQWJIcEFzejB2S2RVZjNFaUd0S1BydHI0SmpPaG5DLXRIcWpIcDNoVXptTUpIcWZJeE1KX25mVXUtUTVIbHhrekZwMDZ5a19RQWJETHlVQ2trMEsw?oc=5",
+   "date": "2026-12-03",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UBL UAE branches to operate as usual, says UAE central bank",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRUVyVHBqbVQtLXY4ek9pVVkySjZvNlpaUXk1MmNvRkxxUGF2Q2o3VGVIM2FYbHVqbUxHTVVFM2F1M3ZHTDkxOE53bWg4dTQxV1ByUDlRdExKVUhnci1DMzdyekRqSkZScXRnWXMwcjdMSHd3WlFheXA0UGhBY0tJaGR1Mms5OXZwZGdETjl4UkJtczFB?oc=5",
+   "date": "2026-12-03",
+   "source": "Mettis Global",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank identifies anti-money laundering violations at United Bank Limited, considers enforcement action",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQbTJ5S1VMWXlDSDd0YVNUWXRNRGxjQVE4dlQzZWMteVE3dTljd1VCV09sMk1xTS1KZzliaWRXYkEtMlRrRE9vaDRLb1FwQnJRRlVodnNGOGFPbFVGOUtEUlUtdmZzRzIzbGZ2V0ZQdkcwemZ5NTF4T3BEcFY2aVJ4Ym5CTjZzbkZsZU82RXQ5cUROano0V0V3d3hLTHAzdENKQWowYjMtTzQyUk1UWDdETkFLX2ZVVUZVV0FxN2IweXRhQ0VDQnFZdW5ySmM2YzdGVGxYdjdtSWtabWJRSkMwWGhobDM?oc=5",
+   "date": "2026-12-02",
+   "source": "Gulf Business",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Kraken Goes Live in Dubai With Dirham Trading, Institutional Desk Under VARA License",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE43aEhwMi1sX0JQYjVUTGNIODdCOE41N1d3eER2Zk04M0dENW94RVhFZGNsNnNVc3NkakZlbGg4YjBwajhlLVBnNHIzZXRiVk5yeU5CSy1TUld2SjVZN3ZaZlpHRElkaUk1eVY5cVpSWXRZZTlLMGc?oc=5",
+   "date": "2026-12-01",
+   "source": "BigGo Finance",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Central Bank of Azerbaijan Joins UAE’s Jisr Platform to Revolutionize Cross-Border CBDC Payments",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZDhLQ1FQOGZBSENpWHFSM1RYeGNfckJEa2NUTU9BN19sNUhoOTZTbm53N0lLNm5VQll3UGdPX0Nfb2tqN1BQNG84WjFLUW5OVXNHS20xTmMtZVZaY2N1dlNRRC1qQUR4M1VnWTZ4bXB1Q0JZOEFCbl9uazRZNmNUcWh3S1pLY2loVDRHMDNINkhleTZCNVZmNkhaTEt1SmVqUzRqZ29aNmk5d0VleVpLQTNXSQ?oc=5",
+   "date": "2026-12-01",
+   "source": "FF News",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Central Bank of Azerbaijan joins CBUAE's Jisr platform as lead participant",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLWw5UHpxNlRYWVBiZXlhUTB1Vk1iUVFKb1c4dEdOMjdvajlHRk5mQk4tdWRQQ0JpLWpmTTk1OVVMMjNNeUwtcm9KSHplNjlfUVI1VW9RQ3ZQYjZlZmN3TDNYSy1oU0t1UlRiTTJtQmRTaFIwNUlQdEpER3pqZW9iNE94MnVVR3h3dTd2MVdKYzBaRHljQ084RUdueDNjMDRpRjRrMHdR?oc=5",
+   "date": "2026-12-01",
+   "source": "Report.az",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE expands international cooperation in digital payments as the Central Bank of Azerbaijan joins the Jisr platform",
+   "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNOWhKSnI5cGdjTFhoOTNQbEx3RzJIVGNxTEpPSHZNckl1bFBvSDFDZnp2UklmVlhyWlBGQXFsR2VILUxnQTZWYThHUGNNWEx4TWNQM3dJQk9kSU9lallCQTF2RXNhTi1HVzNXN1laWl9yTlBENk9wbjBvbUo4QVJLVHZ0bDNJUkdJVFBqclNFNVc1b0xOdnJPMDg0WXE2OTRGZ2ZFbFlmRmVLTzRnQW1wS0twWkk1S1puai0yRnhGX3JJWkRZWGQ2WlVCQmF6c3lSWDFQc21JYWpKTEVMNXNGeV8ySFZYcWRla0YxV3AzNmV0WEFDeWxqcHN6NGtIejFMdUJuaHVlaVpNaVZz?oc=5",
+   "date": "2026-11-30",
+   "source": "Zawya",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Central Bank of Azerbaijan joins Jisr platform for cross-border digital payments | Emirates News Agency",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcUlvVkJfSDdhU25ta0c4ZUt2Y1pRRFhGb2dQYy1tem0zSmo5WHNnRjNFNUVOYUhhdGJKdHJnZG9YUWhXZUhFbEhYM0ZFYkxaeDNKOWUxUDRlQVU1UHRkUDhiaU1YV0pIMU1TdzduMlVhWm9hZTlSOXJVTUVvQ3RCcVYwZmtOTzZfazNUYnFn?oc=5",
+   "date": "2026-11-30",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE participates in 16th Meeting of the Executive Committee of the Islamic Financial Services Board",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxORUQxaXd1b05yd2staFJvaG5iQXR2UEdWQjdzOGpvYlp4cGpyN2VGcDNBMVM3OGtmbGt6b0k3Zkt3OUllZm5ycThpck5XYWFBY3ozbmlxeDVGLWl4dDBfeXkwZlZ5VDhfcWlaNHhXdlp3dm5mZFFDR2RLZUtBRXNWRzhQTTRGRE9PNldF?oc=5",
+   "date": "2026-11-24",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "OSL Group Advancing Strategic Middle East Expansion with VARA In-Principle Approval for Broker-Dealer Services",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZUF3UlJpei14eWNEQTNMT0ZGd05VTHlFbFZiTmtuQ2pGandPT0hVVk1QVXhETEZXMVlBOFJtZXpSck9CdmhQdndGREl6SGF4NHpqMFBDSUNzQ1BlUFVKYkwxTWNLcUd4c0VwRFlYcTJvMzQ1YXU3M0RsY0N1R0w5UGFPQVVRbGt4d0FIVEVIbV83aUNGcHhYQk80V1VjWDkwaUVWSTBqS3BiRUo3eU41dmRhVlN4bGNHWmFFQVRkeFYyaFVxbEt3SE94SnRqcDNLd3dZ?oc=5",
+   "date": "2026-11-19",
+   "source": "Macau Business",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Insurers must cover organ donation and transplantation costs, says UAE Central Bank",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNREZwN0pxRk04UDV4Y1ZsNS1HZ09FcW1laXhSMnNoSDJKN0Y0WVJLQ2xhVWZFMW42Q1dTeVJpd1NvLTZMNDZVUUdKcmNsQTAxVzZjS1p4QWpXSGxqelNwLTM3eVRxUWdQNUlNQ1M3eUlyQ3FQOEtDRFE2YVFvYjB4LXpyRjhGNjVjd05EXzRWZXZTbmNpbjZTTVYtRkFta3AyZ2hlWXVqRFhUMlduWkFpSE1ROE9qOUdvQ0tTWjVhWFY?oc=5",
+   "date": "2026-11-15",
+   "source": "Gulf Today",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Emirates NBD’s Liv Integrates First CBUAE-Registered Stablecoin USDU via Aquanow",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNnNIY1YwdXpadUQ5RlhRN0Z3eGdwLWN3dUhyVVNrTXdZOW9NeW5zSENLQmpwenM2bDF0aThIN253RWM4cERBaHdaaFdpdk55b1kwcGU5R3RUT1Z5ZUh6UXk5ZEVLNHBCRkJfNUVJZDhEU0Vqc2czZ0o0Q3FqMTRwTWZsb3hwMmZKbU1JUXNIb3hYcWQ1cVJtVUJidFk?oc=5",
+   "date": "2026-11-09",
+   "source": "FF News",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "Liv adds USDU stablecoin, a CBUAE-registered dollar token",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4YVVlMDNGQ0xtVERVNjJmaFpLS2NrUzdjanl2MEFiSkpPcW1lUzBIT2dUUV9RWDltUmJwTEx5eFJRMzdwQ0VkUjAtbXU3OXRHTWg0Smpn?oc=5",
+   "date": "2026-11-09",
+   "source": "Tbreak UAE",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE kicks off 2026 Article IV Consultation with IMF",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWDdMaGVyRk1QbjFXSkJHaVBRX2RWd09qOTFmeUtsYUtVel9HTURNSVlBQjd6bllMSlN0Y0tYS0lJdlpxV0lZZmF2UkxBbkxLNE54UHoxZTJiSk1nSWw0dElNNHlRLXFOeUdDZ0NJZFhLT3d2NFV3MlNScWxaWjJYSHVvY2J2OUliSUxqUg?oc=5",
+   "date": "2026-11-04",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "PRYPCO Mint Secures VARA Category 1 VA Issuance License",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcXptY3N2THJ5SG9jUXN6Z05NamV5b21xSXdsdkhfZkJOVDViMDU1S0VuWFVGRngySW8yYWdkRFJ2dzA0NnV6VzFQQ3MzUElyOWxNcDFEZWx3a3oyT3Fia3J1YjJrcEZfaFhkTHRLX19sd1NCYWVNNHBYX3ExR2R0MnJqMEFaczB5VUNIR0o5RFR6QlBiMW52Nk05eTBYX2FxSXpGTXVqOTdEV05tRmVZ?oc=5",
+   "date": "2026-11-02",
+   "source": "Forbes Middle East",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE imposes financial penalty of AED200,000,000 on a branch of a foreign bank licensed in the UAE",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV05tLVV2akZSNTJfT0ZOdllvNThZNnZfUHZzVjNnYnZGbjNZV3RxbHFnM3NrX2JKaUNyNTlOcXpJY2FDTXVlZ0lobnBsNGRxczZqdE84ZWx1bzc4NkFXN1Jmc1VZSklteGlWRDhZQnVRWlVnNUhxdEk2SURGUHNJak1ZMTFlUWFDV3c?oc=5",
+   "date": "2026-10-30",
+   "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank fines foreign bank $54.5m over repeated compliance failures",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSVluYl8wbGlqTUhyempLUU1RLUttR3hmWnI3X1VkLXVkQi1fNGtVa1htc1hnd0dvNlBGVENqbWtuR3REUFl2bGQxak8xZGFfb1lSN2RVUmZlak5YZ0xvTEx5aktsUEhFWFdRQjUxcE5qY2xCSGIxTjJQNXNnZ3RsdnJmRXc5MXozSGpXN0lDTVFQam1qRnNZREFzMTZpMmtJTldqenJ4M1ZUSmtvU0p5clAwUkxaQlczZTNSNkJiaFQ?oc=5",
+   "date": "2026-10-30",
+   "source": "Arabian Business",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank imposes AED200 million penalty on foreign bank branch",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNlFqRm01bzNuUi1ScW84a3RqMVpSaUVNSzJDbDZ3dDBSQzNXOTlDUGdtNTNlaEo4dTZQVFdiUU5BcmpWYjF3OThiTEN2V0dveGlPU2EySWtwckgzd01GaVZiQnN4QW1PNmg4WVk0TFZpdDdqTXJQMGMyTklVMG1tN3FXaGZDdXZpZWJyQXJ6TmZPVFJyTDlYWXBuM3pMNXNrT29lUlQ0VzA5UXExcHRoMzNQLWt1LXdQazA3QXEwaktQT0ZZb2tXMGVLYUxXRW1KbklmWFNn0gHwAUFVX3lxTFB2czRDR3Nfck9YUFVPMzdPaFJ2d3U0Nndid1hVUVlQSnI1NGF5ejVjWDVTdWQ2SWdGamNpcVJnSWtjcERQRjROMl9QdG80SFh3emJWR1NWcDdYUUVSdHdTWm1OQTRuUVpOZlRoXzduRGNqREwyNUhfU2c3MDdMYUVXZnhEaFRES01MbWZscUFfRU1MbElCSGx2dTE5ckNHU1VGNWdoSHExRDk0aTVReW9ONnZOME0wMS05bW1EV29hWDZ2emE4VlI3a0xlazRhYXRVVG5FelRWcVhTakRZZEtzVzlpemV2VlVWMDBacGZUTQ?oc=5",
+   "date": "2026-10-30",
+   "source": "Emirates 24|7",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE maintains Base Rate at 3.9% | Emirates News Agency",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05eG1Ma25VVldRYTBIcnZPRDVHQVRtb1RPR0NZMlg0SFFPSWpiUmRxN1N0REszb01aZ0JTUi1DUm05c0xiVW5JTEtOLVFjYmVDc2JSSDM0cmNoV0taTk1OZFgzOWxONHNHRkZVWmNOd01vN0Fk?oc=5",
+   "date": "2026-10-28",
+   "source": "www.wam.ae",
+   "official": false
+  }
+ ]
+}
