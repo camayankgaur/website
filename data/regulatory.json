@@ -1,15 +1,39 @@
 {
- "updated": "2026-12-23T04:43+00:00",
+ "updated": "2026-12-24T07:49+00:00",
  "feeds": {
-  "DFSA news": 40,
-  "VARA news": 14,
+  "DFSA news": 38,
+  "VARA news": 13,
   "CBUAE news": 36,
-  "UAE Tax news": 35,
+  "UAE Tax news": 33,
   "SEBI official": 3,
   "RBI official": 10,
-  "RBI official (press)": 1
+  "RBI official (press)": 0
  },
  "items": [
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE, CBK explore cooperation in Islamic finance, financial innovation",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUWczeEh2Y2R2TEZ2S2F3TUY3UXU5NTAxdEJqVU5rc21kUkNVX3d1YkRTcmZCemdtMWxUZHJENTNIQU5fRkN5VGZXdnJXT29XRFllTldSdkhoUFpmUDFudXhjUTI1NHN5emhkWUxxN1pjY1NKU21QLTU3TWRXMVBPc1JfSXZMLTlPWVdEeVRYU3lGelFRakJVQktoSXNWSWFMMGdmMFdlYXNPQW90dWdQQm1Zc24?oc=5",
+   "date": "2026-12-24",
+   "source": "Gulf Today",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE, CBK explore cooperation in Islamic finance, financial innovation | Gulf Today - newspaper",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZVd0eFlTV2J4UVlRSW9RTG5UbG1SdVMyVUFvdFFpQ195NFlLWGI0TlFzdEZ4cEEwT2lmblZIS1JtczE5ZEtId2JHWUNnTFF4MFhfV0Fxakh4Z2dQNEJobkFTRGdaUDIxd1F2UHM1VlVNUGVSTHJ3cEFaX01PME9zdHJqM2FVaTFsajEtMnc0ZC1XclV5QmpQdHlzY3V6ay12OU0xUm9WWGJrVUF3WU1IX0QwZF9zUXBtTUtUVkIwaw?oc=5",
+   "date": "2026-12-23",
+   "source": "Magzter",
+   "official": false
+  },
+  {
+   "reg": "SEBI",
+   "title": "Framework for deployment of funds by Clearing Corporations",
+   "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
+   "date": "2026-12-23",
+   "source": "SEBI",
+   "official": true
+  },
   {
    "reg": "VARA",
    "title": "WhiteBIT secures VARA licence for crypto exchange services in Dubai",
@@ -339,6 +363,14 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "The DFSA proposes a more proportionate prudential framework for firms in the DIFC",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQOThRZmtFYlJEcG1uRVVPN3BYekRFeDVMZ25jUEIzZkxXNk5oTDR5ZFhuM0lXUU9QaWNZQXc0SWZaYkxCSUtpdzZwSnNBT0dwRnhaY25aYmlFbTdWbF9jY0UwMlZueU96THNKeks4SHF1NXJreTV1STAyeHdyaWFPZXE2Nll6UEJpQk1GRHVCd1hPTzRsNV9teGZWME92Um1PY2JSR19jSjU3QkVud0lwOWFhX09ieVh2b2N1dncxa3FydElyaDNxUDBOUFctS3p5Q3Y0N0xBVll2ZkU?oc=5",
+   "date": "2026-12-17",
+   "source": "Zawya",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "UAE bank deposits above Dh20 million drove 77% of 2026 deposit growth, CBUAE data shows",
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONTNnZmhCLWwtYTZwb1dsUHIyZFFmS0tqZnhXRGoyM0NSdWNDSmtMQVJEbUNSOEhwS2wwc0xBZ3R4RnlmRmFUb1p1dG8zQWp3WHpVZ21XZ2hLZEREN2NsNHRKRVRia3U2eF9QM0x5SHMzSldLMENkMGVXZEJJRHRGVFRVcllJT0dqZ1UyM1oybHFlV2k5SWNlN3BXMlFOX1ctR1NfUkQxRjM5NlpkdTVVSTAwRDhlcmhtZE5CQnhSQdIB2gFBVV95cUxPTUlPVXZ4N1dldkhzV09RLU1ReWRjZEJxT0IwdGpGWjcxT2wxREJlRXJyNDJGQjNxZWU2V2l4QVhZNjJham1wTm9HRGRIT0N4eDl3UEoxYlVveWFzYkc3NFo3OE56LTlUTVZHenZQN1ViUDNMZG02SVJpblVwTWNmQ01TTXUxaE9yNkZYalBVN1VOSXU1a0I2QnFaWWxlNnBWQlNSc2p6UllnTU85SmluTURpdy0xbHY1TVY5UjZKbzltQm9nVVlwVzZYb0hlMnNFZFFhSG1VV0E5UQ?oc=5",
@@ -467,6 +499,14 @@
    "official": false
   },
   {
+   "reg": "DFSA",
+   "title": "DFSA puts Agentic AI to work at the heart of regulation",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdjBMRjI4TGtWNS1VV3k2NllkUktjb2VtdzZEVlBqSnlwbUViaWFuYXFDSWQwTEFjVmR5aE1OcUwwemZJZlJ2Z2l2aUI2enR6NHBFemlxQ3U2Tm5lTnp6akZSQUJwRHpULUo4czhNcXU2ZWVaaGg3S0ppSG1sZ2hTa2FJNXlramRLLUhrVEw1cnhKOGJS?oc=5",
+   "date": "2026-12-11",
+   "source": "FinTech Global",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE participates in 49th Meeting of Islamic Financial Services Board Council in Bahrain",
    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZlpRZGFZbmo2cGRfeU5JNXgyTldVMFh6RjB6WlpfdnZ5dDlpMzhYTDluZm5Yb1YzNllWVk1oWVN1eDhVb3kzSFpaaDNrQjE0XzZvd2s3RTgycUpkQWxTelhqNkRKTEQyRUtua1ZkeXo0MEloMXk0eDFEOGdQWjliQ21MUDB5Wm1pbzFNWmFSS2ZDRUc1U0JFTlU2UFBNODJKM0tPenJ4eE5lRnVWWG1Sbk5rZ0tqUGJUbzU0SDhlTnl0TXVtanc?oc=5",
@@ -504,6 +544,14 @@
    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYlc3U2xHdDZpT1NwYllXd1VoRjJTd1pkMjRPWGxLSU1hMUdYd1dVZHM4VVZJR3lOUWFvQjNPcnRpLWNyY2xuNU9pcjdyQzNyZlJ2eXVYWGlyS20xd1I3QVFoTkdscUpVbDRzR0RJOWFlRTZnQWl2QzE1bURCU1RmTmJhM0Y2RldITnkySmpBbGxSZnY2Vko1VlI4TEZ3WVdo?oc=5",
    "date": "2026-12-10",
    "source": "UrduPoint",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank raises interest rates by 25 basis points following US Fed decision",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTWpzd1ZGaE1TZ2ZyR3pPMDc0NUk1TTFQYkRTOHdmRmdDQmZINTV6bmtiNmF6aU9ESE8wdWFtczZCc2VEajlBUWlIaTBuclRudU1UdHBVVE5YYWVIc0RvRDNpYVdIM1lQQXJSVzZpVFp2cHc1MlJEVVNDNTdoSHVxZ1VGWDZfQ2dDMXNoZ29JdFBTdUlUSEpGT0piZl85M0E2NzlkdV9LVWRIMktqWmRPc1pNSlBvdlo4OFE?oc=5",
+   "date": "2026-12-10",
+   "source": "Gulf Business",
    "official": false
   },
   {
@@ -608,6 +656,14 @@
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVl90eG1ZUTFxbEdjcVVIblFmMUtNU0ZUT2xLMk1mOUxSSnRkUmkzMXdLQWNjWjZGOURmOHVOUTRBaC16bDIweUF3TEI0U3JjNEFJMDBxTVBRX1dsS01KemIzZGE1R1hyck1IRF9JVTN3Z1l0T3RhcE1NYWtQOC1paWdDSUY5aWgxV0tJQ1FyOHA?oc=5",
    "date": "2026-12-04",
    "source": "www.wam.ae",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE Governor, World Bank Group President discuss expanding cooperation",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONl9BS0hkYWh1cmxNOU5xM293d1lGbVRxNjlCWmNSZzFvM3dhblNxQ1oxYVJoUHY5SHN1eExKbVUxZ1lWUnpvMjdSMzlhT2J3X25XRTh6U25zbld2MGMtQ0JVMUl2UDJ6Smc0R1VJaUc3LTdGODVVSi1LamFNNDlVWTNjUm41QXpYbHl3azlMZ0NYc2NoaVdTYUZac1k1aGNHT0sxclJJeUloeDZIY3E4QTBXSdIBzgFBVV95cUxOZVhyal83VmxkaFl1S2lWSUxMenhxTWk2ZUk5LWpvSEotcWcxa0x2WTRUQTRKMGdhMTEwRThKeTV3MEltcGU4clgwenhnVV8yRXJKemVZcGktSEU3bEV4LTBuZEZXQl9qTVJPZW4wYXFWaFZPU2FOWDBqLVdBd1ozNkNhOElSb3R5YS1BVUhfUEowY0dJUFRiN1Bwa2JNd3RsUG9sVW82aXBPWUJQOEtrZVhGUnQ1NzJPZlNGd2pWZmEyMFZUaVNKWFBqM05YUQ?oc=5",
+   "date": "2026-12-04",
+   "source": "Emirates 24|7",
    "official": false
   },
   {
