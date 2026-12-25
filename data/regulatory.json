@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-24T07:49+00:00",
+ "updated": "2026-12-25T08:02+00:00",
  "feeds": {
-  "DFSA news": 38,
+  "DFSA news": 34,
   "VARA news": 13,
   "CBUAE news": 36,
-  "UAE Tax news": 33,
+  "UAE Tax news": 34,
   "SEBI official": 3,
   "RBI official": 10,
   "RBI official (press)": 0
@@ -17,6 +17,38 @@
    "date": "2026-12-24",
    "source": "Gulf Today",
    "official": false
+  },
+  {
+   "reg": "UAE Tax",
+   "title": "Federal Tax Authority Issues Commemorative Stamps Marking Its 10Th Anniversary",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTHNKSW5aenNQU3hoUXhhZjJ6ekRqeDNJTkFBaVBRalp0MnRfU0d1bFZrdzlBZ3JwWUJiYWQ0VG4tY2RPOVNIYjlrdTV5Y20yZ1hNMjdIRWhJZW53T0RLV2xUTzZSNXVOT1NtdXY5QmI0dWxjLVdyemtPcG1VZVk0RkgxWklkSDZoeW5rOEVBY3FFbDloZUlvUWZHX0VlRnNUWmhTWnlJUlhHTERu?oc=5",
+   "date": "2026-12-24",
+   "source": "Mena FN",
+   "official": false
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
+   "date": "2026-12-24",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+   "date": "2026-12-24",
+   "source": "RBI",
+   "official": true
+  },
+  {
+   "reg": "RBI",
+   "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0",
+   "date": "2026-12-24",
+   "source": "RBI",
+   "official": true
   },
   {
    "reg": "CBUAE",
@@ -579,6 +611,14 @@
    "official": false
   },
   {
+   "reg": "CBUAE",
+   "title": "UAE Central Bank raises base rate to 4.15% after US Fed hike",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR0dtX3cwR0NNb0tKMlF3bzgxU181WjBzcjVuN0FSS3kxTTB1SXViUFRYVWU1d2lEM0tsQXotX0x1VTNvNG15UXA2a1ZaeUwyZ0I5dTRSdktRRnFYU3ZwcWFiSEFYLTNLb0Q4ZGltWEVINnFzclNRVVJDQVZwNDEtWUNDc0ZHU214RkZOaDdWM0JpdTJCOVNWZndOWUhsN1hEaHVuSFdGLVNTQdIBvAFBVV95cUxOcmlzaTN5QkJQTVFhYWZBTjQwTWlLNEdMUmhkTDlIVzg2a1dDdktid2llM1NUVmZJZ1ZIc3NLdk1BVmpGdTFaX01qTUhwd1BjcEZ1VVM3VDZScnAwbkZycUxwTEllREVRQk9HZ1FJS0llNzVoRUl2VGtmQ1d0Q3hxSEk5VTJJbVBfOWViQzJMSDFrVjR6ODBGZTJJSDBGZVQtSVNJNEQ3UkRUYTNFRzhlMkE4UVRuRWt5aXZOag?oc=5",
+   "date": "2026-12-09",
+   "source": "Gulf News",
+   "official": false
+  },
+  {
    "reg": "VARA",
    "title": "Kraken Starts UAE Operations Amid Recent VARA Approvals for Bybit and CFI",
    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWVBkQlIwT2g2aXVuLVg2S0JFbVRyLUpWMEhwQ1pxWEM5WGx4MUNXQi1KN3hyMktfQkJfeGdpMTFGbHc1bFBGTGxtQWs4dUtiMFZDODVDT0xGengxd21Hc2QtTVNnMElPUHJtNWdEdlpTbGZtZ1VnbTU2MWlBeHJrd2pxZzhjTVh6VHJwdlU2ODhVOWU5S0NKYm13LTk1LVppc05jQ1RSbEhxWEVkTFNxNDhzR1ZqejBjc2J5cWxfRVdrci1WUG5oVnJlUkpUTks4ZktnMS1B?oc=5",
@@ -1123,6 +1163,14 @@
    "official": false
   },
   {
+   "reg": "UAE Tax",
+   "title": "Gambling Tax UAE: Corporate Tax, VAT and Fees",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcTUwY2V3SGR1TjAwU2UzTG5tRUdNX2hLRjJaQlBBampYZVl2YTZVRDZubVY4bzRvX2w4VjVzTk8za0d6NEo2N09lVFFKM3FVVkhjMHg2WWg5NklEOE9odW9zT3FCbTVTeHFTOEJxdWRJczU0c2lIdTluTnhoQ1JOUWpuR0N4VDBFZ3NSVmdSYw?oc=5",
+   "date": "2026-10-29",
+   "source": "Global Advisory Experts",
+   "official": false
+  },
+  {
    "reg": "CBUAE",
    "title": "CBUAE maintains Base Rate at 3.9% | Emirates News Agency",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05eG1Ma25VVldRYTBIcnZPRDVHQVRtb1RPR0NZMlg0SFFPSWpiUmRxN1N0REszb01aZ0JTUi1DUm05c0xiVW5JTEtOLVFjYmVDc2JSSDM0cmNoV0taTk1OZFgzOWxONHNHRkZVWmNOd01vN0Fk?oc=5",
@@ -1144,6 +1192,14 @@
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQN2oxSFBKSVp0ZEJrTDFHVHF5aGlQX012TzZ6dmQ3bjhqSmJhSUllMkJVbTFNM0NtYnk2MEZKSnNtZXpHUWFTVUFfek01V0hraUFJM3l6VmhzVTdYaWhtbVJ2NmV0aHNBaXJKYlZuTTcyZDVjTlNHREpFUHZFdGs1ZzZydGphNDlQTFBQMzFSX0dfU1NLa2VXVUFzZmt2OE5yMHk3dm16c0oxNG1DQy1fRTJJck1lNUxWTmc0a1BQONIBxwFBVV95cUxOc1NBTFdYZEZKa3ZfTzFTSnFyMEJBVmZwa1ZrUElYYW1kNmtWQVRYaVlqWHNTZTRQNktDdHZEaEs4c3Y4MTRNYnhZTFRtejJETE1aTnFNNkhoUkNHNk04bWxDOE5EbVVDckpPc2l5WE1oV0dwVG5ZWGJocDNVZ0Q0c043Si1PaWxQSDlNVzdDMVZZNWJmUHphdjdYX3ROd3NVd1dTVGtZQVdUalBfWks4WVFjbDhoRnFYUFhPeFltQ0F0ZzJFY1RB?oc=5",
    "date": "2026-10-28",
    "source": "Khaleej Times",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE maintains Base Rate at 3.9%",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05eG1Ma25VVldRYTBIcnZPRDVHQVRtb1RPR0NZMlg0SFFPSWpiUmRxN1N0REszb01aZ0JTUi1DUm05c0xiVW5JTEtOLVFjYmVDc2JSSDM0cmNoV0taTk1OZFgzOWxONHNHRkZVWmNOd01vN0Fk?oc=5",
+   "date": "2026-10-28",
+   "source": "www.wam.ae",
    "official": false
   },
   {
