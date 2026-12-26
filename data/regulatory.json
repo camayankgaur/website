@@ -1,15 +1,23 @@
 {
- "updated": "2026-12-25T08:02+00:00",
+ "updated": "2026-12-26T07:47+00:00",
  "feeds": {
-  "DFSA news": 34,
-  "VARA news": 13,
-  "CBUAE news": 36,
+  "DFSA news": 32,
+  "VARA news": 12,
+  "CBUAE news": 38,
   "UAE Tax news": 34,
   "SEBI official": 3,
   "RBI official": 10,
   "RBI official (press)": 0
  },
  "items": [
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE, NBK sign Jisr cross-border CBDC deal | Gulf Today - newspaper",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNDFieS01OVd6THlyYlNOZTlTaWM4bDhVaDRNY25vSzhFckZMWVJPdzNSOGJMRmdmU3ItYkZyam82WGZwUm1uZWpWQV91eWoyckhfRnRMVFg5YTlRSmJQOU5nOVY2Sl9abGFtd1hTV2pfblNLSzFGU3dkSC1lSTJuaGJPZHhCWnZjdnN2XzVldHdUNkl0OElnUE5n?oc=5",
+   "date": "2026-12-25",
+   "source": "Magzter",
+   "official": false
+  },
   {
    "reg": "CBUAE",
    "title": "CBUAE, CBK explore cooperation in Islamic finance, financial innovation",
@@ -65,6 +73,14 @@
    "date": "2026-12-23",
    "source": "SEBI",
    "official": true
+  },
+  {
+   "reg": "CBUAE",
+   "title": "CBUAE, Central Bank of Kenya explore cooperation in Islamic finance, financial innovation",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdFJuQ1pmYWU3VGRNLWluLVMxMUVnd3c2MDg5aEk2NjE1WGI2N0duS2Q4U0RXSzdHelg3R1ZSYnpsQm55VkctSTJzVjZNM09GbFBkTDNxMmRjc3lhYWt3V1drMkFFcS1aYjZUdHk4RjJMVmR0TElIS3FLdHh2eUUzT0xaNVR3VTVhanc?oc=5",
+   "date": "2026-12-23",
+   "source": "www.wam.ae",
+   "official": false
   },
   {
    "reg": "VARA",
@@ -216,6 +232,14 @@
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQzY1R1N0VTlpRzJ0c2pQYTdwRi1VYTd6RUNuTjZuQnE4dkxEQTFJRDZrTTdrbFBlbnBrUk1mVmZJa0xMT0NvMFlyUkJnU0lYejdUQzZZYWMxRW1VU01nT1ZNTkZLbHFXRGx4YTNJbkJqLXFwYWY4SG1lT2dKenZjalhaOVJqcFRfWWkzMlNBU0I?oc=5",
    "date": "2026-12-21",
    "source": "Pluang",
+   "official": false
+  },
+  {
+   "reg": "VARA",
+   "title": "Dubai’s Vara grants Bitget a licence to build Mena Innovation Hub",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWXkxOWphMVFNWmoyVVZUa042WXBzN0hXNllTZjdzUXpMdGFSNlp1ZGE3Q2E1cVl0QzZDQzVKNGkxazZvLUkzdThXd3A2QS1FY05NRGlUakVVMXZHaHN6T1FRYjliR2RDNXYtVC1hTy1XREsxUFNtdFlWaVQ5NW9HOU83SW1oMkZ5b0xUQWtNWDYwMFE0ZEl3STNMR1LSAaQBQVVfeXFMUF8wZTlLejB3dUtoOXdpeFZXZ2k5NVN3S0RicW1PTy1yZkd6VkxKTWtkZ1RaVjN4Z3BONzJaMjZWS0I2cE1oMU80dUd6NVV3VTQyTUtzUHNpTW0tUnc2bTRHN2U2Q1otNDJZRGR4eXBjQm4tRWtaZEJZMVB6OHpjWGlnbmVWck1fbGpJSUJhMWFpaE9GMHJ3SEdJQ0pKSDk3aHJKamE?oc=5",
+   "date": "2026-12-21",
+   "source": "Khaleej Times",
    "official": false
   },
   {
@@ -651,6 +675,14 @@
    "official": false
   },
   {
+   "reg": "CBUAE",
+   "title": "CBUAE Board reviews efforts to strengthen national capabilities to combat financial crime",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUXN0TUhVcXF5ZURKT1o1eTNfZi00eENsTHRDLVhFZHc3LU9jZ3NScWpSX3NxcEtYVURGSl9SYmZfV0U5MTR4VjA0VWI5a1NQRDk5MEgwY0FqY0E5aG95RlRjRGxIaEZFUy1NZ2xPUXlWUWkxeFJpN3FwelQwYzZvN014aVJtYlpydTJBUGhJVnROOXVrWHI0ZUxhb1VXNGxBR21QZ1lQaUNUNEdYTm8wOHlmbEdIcVU3emwxQ3doeFJLRU55LUFHUThn?oc=5",
+   "date": "2026-12-08",
+   "source": "Gulf Today",
+   "official": false
+  },
+  {
    "reg": "VARA",
    "title": "Caladan Receives In-Principle Approval from VARA",
    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UOVV5NmMyc3dSc0dQQWhSTlo1S182cUlCRjl3RklBN2NZSm1IT2lQaHltZ2d3MC1HalZ4TW56Wm1SUG9iVXBSNHhoaEV1enBlMzgtT3hmWXM?oc=5",
@@ -1059,6 +1091,14 @@
    "official": false
   },
   {
+   "reg": "VARA",
+   "title": "CFI gets Dubai VARA IPA for crypto unit CFIX",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRmZ0bUhUYUJ2ZFBXczFnb3AtRjU3REkwdmVEZTNvVlFibjdHMTdzMUJfZzE1bllRNUd6eE11ZVQyNGhQM3RoaURDdWNHOVpyeU1RcWp6U1lJWjVlbV9FWXFHTUoteGVLRDE1aks5N0F1WURPMGVqc0NvNkdPUUllaUxaMERJNFJVaWxKbFFhRVZ2b1EyblBic1FsRQ?oc=5",
+   "date": "2026-11-09",
+   "source": "FX News Group",
+   "official": false
+  },
+  {
    "reg": "UAE Tax",
    "title": "UAE companies can recover VAT on six employee expense categories under new FTA rules",
    "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOX1NFM25MOExXbG5MUEZwR3BacTNvVXgzS1ZtNl9iOF9EMUhWdEkwRm1Rand6U1daY2JPYWl6RTZVS0diUEpleGVKS19pdDlGa291NURMSmhKb3FJY0ZJcUdjajlDVXhZX2J4MW14cE5iREhva1pKcG5IMnJVVVVGS3RvZFFzUmxMeTVZa3pFMjB4LS10aEctbVV3ZWxTZzk3Y25jUW9taFFtSzN4YkpyQnpkTnJZV001SlBLMUQzVUJHZHlm0gHfAUFVX3lxTE1LcjNZdUdGdG5HR2NwdUdHb0NRMEM4YlR6ZTBxUVk3U01tSEVDRkx3T0RmNTY5WVdPZm1fbUg1WXJkUVQyOGVFWG5Sb0FMTGtOeVItMlpYa1Bzck9WZEpLR1pSaHFKbFR3MThERkNReGJLLWNzUnpicF9MY1FDczFwQVhZa2tUam1UZE5NWmZQcHlSSlFCWjAzQzI5NnNyWXlnVmEwRThGcEYtdTh5OW5pUkJDa2pueEtLb0VmVGpiWE9KZVNSYm9xblRTaktBSmpjbFhoblpuRVlCY1VkcUU?oc=5",
@@ -1208,6 +1248,14 @@
    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV1NkTHUycS0tOFh6TF9HVW4yU051Zk1zTExPWTVONTcxemN0WTVBajl3QkxVY3Bocno5N1BVbDFkUlZjQ214VEZQc1Y0eURfMHZzdTNyV0RuRmU0OXA4dU9MMTZhN19POUdvMXJRSld6UDZkbU9YbWNkaTVzeW9DNDNwX25zRGFKMGgwQlBfR3JzQQ?oc=5",
    "date": "2026-10-27",
    "source": "sharedserviceslink",
+   "official": false
+  },
+  {
+   "reg": "CBUAE",
+   "title": "UAE Interest Rate Today: Will the CBUAE Hold Its Base Rate at 3.90% After the Fed Decision?",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Renk4SkVubU5VeTlWRnZWbUNUeUpQMjk1elMxMlVaMmdPQmQ1WnRITm1WUmpoRHdKWVFlM2g5RXJIWXVrcVVoZklGRmtBcW5aUnU4R1pxb3lGZGNUS2cwV3JyaVVjQmExUnNCUFJOcGRJNUJx?oc=5",
+   "date": "2026-10-27",
+   "source": "Markets.com",
    "official": false
   },
   {
